@@ -1,0 +1,14 @@
+{
+  "src/runtime.cpp": "51ba8c9702f56c85c4cb0b9261df3a238d163b6a3bcbdc2d9b587c558e142749",
+  "src/global_c.cpp": "d78b440d64a50b051839543e841d235bb7e036fefaf890a3fe61a9fdb8bafc5e",
+  "src/global_new.cpp": "b2d741655593d945c543d1f66cd4b145b5c37962cd08260a2f2c69e9dd131eec",
+  "src/global_new_noexcept.cpp": "5dd8f0656ed505df1fba9ce24cdce8465135bd8fe245888949c958fefe9b9afc",
+  "src/failure_policy.cpp": "049cbe0fc3fe502a6fb2086946f605f9b8735bef106f296acd6e867d72933ad2",
+  "include/mnemosyne/runtime.hpp": "b21071a45cac4d61da4afaf5ef1d644bec35413fd4cc9e25ef63b213158de703",
+  "include/mnemosyne/adapters.hpp": "5ef003b22e76ee713d7b29dd45e7a892f74e7ff47bf2f6871fb129ada6b90bc6",
+  "include/mnemosyne/adapters_noexcept.hpp": "7c361e97491cc8e9156a3717da642c318f8fcf1e1ff504c32dc363de9607d5e6",
+  "include/mnemosyne/failure_policy.hpp": "9db023bf062218344e31044ef871cbc019907c3aa9bc4f5ecd6337f2020640a5",
+  "cortex-m4_elf": "3367ba5c32a0bab1636f6de654e05a632557d19b62d92dc60de48fa96112fbff",
+  "cortex-m0_elf": "837704454ec6ccdb864beb86a2286f9a0b8ec8ea6f6583ba026ee67792c4913e",
+  "cortex-m4-pmr_elf": "2a4545a6f9b1caedb6ae702a7928dbf54d148900d507e99a1b6692e5dc355e64"
+}

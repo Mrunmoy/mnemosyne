@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/free.html",
+    "revision": "POSIX Issue 8 / IEEE Std 1003.1-2024",
+    "sha256": "647bf33cb7e05b7a37b93858221a881e1c82fe9cd74891fd4d4af86fd7bd437f",
+    "bytes": 10481,
+    "acquired_utc": "2026-12-07T06:21:13.050849+00:00"
+  },
+  {
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/aligned_alloc.html",
+    "revision": "POSIX Issue 8 / IEEE Std 1003.1-2024",
+    "sha256": "4418de5c4f75b1162973a2d41917161b01bc5398bca374d8a15db2ebcdedffdf",
+    "bytes": 9319,
+    "acquired_utc": "2026-12-07T06:21:13.051000+00:00"
+  }
+]

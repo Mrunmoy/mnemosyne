@@ -10,7 +10,7 @@ void* get(std::size_t size,std::size_t alignment) {
   handler();
  }
 }
-void put(void* p) noexcept { if(mnemosyne::runtime::release(p)!=mnemosyne::error::none) std::abort(); }
+void put(void* p) noexcept { if(!p) return; if(mnemosyne::runtime::release(p)!=mnemosyne::error::none) std::abort(); }
 }
 void* operator new(std::size_t n) {return get(n,alignof(std::max_align_t));}
 void* operator new[](std::size_t n) {return get(n,alignof(std::max_align_t));}

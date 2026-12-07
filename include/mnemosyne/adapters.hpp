@@ -3,6 +3,7 @@
 #include <memory_resource>
 #include <new>
 #include <type_traits>
+#include <cstdlib>
 
 namespace mnemosyne {
 class memory_resource final : public std::pmr::memory_resource {
@@ -12,7 +13,7 @@ class memory_resource final : public std::pmr::memory_resource {
         if(!a) throw std::bad_alloc{};
         return a.value.data;
     }
-    void do_deallocate(void* p, std::size_t, std::size_t) override { (void)resource_.release(p); }
+    void do_deallocate(void* p, std::size_t, std::size_t) override { if(resource_.release(p)!=error::none) std::abort(); }
     bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override {
         // Identity equality is conservative and valid even for shared underlying heaps.
         return this==&other;
@@ -36,7 +37,7 @@ public:
         if(!a) throw std::bad_alloc{};
         return reinterpret_cast<T*>(a.value.data);
     }
-    void deallocate(T* p, std::size_t) noexcept { (void)resource_.release(p); }
+    void deallocate(T* p, std::size_t) noexcept { if(resource_.release(p)!=error::none) std::abort(); }
     template<class U> bool operator==(const allocator<U>& other) const noexcept { return resource_==other.resource_; }
 };
 }

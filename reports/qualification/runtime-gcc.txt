@@ -1,0 +1,9 @@
+PASS runtime_reentrancy
+PASS runtime_concurrency
+PASS adapter propagation and release refusal
+PASS exception-enabled new_handler recovery and throwing handlers
+PASS actual C allocation boundary and errno contracts
+PASS multiple-TU startup and shutdown lifetime
+PASS fatal policy and returning-handler abort fallback
+PASS exception-disabled runtime and standard containers
+PASS exception-disabled object dependency audit
