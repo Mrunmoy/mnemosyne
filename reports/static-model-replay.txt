@@ -1,0 +1,3 @@
+PASS static_allocators: 4096 deterministic 1024-byte inputs
+PASS frames: 4096 deterministic 1024-byte inputs
+PASS regions: 4096 deterministic 1024-byte inputs

@@ -1,0 +1,3 @@
+PASS AArch64 GCC13.2 QEMU: static_allocators 4096 deterministic 1024-byte inputs
+PASS AArch64 GCC13.2 QEMU: frames 4096 deterministic 1024-byte inputs
+PASS AArch64 GCC13.2 QEMU: regions 4096 deterministic 1024-byte inputs

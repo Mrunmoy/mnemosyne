@@ -1,0 +1,30 @@
+Production baseline: 7ac6d2e
+Harness commit: f7e2636 (source unchanged throughout campaigns).
+Compiler: Clang14 with GCC11 C++ headers/libraries.
+Compile: clang++-14 -std=c++20 -O1 -g -fsanitize=fuzzer,address,undefined -fno-exceptions -fno-rtti -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -Iinclude tests/fuzz_NAME.cpp -o /tmp/fuzz_NAME
+Run: ASAN_OPTIONS=detect_leaks=0 /tmp/fuzz_NAME -max_total_time=SECONDS -max_len=LENGTH -seed=SEED -print_final_stats=1
+Parameters: static_allocators 120s/1024 bytes/98310; frames 120s/1024 bytes/98311; regions 30s/64 bytes/98312.
+LeakSanitizer explicitly excluded: initial runs completed input campaigns without findings but fail during LSan shutdown because the sandbox uses ptrace. Clean repeated runs retain ASan and UBSan. No dynamic allocations exist in the tested production modules/harness state; libFuzzer owns its corpus allocations.
+SHA256 sources:
+bd6a9ffc5f79c738a71d94e28cc889a14b547ea034c650825b2f7c60bc381447  include/mnemosyne/pool.hpp
+9641f4e1429410535785dc1b266ca7c1dccaa80fb67017965481961a246b4c82  include/mnemosyne/slab.hpp
+4786c3c22c95ec157ea372abcc97b83139ada5e2873d464e2db4aa1bd10f5a9a  include/mnemosyne/arena.hpp
+66be2ee1150c0155dc92b0f4261c4ae62f1c5680999b32c61a39a77e466b5457  include/mnemosyne/stack.hpp
+e7ffa98d889f8f5af92285c2907765b72bcf77b335fabfec32c8dd38deacf9b9  include/mnemosyne/page.hpp
+3b4a5b8800ded5ef9b3a8eee83eaf28eb53b821f2c143013e13444f2b4b23da8  include/mnemosyne/buddy.hpp
+cb27fc90e7690790262bb32ce70f816b84b3ac767c3387d822b83b6999440d2f  include/mnemosyne/region.hpp
+fa22cbdf85367c4f686e72d6705a388d0a981cf138a7318e6dcb99e993fb48cf  tests/fuzz_static_allocators.cpp
+9ebf79b8e15925d1daae4f8dadedc9cef2d27bdf9ceb19133b11b37ddb7ebead  /tmp/fuzz_static_allocators
+da7b51f556718a124f6fa2cdb01576459c7b6b1b170f9bd9855fcdb6a5ba9023  tests/fuzz_frames.cpp
+0f7199a1245134ca2175becf7c8cf4857fda082cc81974694683c77b89a79a8f  /tmp/fuzz_frames
+61990e77509a0a386f7ce7f78a2f38d6bacc460fe907a3f822165aee8e2e2e74  tests/fuzz_regions.cpp
+ad1d7925c01164d99f07b0445f2df147a6b6f3fd84feeaecd622e1e8417771db  /tmp/fuzz_regions
+
+Final clean results so far:
+static_allocators: 362514 inputs/121 seconds, coverage 256/features 1456, 174 MiB peak RSS.
+regions: 1896533 inputs/31 seconds, coverage 63/features 266, 201 MiB peak RSS.
+GCC11 host and GCC13.2 AArch64/QEMU deterministic replay: 4096 inputs of 1024 bytes per target, all three targets passed.
+AArch64 uses the toolchain default dynamic Nix sysroot; attempted -static link unavailable (missing libc/libm archives), so static linkage is not claimed.
+One frame rerun was interrupted before libFuzzer initialization emitted output; the final repeated execution is separately bounded with timeout 150.
+frames: #464971	DONE   cov: 284 ft: 1687 corp: 444/38Kb lim: 1024 exec/s: 3842 rss: 195Mb
+Done 464971 runs in 121 second(s)

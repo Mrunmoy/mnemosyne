@@ -9,3 +9,5 @@
 `fuzz_regions.cpp` compares region interval validity using subtraction-based distance checks and independently computes capability selection. Inputs include near-maximum physical addresses, empty extents, overlaps, adjacency and unavailable capability combinations.
 
 These models cover valid metadata and bounded configurations. They do not claim exhaustive metadata-corruption, generation-wrap, concurrency, hardware or timing validation. Runtime independence review and rerun evidence is in `reports/runtime-independent-review.txt`; fuzz campaign identities, commands and counts are in `reports/static-fuzz-manifest.txt`.
+
+The final bounded ASan/UBSan campaigns passed with leak detection disabled: 362514 static allocator inputs, 1896533 region inputs, and 464971 frame inputs. GCC11 host and GCC13.2 AArch64/QEMU replay each passed 4096 deterministic inputs per model. No production defect was found in this validation pass.
