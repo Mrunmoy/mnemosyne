@@ -47,3 +47,27 @@ Set `MNEMOSYNE_NOEXCEPT_PMR=1` for the separate Cortex-M4 PMR variant. It execut
 `tools/check_runtime.sh` compiles and executes host C boundaries, container propagation, new-handler behavior, static lifetime, recursion and exception-disabled policy tests. It verifies exact subprocess outcomes: configured fatal exit 73 and SIGABRT if a handler incorrectly returns. `CXX` and `EXTRA_CXX_FLAGS` select an existing compiler; the local Clang 14 invocation used GCC 11 header/library paths recorded in the workstream report.
 
 For embedded execution, set `ARM_CXX` and `QEMU_ARM`, then run `examples/arm/build_noexcept.sh`. Set `ARM_BOARD=microbit` and a distinct `ARM_BUILD_DIR` for Cortex-M0; use a separate directory for the optional PMR mode. Build products are isolated under `/tmp` by default. These examples execute emulated machines, not physical boards or real DMA controllers.
+
+### Installed ARM package acceptance
+
+`tools/check_installed_arm.sh` builds and installs the CMake package with the
+exception-disabled global-new policy, then builds a separate `find_package`
+consumer from copied firmware fixtures. The consumer has no source include path.
+Its link map must show the installed global-new, global-C, runtime and failure
+policy archives. The full firmware symbol audit rejects exception, RTTI and
+out-of-line atomic machinery. QEMU must exit successfully and print the injected
+ordinary-new failure-policy marker.
+
+Both Cortex-M4 (`mps2-an386`) and Cortex-M0 (`ARM_BOARD=microbit`) passed with GCC
+14.3.1 and QEMU 8.2.7. M4 text/data/BSS are 6217/80/310704 bytes and painted stack
+high-water is 1272 bytes; M0 values are 6545/80/8112 and 1312 bytes. Each ran eight
+successful allocation/release pairs, three expected failures, and recovered its
+full heap before the deliberate ordinary-new fatal-policy test. Reports and
+archive/ELF hashes are under `reports/qualification/installed-arm-*`.
+
+Set `ARM_CXX`, `QEMU_ARM`, and optionally `ARM_BUILD_DIR` (fresh directory),
+`ARM_BOARD` and `MNEMOSYNE_SOURCE_ROOT` to reproduce. The last variable is useful
+for qualifying another checkout's pending package integration. This establishes
+these two emulator/toolchain/package configurations, not universal libc or board
+compatibility. The existing nosys `_kill`/`_getpid` linker warnings arise from
+Newlib's abort fallback; the firmware injects its own nonreturning policy.

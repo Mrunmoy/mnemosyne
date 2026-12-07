@@ -1,0 +1,18 @@
+{
+  "m4": {
+    "elf_sha256": "2aab7ec5e17353686b2a3d0570cffcf0baf8ebbd920e770a8cd140425c500dc1",
+    "package_cache_sha256": "6a41f49c154c0071568a550c553e972e525da95d224a5e1c4bb900b1369dea23",
+    "compiler": "arm-none-eabi-g++ 14.3.1",
+    "qemu": "8.2.7",
+    "source_root": "/home/mrumoy/sandbox/cpp/mnemosyne",
+    "source_note": "root working tree includes pending package integration; archive hashes in per-board report"
+  },
+  "m0": {
+    "elf_sha256": "7bfc7cbd317e0e2441e3c4d90a3dd38e1eda65127a20092f4949ef01b39ea7ce",
+    "package_cache_sha256": "8e9f92aca8e34ca800394fbe39c9ebb6805ee28425b86c93d961dad4fb4029be",
+    "compiler": "arm-none-eabi-g++ 14.3.1",
+    "qemu": "8.2.7",
+    "source_root": "/home/mrumoy/sandbox/cpp/mnemosyne",
+    "source_note": "root working tree includes pending package integration; archive hashes in per-board report"
+  }
+}

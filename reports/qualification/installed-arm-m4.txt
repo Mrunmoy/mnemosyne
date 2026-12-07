@@ -1,0 +1,18 @@
+Mnemosyne Cortex-M4 exception-disabled runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=262144
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1272
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+
+2aab7ec5e17353686b2a3d0570cffcf0baf8ebbd920e770a8cd140425c500dc1  /tmp/mnemosyne-installed-m4/consumer-build/acceptance.elf
+c7ebbf18989c0df3336312b7427e5f04018f6d23d948ee7746349365572483e1  /tmp/mnemosyne-installed-m4/install/lib/libfailure_policy.a
+be6ced5bed24a3cdfacf4e12ca151c4c4c4c30647e5aa145204282c677c6a843  /tmp/mnemosyne-installed-m4/install/lib/libglobal_c.a
+533961604afc3fd248565ddf89628e9115e9406c77004b45f40ee7f1104f2f80  /tmp/mnemosyne-installed-m4/install/lib/libglobal_new_noexcept.a
+effbb46d81b9c47ad89e4bd57a46373039f6240e0b011f635a19d79225d9fb9d  /tmp/mnemosyne-installed-m4/install/lib/libruntime.a
