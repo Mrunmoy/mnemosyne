@@ -16,6 +16,19 @@ int main(){
  assert(compact.verify()==error::corrupt);assert(compact.release(a.value.data)==error::corrupt);assert(compact.allocate(1).status==error::corrupt);
  std::memcpy(memory.data(),&original,sizeof(original));for(unsigned i=0;i<16;++i)assert(a.value.data[i]==std::byte{0x51});
  assert(compact.release(a.value.data)==error::none);
+ // Reviewer regression: a live payload offset must remain a block-quantum
+ // multiple even when the forged offset still fits inside its block.
+ a=compact.allocate(1);assert(a);a.value.data[0]=std::byte{0x53};
+ std::uint32_t payload;std::memcpy(&payload,memory.data()+12,sizeof(payload));
+ const auto bad_payload=payload+1;std::memcpy(memory.data()+12,&bad_payload,sizeof(bad_payload));
+ assert(compact.verify()==error::corrupt);
+ assert(compact.release(a.value.data)==error::corrupt);
+ assert(compact.release(a.value.data+1)==error::corrupt);
+ assert(compact.allocate(1).status==error::corrupt);
+ assert(compact.reallocate(a.value.data,2).status==error::corrupt);
+ assert(a.value.data[0]==std::byte{0x53});
+ std::memcpy(memory.data()+12,&payload,sizeof(payload));
+ assert(compact.verify()==error::none);assert(compact.release(a.value.data)==error::none);
  using heap=tlsf_bounded<true,4096,4>;
  heap tlsf;assert(tlsf.initialize(memory)==error::none);a=tlsf.allocate(16);assert(a);std::memset(a.value.data,0x52,16);
  auto* representation=reinterpret_cast<std::byte*>(&tlsf);

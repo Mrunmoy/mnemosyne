@@ -82,7 +82,7 @@ class compact_heap
                 return error::corrupt;
             if (b.requested)
             {
-                if (b.payload < sizeof(block) || b.payload > b.extent ||
+                if (b.payload < sizeof(block) || b.payload % quantum || b.payload > b.extent ||
                     b.requested > b.extent - b.payload)
                     return error::corrupt;
                 ++live;
