@@ -29,6 +29,18 @@ public:
         if (!power_of_two(page_size) || !count || base % page_size || records.size() < count ||
             bitmap.size() < count / 64 + (count % 64 != 0)) return error::invalid_argument;
         if (count > (UINT64_MAX - base) / page_size) return error::overflow;
+        auto words = count / 64 + (count % 64 != 0);
+        auto bitmap_bytes = checked_mul(words, sizeof(std::uint64_t));
+        auto record_bytes = checked_mul(count, sizeof(page_record));
+        if (!bitmap_bytes || !record_bytes) return error::overflow;
+        auto bitmap_begin = reinterpret_cast<std::uintptr_t>(bitmap.data());
+        auto record_begin = reinterpret_cast<std::uintptr_t>(records.data());
+        auto bitmap_end = checked_add(bitmap_begin, bitmap_bytes.value);
+        auto record_end = checked_add(record_begin, record_bytes.value);
+        if (!bitmap_end || !record_end || !checked_add(bitmap_bytes.value, record_bytes.value))
+            return error::overflow;
+        if (bitmap_begin < record_end.value && record_begin < bitmap_end.value)
+            return error::invalid_argument;
         // Reinitialization would invalidate handles; require a fresh allocator instance.
         if (count_) return error::busy;
         base_ = base; page_size_ = page_size; count_ = free_ = count;
@@ -75,6 +87,20 @@ public:
         for (std::size_t j = 0; j < r.count; ++j) mark(i + j, false);
         free_ += r.count; r.count = 0; --live_;
         return error::none;
+    }
+    error verify() const noexcept {
+        if (!count_) return error::none;
+        std::size_t free = 0, live = 0, last_end = 0;
+        for (std::size_t i = 0; i < count_; ++i) {
+            if (!occupied(i)) ++free;
+            const auto& r = records_[i];
+            if (!r.count) continue;
+            if (i < last_end || r.count > count_ - i || !r.generation) return error::corrupt;
+            for (std::size_t j = 0; j < r.count; ++j) if (!occupied(i + j)) return error::corrupt;
+            last_end = i + r.count;
+            ++live;
+        }
+        return free == free_ && live == live_ ? error::none : error::corrupt;
     }
     std::size_t free_pages() const noexcept { return free_; }
     std::size_t live_allocations() const noexcept { return live_; }

@@ -2,7 +2,9 @@
 
 `scripts/soak.sh` snapshots an exact Git commit into a fresh temporary directory, builds that snapshot, records compiler/flags/archive/binary hashes and executes `qualification_campaign`. It preserves stdout JSONL, stderr, build output, the source archive and a completion record. A zero process exit is insufficient: completion also requires the final record, elapsed duration, no live allocations and full recovery. Existing campaign manifests cannot be overwritten.
 
-Example: `scripts/soak.sh --revision HEAD --allocator tlsf --seconds 28800 --bytes 65536 --slots 128 --seed 1984`. Use `--seconds 0 --operations 1000000` for a finite stress campaign. The default niceness is 15 to reduce interference with interactive work. No physical devices are accessed.
+Available backends are external-metadata first fit, compact first fit, default TLSF, checked TLSF and configured TLSF with four subdivisions and a maximum rounded to the next supported 4KiB–1MiB geometry.
+
+Example: `scripts/soak.sh --revision HEAD --allocator tlsf --seconds 28800 --bytes 65536 --slots 128 --seed 1984`. Use `--seconds 0 --operations 1000000` for a finite stress campaign. The default niceness is 15 and Linux campaign processes share the last two available CPUs by default (`--cpu-count` controls the budget), reducing interference with interactive work. No physical devices are accessed.
 
 The runner samples mixed, bimodal or size-class-boundary requests across a bounded set of simultaneously live slots. Up to eight slots retain allocations until final cleanup. Failed allocations trigger complete live-payload/accounting verification. Every release checks payload first; reallocations check retained contents and failure preservation. Independent numerical intervals check bounds/alignment/nonoverlap. Periodic scans check all payloads and allocator structural invariants. Caller metadata and test-model storage are distinct from the allocator's backing region.
 

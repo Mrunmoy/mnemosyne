@@ -13,7 +13,7 @@ import time
 
 p = argparse.ArgumentParser()
 p.add_argument('--revision', default='HEAD')
-p.add_argument('--allocator', choices=['external', 'tlsf', 'tlsf_checked'], default='tlsf')
+p.add_argument('--allocator', choices=['external', 'compact', 'tlsf', 'tlsf_checked', 'tlsf_configured'], default='tlsf')
 p.add_argument('--seconds', type=float, default=28800)
 p.add_argument('--operations', type=int, default=0)
 p.add_argument('--bytes', type=int, default=65536)
@@ -24,6 +24,7 @@ p.add_argument('--distribution', choices=['mixed', 'boundary', 'bimodal'], defau
 p.add_argument('--verify-period', type=int, default=128)
 p.add_argument('--report-seconds', type=float, default=30)
 p.add_argument('--nice', type=int, choices=range(20), default=15)
+p.add_argument('--cpu-count', type=int, default=2)
 p.add_argument('--output', type=Path)
 a = p.parse_args()
 repo = Path(__file__).resolve().parent.parent
@@ -46,7 +47,10 @@ with (root / 'build.log').open('w') as log:
 command = ['nice', '-n', str(a.nice), str(binary)]
 for key in ['allocator', 'seconds', 'operations', 'bytes', 'slots', 'descriptors', 'seed', 'distribution', 'verify_period', 'report_seconds']:
     command += ['--' + key.replace('_', '-'), str(getattr(a, key))]
+if a.cpu_count < 1: raise SystemExit('cpu-count must be positive')
+cpus = sorted(os.sched_getaffinity(0))[-a.cpu_count:] if hasattr(os, 'sched_getaffinity') else None
 manifest = {
+    'cpu_affinity': cpus,
     'commit': revision,
     'source_archive_sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
     'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
@@ -60,7 +64,7 @@ manifest = {
 print(f'Campaign {revision} at {root}', flush=True)
 started = time.monotonic()
 with (root / 'results.jsonl').open('w') as out, (root / 'stderr.log').open('w') as err:
-    completed = subprocess.run(command, stdout=out, stderr=err)
+    completed = subprocess.run(command, stdout=out, stderr=err, preexec_fn=(lambda: os.sched_setaffinity(0, cpus)) if cpus else None)
 result = {'returncode': completed.returncode, 'wall_seconds': time.monotonic() - started, 'ended_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
 last = None
 with (root / 'results.jsonl').open() as stream:
