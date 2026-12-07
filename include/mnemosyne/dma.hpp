@@ -1,0 +1,72 @@
+#pragma once
+#include "core.hpp"
+namespace mnemosyne {
+enum class dma_direction { to_device, from_device, bidirectional };
+struct dma_hooks {
+    void* context{};
+    result<std::uint64_t> (*map)(void*, allocation, dma_direction) noexcept{};
+    error (*prepare)(void*, allocation, dma_direction) noexcept{};
+    bool (*quiescent)(void*) noexcept{};
+    error (*finish)(void*, allocation, dma_direction) noexcept{};
+    void (*unmap)(void*, std::uint64_t, std::size_t) noexcept{};
+};
+// Explicit release: destruction never recycles memory still accessible to hardware.
+class dma_buffer {
+    allocation memory_{};
+    resource owner_{};
+    dma_hooks hooks_{};
+    std::uint64_t device_address_{};
+    dma_direction direction_{};
+    bool device_owned_{};
+public:
+    dma_buffer() = default;
+    dma_buffer(const dma_buffer&) = delete;
+    dma_buffer& operator=(const dma_buffer&) = delete;
+    error initialize(allocation memory, resource owner, dma_hooks hooks, std::size_t cache_line) noexcept {
+        if (memory_.data) return error::busy;
+        if (!memory.data || !memory.size || !power_of_two(cache_line) ||
+            reinterpret_cast<std::uintptr_t>(memory.data) % cache_line || memory.size % cache_line ||
+            !owner.release_fn || !hooks.map || !hooks.prepare || !hooks.quiescent || !hooks.finish || !hooks.unmap)
+            return error::invalid_argument;
+        if (memory.size > UINTPTR_MAX - reinterpret_cast<std::uintptr_t>(memory.data)) return error::overflow;
+        memory_ = memory; owner_ = owner; hooks_ = hooks; return error::none;
+    }
+    error submit(dma_direction direction) noexcept {
+        if (!memory_.data) return error::invalid_argument;
+        if (device_owned_) return error::busy;
+        auto mapped = hooks_.map(hooks_.context, memory_, direction);
+        if (!mapped) return mapped.status;
+        if (memory_.size > UINT64_MAX - mapped.value) {
+            hooks_.unmap(hooks_.context, mapped.value, memory_.size); return error::overflow;
+        }
+        auto status = hooks_.prepare(hooks_.context, memory_, direction);
+        if (status != error::none) { hooks_.unmap(hooks_.context, mapped.value, memory_.size); return status; }
+        device_address_ = mapped.value; direction_ = direction; device_owned_ = true;
+        return error::none;
+    }
+    result<std::uint64_t> device_address() const noexcept {
+        if (!device_owned_) return {0, error::invalid_argument};
+        return {device_address_};
+    }
+    result<allocation> cpu_view() const noexcept {
+        if (!memory_.data) return {{}, error::invalid_argument};
+        if (device_owned_) return {{}, error::busy};
+        return {memory_};
+    }
+    error complete() noexcept {
+        if (!device_owned_) return error::invalid_argument;
+        if (!hooks_.quiescent(hooks_.context)) return error::busy;
+        auto status = hooks_.finish(hooks_.context, memory_, direction_);
+        if (status != error::none) return status;
+        hooks_.unmap(hooks_.context, device_address_, memory_.size);
+        device_owned_ = false; return error::none;
+    }
+    error release() noexcept {
+        if (device_owned_) return error::busy;
+        if (!memory_.data) return error::none;
+        auto status = owner_.release(memory_.data);
+        if (status == error::none) memory_ = {};
+        return status;
+    }
+};
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "cxx20-n4861",
+    "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4861.pdf",
+    "sha256": "ba9b98596751fa3d16ac7e34996a5b582bb594261162449d5848cba8865253d2",
+    "bytes": 7045947,
+    "status": "acquired"
+  },
+  {
+    "name": "tlsf-implementation-paper",
+    "url": "https://www.wide-dot.com/tlsf/paper/spe_2008.pdf",
+    "sha256": "debf4ac3a1350f59bffbe3d1bd25cd99f3202d1913a22355d9a0edbd6f726cf4",
+    "bytes": 508487,
+    "status": "acquired"
+  },
+  {
+    "name": "tlsf-york-bibliography",
+    "url": "https://www.cs.york.ac.uk/rts/publications/Masmano2008.html",
+    "sha256": "6d80076ba8999760e8d0f71eb6d97dbd5d0ac11d57ecbf25833e20702b5114fd",
+    "bytes": 5679,
+    "status": "acquired"
+  },
+  {
+    "name": "tlsf-authors",
+    "url": "https://www.gii.upv.es/tlsf/",
+    "status": "unavailable",
+    "reason": "<urlopen error timed out>"
+  },
+  {
+    "name": "posix-memalign",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/posix_memalign.html",
+    "sha256": "ca3cbfbc8b9f5e88f69b2c68d9fd51bd3f84e45b0564a98def8de8f3407405ff",
+    "bytes": 9597,
+    "status": "acquired"
+  },
+  {
+    "name": "gnu-ld",
+    "url": "https://sourceware.org/binutils/docs/ld/Output-Section-Type.html",
+    "sha256": "df2c8da2db9f1b1a9469aeb464b5a99b86d5724317bdce5eaf32ec8ed8acef4d",
+    "bytes": 6340,
+    "status": "acquired"
+  }
+]

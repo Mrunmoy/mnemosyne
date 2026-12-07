@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "seed": 1984,
+      "attempted": 50000000,
+      "allocations": 19788607,
+      "releases": 19788607,
+      "reallocations": 3490530,
+      "expected_failures": 6932300,
+      "payload_errors": 0,
+      "recovered": 32768,
+      "peak": 31681,
+      "metadata": 14440,
+      "seconds": 82.021912
+    },
+    {
+      "seed": 44021,
+      "attempted": 10000000,
+      "allocations": 3957406,
+      "releases": 3957406,
+      "reallocations": 697482,
+      "expected_failures": 1387755,
+      "payload_errors": 0,
+      "recovered": 32768,
+      "peak": 31626,
+      "metadata": 14440,
+      "seconds": 15.612502
+    },
+    {
+      "seed": 7817,
+      "attempted": 50000000,
+      "allocations": 19787256,
+      "releases": 19787256,
+      "reallocations": 3487564,
+      "expected_failures": 6937973,
+      "payload_errors": 0,
+      "recovered": 32768,
+      "peak": 31835,
+      "metadata": 14440,
+      "seconds": 82.150912
+    },
+    {
+      "seed": 99991,
+      "attempted": 20000000,
+      "allocations": 7914437,
+      "releases": 7914437,
+      "reallocations": 1395891,
+      "expected_failures": 2775287,
+      "payload_errors": 0,
+      "recovered": 32768,
+      "peak": 31649,
+      "metadata": 14440,
+      "seconds": 35.386052
+    }
+  ],
+  "totals": {
+    "attempted": 130000000,
+    "allocations": 51447706,
+    "releases": 51447706,
+    "reallocations": 9071467,
+    "expected_failures": 18033315,
+    "external_allocations_plus_releases": 102895412,
+    "note": "Reallocations counted separately; internal allocate/release counts are not inferred.",
+    "binary_sha256": "00e6cfab5bcff26958c07c8b1d40e3561aebc841f9092aa43ca2a2458c2bfb0c"
+  }
+}

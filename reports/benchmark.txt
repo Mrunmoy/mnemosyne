@@ -1,0 +1,6 @@
+first_fit total_budget=65536 object_bytes=14440 backing_bytes=51088 successful_allocations=15345 releases_including_cleanup=15345 expected_failures=4655 peak_block_bytes=47317 worst_sampled_external_fragmentation=0.907840 recovered_bytes=51088
+  allocate samples=20000 min_ns=33 p50_ns=211 p95_ns=324 p99_ns=381 max_ns=25701
+  release samples=15296 min_ns=35 p50_ns=218 p95_ns=395 p99_ns=474 max_ns=24144
+experimental_segregated total_budget=65536 object_bytes=2224 backing_bytes=63312 successful_allocations=16996 releases_including_cleanup=16996 expected_failures=3004 peak_block_bytes=59984 worst_sampled_external_fragmentation=0.897436 recovered_bytes=63312
+  allocate samples=20000 min_ns=454 p50_ns=1526 p95_ns=1906 p99_ns=2403 max_ns=40293
+  release samples=16941 min_ns=475 p50_ns=1574 p95_ns=1998 p99_ns=2554 max_ns=43075

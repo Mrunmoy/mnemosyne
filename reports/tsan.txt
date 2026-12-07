@@ -1,0 +1,3 @@
+concurrency: 32000 verified allocations and cross-thread releases; full recovery
+PASS TSan concurrency (non-PIE executable, process ASLR disabled)
+PASS TSan runtime_concurrency (non-PIE executable, process ASLR disabled)

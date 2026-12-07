@@ -1,0 +1,42 @@
+Internal ctest changing into directory: /tmp/mnemosyne-san
+Test project /tmp/mnemosyne-san
+      Start  1: heap
+ 1/18 Test  #1: heap .............................   Passed    0.00 sec
+      Start  2: heap_exhaustive
+ 2/18 Test  #2: heap_exhaustive ..................   Passed   14.58 sec
+      Start  3: hardened
+ 3/18 Test  #3: hardened .........................   Passed    0.00 sec
+      Start  4: slab
+ 4/18 Test  #4: slab .............................   Passed    0.02 sec
+      Start  5: stack
+ 5/18 Test  #5: stack ............................   Passed    0.37 sec
+      Start  6: static
+ 6/18 Test  #6: static ...........................   Passed    0.01 sec
+      Start  7: physical
+ 7/18 Test  #7: physical .........................   Passed    0.26 sec
+      Start  8: tlsf
+ 8/18 Test  #8: tlsf .............................   Passed    0.53 sec
+      Start  9: tlsf_bounded
+ 9/18 Test  #9: tlsf_bounded .....................   Passed    5.80 sec
+      Start 10: tlsf_review
+10/18 Test #10: tlsf_review ......................   Passed    2.51 sec
+      Start 11: buddy
+11/18 Test #11: buddy ............................   Passed    0.79 sec
+      Start 12: adapters
+12/18 Test #12: adapters .........................   Passed    0.00 sec
+      Start 13: review
+13/18 Test #13: review ...........................   Passed    0.00 sec
+      Start 14: hardened_review
+14/18 Test #14: hardened_review ..................   Passed    0.00 sec
+      Start 15: static_review
+15/18 Test #15: static_review ....................   Passed    0.00 sec
+      Start 16: concurrency
+16/18 Test #16: concurrency ......................   Passed    0.22 sec
+      Start 17: runtime_concurrency
+17/18 Test #17: runtime_concurrency ..............   Passed    0.43 sec
+      Start 18: stress
+18/18 Test #18: stress ...........................   Passed    1.37 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =  26.93 sec

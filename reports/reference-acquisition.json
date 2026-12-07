@@ -1,0 +1,26 @@
+[
+  {
+    "name": "cxx20-n4861",
+    "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4861.pdf",
+    "status": "unavailable",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "name": "tlsf-authors",
+    "url": "https://www.gii.upv.es/tlsf/",
+    "status": "unavailable",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "name": "posix-memalign",
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/posix_memalign.html",
+    "status": "unavailable",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "name": "gnu-ld",
+    "url": "https://sourceware.org/binutils/docs/ld/Output-Section-Type.html",
+    "status": "unavailable",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  }
+]

@@ -1,0 +1,14 @@
+name: host
+on: [push, pull_request]
+jobs:
+ test:
+  runs-on: ubuntu-latest
+  strategy:
+   matrix:
+    compiler: [g++, clang++]
+    mode: [Debug, Release]
+  steps:
+   - uses: actions/checkout@v4
+   - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.mode }} -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
+   - run: cmake --build build --parallel
+   - run: ctest --test-dir build --output-on-failure

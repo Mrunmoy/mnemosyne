@@ -1,0 +1,41 @@
+aarch64-unknown-linux-gnu-g++ (GCC) 13.2.0
+qemu-aarch64 version 8.2.7
+PASS AArch64 heap
+heap exhaustive: sequences=1508598 decisions=7448703 allocations=1596191 releases=1424419 reallocations=283428 zero_reallocations=171772 expected_failures=643890
+PASS AArch64 heap_exhaustive
+static allocators: 256 pool occupancy transitions and ownership regressions passed
+PASS AArch64 static
+independent static review regressions passed
+PASS AArch64 static_review
+physical model: 26402 allocations, 26402 releases; regions, DMA and lease tests passed
+PASS AArch64 physical
+buddy: 271453 exhaustive sequences, 351183 allocations, 351183 releases
+PASS AArch64 buddy
+segregated operations=20000 successful_allocations=11964 releases=11964 object_bytes=2224
+PASS AArch64 tlsf
+PASS AArch64 slab
+PASS AArch64 stack
+PASS AArch64 hardened
+concurrency: 32000 verified allocations and cross-thread releases; full recovery
+PASS AArch64 concurrency
+tlsf checked=0 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+tlsf checked=1 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+PASS AArch64 tlsf_bounded
+PASS AArch64 adapters
+PASS AArch64 review
+hardened runtime review: failed realloc preserves original payload and ownership
+PASS AArch64 hardened_review
+PASS AArch64 runtime_concurrency
+PASS AArch64 global_new
+PASS AArch64 global_c
+AArch64 execution complete; binaries: /tmp/mnemosyne-aarch64
+
+Final invariant-fix revalidation and independent boundary review:
+tlsf checked=0 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+tlsf checked=1 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+tlsf independent boundary review: successes=10064 exhaustion=10416 cases=20480
+All three executions exited 0. Total distinct AArch64 test binaries: 19.
+bbc1df1a652907798951aabf76e9cd066f6cf429ad7c77f4cf462ba07417e54d  include/mnemosyne/tlsf_bounded.hpp
+884f0d34a03ee6e0dd4157c9ed0ffb0baf148765f8f43f943ee9f71a56ac686d  tests/test_tlsf_review.cpp
+5597444a541daa5ed2101a26653157d41962dc5a56536a5c547cb1d28e0c3a97  /tmp/mnemosyne-aarch64/test_tlsf_bounded
+05e4bd062d481a6e8afd00a146068f9ef37792f49aa4c7bd39ed4a996ca8adb7  /tmp/mnemosyne-aarch64/test_tlsf_review

@@ -1,0 +1,10 @@
+{
+ "version":3,
+ "configurePresets":[
+  {"name":"strict","generator":"Ninja","binaryDir":"${sourceDir}/build/strict","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","MNEMOSYNE_RUNTIME":"OFF"}},
+  {"name":"standard","generator":"Ninja","binaryDir":"${sourceDir}/build/standard","cacheVariables":{"CMAKE_BUILD_TYPE":"Release","MNEMOSYNE_GLOBAL_NEW":"ON","MNEMOSYNE_GLOBAL_C":"ON"}},
+  {"name":"sanitize","generator":"Ninja","binaryDir":"${sourceDir}/build/sanitize","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","MNEMOSYNE_SANITIZE":"ON"}}
+ ],
+ "buildPresets":[{"name":"strict","configurePreset":"strict"},{"name":"standard","configurePreset":"standard"},{"name":"sanitize","configurePreset":"sanitize"}],
+ "testPresets":[{"name":"strict","configurePreset":"strict","output":{"outputOnFailure":true}},{"name":"standard","configurePreset":"standard","output":{"outputOnFailure":true}},{"name":"sanitize","configurePreset":"sanitize","environment":{"ASAN_OPTIONS":"detect_leaks=0"},"output":{"outputOnFailure":true}}]
+}

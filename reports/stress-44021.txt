@@ -1,0 +1,1 @@
+seed=44021 attempted=10000000 allocations=3957406 releases=3957406 reallocations=697482 expected_failures=1387755 payload_errors=0 recovered=32768 peak=31626 metadata=14440 seconds=15.612502

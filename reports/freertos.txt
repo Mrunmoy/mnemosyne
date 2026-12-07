@@ -1,0 +1,51 @@
+Pinned source snapshot: /tmp/mnemosyne-freertos-o05x8mnt/source
+Manifest SHA256: 14fa8025e43c310e1e549836fa5c2928bb56551113829210b9ba532dee16d216
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-freertos-o05x8mnt/build
+[1/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-o05x8mnt/source/list.c.o
+[2/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-o05x8mnt/source/portable/ThirdParty/GCC/Posix/utils/wait_for_event.c.o
+[3/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-o05x8mnt/source/portable/ThirdParty/GCC/Posix/port.c.o
+[4/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-o05x8mnt/source/queue.c.o
+[5/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-o05x8mnt/source/tasks.c.o
+[6/8] Linking C static library libkernel.a
+[7/8] Building CXX object CMakeFiles/test_freertos.dir/test_freertos.cpp.o
+[8/8] Linking CXX executable test_freertos
+Internal ctest changing into directory: /tmp/mnemosyne-freertos-o05x8mnt/build
+UpdateCTestConfiguration  from :/tmp/mnemosyne-freertos-o05x8mnt/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/mnemosyne-freertos-o05x8mnt/build/DartConfiguration.tcl
+Test project /tmp/mnemosyne-freertos-o05x8mnt/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: real_freertos_priority
+
+1: Test command: /tmp/mnemosyne-freertos-o05x8mnt/build/test_freertos
+1: Test timeout computed to be: 20
+1: FreeRTOS V11.3.3: priority inheritance 1->4->1, two priority-ordered waiters, 1 exhaustion, 1 verified cross-task transfer, 5 allocations/releases, full pool recovery
+1/1 Test #1: real_freertos_priority ...........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
