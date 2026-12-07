@@ -1,0 +1,13 @@
+Independent review at integrated production revision 7ac6d2e. No production modifications.
+Reviewed runtime recursion and synchronization contract, exception-disabled new/delete and new_handler retry, failure policy, noexception adapters and C ABI wrappers.
+No concrete valid-contract regression found. Failed runtime release is outside the global-runtime resource success contract; lower-level fallible resources require separate ownership APIs. Context IDs must obey documented nonzero uniqueness, and callbacks must not reenter.
+Reproduced full tools/check_runtime.sh with GCC11 in isolated worktree.
+PASS runtime_reentrancy
+PASS runtime_concurrency
+PASS adapter propagation and release refusal
+PASS exception-enabled new_handler recovery and throwing handlers
+PASS actual C allocation boundary and errno contracts
+PASS multiple-TU startup and shutdown lifetime
+PASS fatal policy and returning-handler abort fallback
+PASS exception-disabled runtime and standard containers
+PASS exception-disabled object dependency audit
