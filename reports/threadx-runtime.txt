@@ -1,0 +1,4 @@
+ThreadX commit: 4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae archive SHA256: e028da810f5d63227a4778130f15670a77ee65828b60a812f814bf2c2270ef57
+ELF SHA256: c15c688c759e045519e3ec3176fe79590beced3a9cfdd4fd5b2521e9bc9a188f
+MNEMOSYNE THREADX PASS: priority inheritance and restoration; 60000 allocator cycles
+Retained snapshot/build: /tmp/mnemosyne-threadx-jid3uw_l
