@@ -1,0 +1,1 @@
+compact heap exhaustive: sequences=1508598 decisions=7448703 allocations=1234406 releases=1234406 reallocations=174123 zero_reallocations=140264 expected_failures=1060289

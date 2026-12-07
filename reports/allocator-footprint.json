@@ -1,0 +1,168 @@
+{
+  "cortex-m4": [
+    {
+      "capacity": 4096,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 304,
+      "tlsf_S16_control": 928,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 8192,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 320,
+      "tlsf_S16_control": 992,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 16384,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 336,
+      "tlsf_S16_control": 1056,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 32768,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 352,
+      "tlsf_S16_control": 1120,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 65536,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 376,
+      "tlsf_S16_control": 1192,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 131072,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 392,
+      "tlsf_S16_control": 1256,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 262144,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 408,
+      "tlsf_S16_control": 1320,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 524288,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 424,
+      "tlsf_S16_control": 1384,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 1048576,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 448,
+      "tlsf_S16_control": 1456,
+      "tlsf_header": 32
+    }
+  ],
+  "x86-64": [
+    {
+      "capacity": 4096,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 560,
+      "tlsf_S16_control": 1808,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 8192,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 592,
+      "tlsf_S16_control": 1936,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 16384,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 624,
+      "tlsf_S16_control": 2064,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 32768,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 656,
+      "tlsf_S16_control": 2192,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 65536,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 696,
+      "tlsf_S16_control": 2328,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 131072,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 728,
+      "tlsf_S16_control": 2456,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 262144,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 760,
+      "tlsf_S16_control": 2584,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 524288,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 792,
+      "tlsf_S16_control": 2712,
+      "tlsf_header": 64
+    },
+    {
+      "capacity": 1048576,
+      "external_first_fit_control": 14440,
+      "compact_control": 104,
+      "compact_header": 16,
+      "tlsf_S4_control": 832,
+      "tlsf_S16_control": 2848,
+      "tlsf_header": 64
+    }
+  ]
+}

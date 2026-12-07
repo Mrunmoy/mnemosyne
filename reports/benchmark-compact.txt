@@ -1,0 +1,15 @@
+first_fit total_budget=65536 object_bytes=14440 backing_bytes=51088 successful_allocations=15345 releases_including_cleanup=15345 expected_failures=4655 peak_block_bytes=47317 worst_sampled_external_fragmentation=0.907840 recovered_bytes=51088
+  allocate samples=20000 min_ns=52 p50_ns=320 p95_ns=546 p99_ns=677 max_ns=6864
+  release samples=15296 min_ns=56 p50_ns=443 p95_ns=833 p99_ns=1019 max_ns=5216
+experimental_segregated total_budget=65536 object_bytes=2224 backing_bytes=63312 successful_allocations=16996 releases_including_cleanup=16996 expected_failures=3004 peak_block_bytes=59984 worst_sampled_external_fragmentation=0.897436 recovered_bytes=63312
+  allocate samples=20000 min_ns=676 p50_ns=3084 p95_ns=3888 p99_ns=4372 max_ns=22368
+  release samples=16941 min_ns=722 p50_ns=3253 p95_ns=4096 p99_ns=4545 max_ns=17900
+tlsf_bounded_unchecked total_budget=65536 object_bytes=8432 backing_bytes=57104 successful_allocations=16064 releases_including_cleanup=16064 expected_failures=3936 peak_block_bytes=54896 worst_sampled_external_fragmentation=0.905941 recovered_bytes=57104
+  allocate samples=20000 min_ns=33 p50_ns=93 p95_ns=148 p99_ns=258 max_ns=5837
+  release samples=16012 min_ns=35 p50_ns=75 p95_ns=131 p99_ns=213 max_ns=4607
+compact_first_fit total_budget=65536 object_bytes=104 backing_bytes=65424 successful_allocations=17577 releases_including_cleanup=17577 expected_failures=2423 peak_block_bytes=59952 worst_sampled_external_fragmentation=0.899429 recovered_bytes=65424
+  allocate samples=20000 min_ns=111 p50_ns=869 p95_ns=1195 p99_ns=1366 max_ns=8011
+  release samples=17521 min_ns=138 p50_ns=892 p95_ns=1227 p99_ns=1406 max_ns=19685
+tlsf_64k_S4 total_budget=65536 object_bytes=696 backing_bytes=64832 successful_allocations=16754 releases_including_cleanup=16754 expected_failures=3246 peak_block_bytes=63360 worst_sampled_external_fragmentation=0.900192 recovered_bytes=64832
+  allocate samples=20000 min_ns=33 p50_ns=97 p95_ns=170 p99_ns=273 max_ns=6218
+  release samples=16699 min_ns=34 p50_ns=76 p95_ns=140 p99_ns=230 max_ns=4859

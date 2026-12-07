@@ -1,0 +1,7 @@
+second-level invalid bitmap pre-fix returncode=-6
+repro: tests/test_allocator_corruption.cpp:26: int main(): Assertion `tlsf.verify()==error::corrupt' failed.
+
+first-level invalid bitmap pre-fix returncode=-6
+repro: tests/test_allocator_corruption.cpp:31: int main(): Assertion `tlsf.verify()==error::corrupt' failed.
+
+Fixed verifier: test_allocator_corruption passed

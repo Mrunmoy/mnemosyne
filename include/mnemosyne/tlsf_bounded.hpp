@@ -6,13 +6,20 @@
 
 namespace mnemosyne {
 // Fixed bitmap bookkeeping; Checked adds full linear/quadratic diagnostics.
-template<bool Checked=false> class tlsf_bounded {
-    struct alignas(std::max_align_t) block {
+template<bool Checked=false,
+         std::size_t MaximumHeap=std::numeric_limits<std::size_t>::max(),
+         std::size_t Subdivisions=16, std::size_t MinimumAllocation=1,
+         std::size_t BlockAlignment=alignof(std::max_align_t)> class tlsf_bounded {
+    static_assert(MaximumHeap>0);
+    static_assert(power_of_two(Subdivisions) && Subdivisions<=16);
+    static_assert(power_of_two(BlockAlignment) && BlockAlignment>=alignof(void*) && BlockAlignment>=alignof(std::size_t));
+    static_assert(MinimumAllocation>0 && MinimumAllocation<=MaximumHeap);
+    struct alignas(BlockAlignment) block {
         std::size_t span{}, requested{}, offset{};
         block *previous{}, *next{}, *free_previous{}, *free_next{};
     };
-    static constexpr std::size_t levels = std::numeric_limits<std::size_t>::digits;
-    static constexpr std::size_t divisions = 16;
+    static constexpr std::size_t levels = std::bit_width(MaximumHeap);
+    static constexpr std::size_t divisions = Subdivisions;
     static constexpr std::size_t quantum = alignof(block);
     block* bins_[levels * divisions]{};
     std::uint16_t second_[levels]{};
@@ -27,7 +34,9 @@ template<bool Checked=false> class tlsf_bounded {
         return level * divisions + (step ? (size - base) / step : 0);
     }
     static_assert(levels<=64);
-    static constexpr std::size_t minimum_block=sizeof(block)+quantum;
+    static_assert(MinimumAllocation<=std::numeric_limits<std::size_t>::max()-sizeof(block)-(quantum-1));
+    static constexpr std::size_t minimum_block=(sizeof(block)+MinimumAllocation+quantum-1)&~(quantum-1);
+    static_assert(minimum_block<=MaximumHeap);
     static result<std::size_t> round_size(std::size_t size) noexcept {
         const auto base=std::size_t{1}<<(std::bit_width(size)-1);
         const auto step=base/divisions;
@@ -72,13 +81,19 @@ template<bool Checked=false> class tlsf_bounded {
         return nullptr;
     }
 public:
+    static constexpr std::size_t maximum_heap_bytes=MaximumHeap;
+    static constexpr std::size_t first_level_count=levels;
+    static constexpr std::size_t second_level_count=divisions;
+    static constexpr std::size_t header_bytes() noexcept { return sizeof(block); }
+    static constexpr std::size_t minimum_allocation=MinimumAllocation;
+    static constexpr std::size_t block_alignment=quantum;
     tlsf_bounded() noexcept=default;
     tlsf_bounded(const tlsf_bounded&)=delete;
     tlsf_bounded& operator=(const tlsf_bounded&)=delete;
     error initialize(std::span<std::byte> storage) noexcept {
         if(counters_.live_allocations) return error::busy;
         auto address=reinterpret_cast<std::uintptr_t>(storage.data());
-        if(!storage.data() || address%quantum || storage.size()<sizeof(block)+quantum) return error::invalid_argument;
+        if(!storage.data() || address%quantum || storage.size()<minimum_block || storage.size()>MaximumHeap) return error::invalid_argument;
         if(storage.size()>std::numeric_limits<std::uintptr_t>::max()-address) return error::overflow;
         for(auto& b:bins_) b=nullptr;
         for(auto& b:second_) b=0;
@@ -112,19 +127,26 @@ public:
                 prev=b; b=b->free_next;
             }
         }
-        for(std::size_t l=0;l<levels;++l) if(bool(second_[l])!=bool(first_&(std::uint64_t{1}<<l))) return error::corrupt;
+        for(std::size_t l=0;l<levels;++l) {
+            constexpr auto allowed=static_cast<std::uint16_t>((std::uint32_t{1}<<divisions)-1);
+            if((second_[l]&~allowed) || bool(second_[l])!=bool(first_&(std::uint64_t{1}<<l))) return error::corrupt;
+        }
+        if constexpr(levels<64) if(first_>>levels) return error::corrupt;
         return listed==free_count?error::none:error::corrupt;
     }
     result<allocation> allocate(std::size_t size, std::size_t alignment=alignof(std::max_align_t)) noexcept {
         if(!size || !power_of_two(alignment)) return {{},error::invalid_argument};
         auto valid=preflight(); if(valid!=error::none) return {{},valid};
-        auto payload=checked_add(sizeof(block),size); if(!payload) return {{},payload.status};
+        auto payload=checked_add(sizeof(block),size<MinimumAllocation?MinimumAllocation:size); if(!payload) return {{},payload.status};
         payload=round_size(payload.value); if(!payload) return {{},payload.status};
         auto needed=payload;
         if(alignment>quantum) {
             needed=checked_add(needed.value,minimum_block); if(!needed) return {{},needed.status};
             needed=checked_add(needed.value,alignment-1); if(!needed) return {{},needed.status};
             needed=round_size(needed.value); if(!needed) return {{},needed.status};
+        }
+        if(needed.value>MaximumHeap || needed.value>capacity_) {
+            ++counters_.failures; return {{},error::exhausted};
         }
         auto i=index(needed.value); auto level=i/divisions; auto sub=i%divisions;
         auto available=unsigned(second_[level])&(~0u<<sub);

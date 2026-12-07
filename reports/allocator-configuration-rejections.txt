@@ -1,0 +1,7 @@
+PASS rejected zero_limit
+PASS rejected non_power_subdivisions
+PASS rejected oversized_subdivisions
+PASS rejected zero_minimum
+PASS rejected minimum_exceeds_capacity
+PASS rejected invalid_alignment
+PASS rejected under_aligned_header

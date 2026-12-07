@@ -1,0 +1,9 @@
+compact bytes=4096 object=104 selections=100000 allocations=17648 releases=17648 reallocations=851 expected_failures=63868 recovery=4096
+compact bytes=65536 object=104 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S1 bytes=4096 object=248 selections=100000 allocations=11984 releases=11984 reallocations=391 expected_failures=75651 recovery=4096
+tlsf-S2 bytes=8192 object=368 selections=100000 allocations=20578 releases=20578 reallocations=1157 expected_failures=57707 recovery=8192
+tlsf-S4 bytes=16384 object=624 selections=100000 allocations=31757 releases=31757 reallocations=3314 expected_failures=33200 recovery=16384
+tlsf-fast-S4 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S8-min32 bytes=32768 object=1168 selections=100000 allocations=41818 releases=41818 reallocations=10195 expected_failures=6203 recovery=32768
+tlsf-S16-min64-align64 bytes=65536 object=2328 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S4-align8 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
