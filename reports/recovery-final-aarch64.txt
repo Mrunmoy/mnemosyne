@@ -1,0 +1,13 @@
+aarch64-unknown-linux-gnu-g++ (GCC) 13.2.0
+PASS ownership recovery
+PASS ownership recovery_limits
+PASS ownership recovery_constraints
+PASS ownership recovery_scatter
+recovery model sequences=271453 decisions=1332588 adoptions=95451 releases=95451 transfers=13186 completed=13186 expected_refusals=2256 payload_errors=0 full_recovery=1
+PASS ownership recovery_model
+recovery concurrent allocations=40000 cross_thread_releases=40000 transfers=40000 payload_errors=0 full_recovery=1
+PASS ownership recovery_concurrency
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+PASS ownership ownership_failure
+PASS ownership recovery_review

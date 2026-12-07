@@ -1,0 +1,5 @@
+Firmware: /tmp/mnemosyne-ownership-eb911c7/arm/acceptance.elf
+record bytes=152
+registry bytes=48
+recovered pool bytes=256
+PASS recovery leases uncertain DMA quarantine retry full recovery; no general heap

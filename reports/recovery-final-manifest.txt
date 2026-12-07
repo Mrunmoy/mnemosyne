@@ -1,0 +1,15 @@
+Source commit: eb911c74f9c7331489942b343d9a8cee1059166c
+Source snapshot: git archive of the above commit; unchanged during these runs.
+Final Clang14 ASan/UBSan libFuzzer: seed 183771, max_len 1024, max_total_time 120; 617730 inputs, 121 seconds, coverage 426, features 3141, peak RSS 288 MiB.
+All eight direct tests passed GCC11 ASan/UBSan, Clang14 strict O2, and AArch64 GCC13.2/QEMU user.
+Four-thread externally serialized ownership stress passed GCC TSan (no PIE; setarch x86_64 -R).
+Cortex-M4 QEMU acceptance passed without a general heap; DMA callbacks are simulated.
+Source SHA256:
+6a24f6be5c566034971480464e64345f0fc129e5674dd61ba2c277b327f52e4d  include/mnemosyne/dma.hpp
+81a8bd63ed90d2ae549e4e537e77fd71f177eeb15b14714c898420157f276a45  include/mnemosyne/lease.hpp
+1b8a8e32e79d7645296b48f1cc178288e62b6834c6c830dcd3533e90a726ba4f  include/mnemosyne/ownership_failure.hpp
+c292b4d28cf5bc4b3710a618f50780d3722aabbda26d0cdfe2fb054e3ce09670  include/mnemosyne/recovery.hpp
+Executable SHA256:
+fb00c5118bef2040c227c9a105a0d86380e2d423676d1def6cf5946930505ec2  fuzz_recovery
+b185645bbad0f573281bb12ecbe3df3a7fdff553f7e5998a9a9959e9074121d3  recovery_tsan
+7ad74f79d4dbef40a2568a5d42ac0aeafb81e512b4775c81e2526c7e456b6ca1  arm/acceptance.elf

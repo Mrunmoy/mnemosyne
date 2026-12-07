@@ -1,0 +1,2 @@
+recovery model sequences=271453 decisions=1332588 adoptions=95451 releases=95451 transfers=13186 completed=13186 expected_refusals=2256 payload_errors=0 full_recovery=1
+recovery concurrent allocations=40000 cross_thread_releases=40000 transfers=40000 payload_errors=0 full_recovery=1
