@@ -1,0 +1,318 @@
+threadx 4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae archive SHA256 d6dec65205abe6cacd7131d6a6505f9423af339a7e243beb26746cde1544a4d2
+freertos 89592801dd8b73329a7583719b7e3567b50910e5 archive SHA256 f7216778d5c8eacfb71df8fe44bbef436b0b98e3d40d4e738be18d3d8f28e665
+compact_heap.hpp cebf5abfa80c9cc8ce286b2fa1b6722bb6c989f3d135425e6a6a5569983eb5fe
+tlsf_bounded.hpp 96519f69da7a7b4672285d1662705a7af1da5535ef9fad1189550c7690601640
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-compare-vgmtfazh/build
+[1/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_allocate.c.o
+[2/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_delete.c.o
+[3/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_cleanup.c.o
+[4/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_create.c.o
+[5/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_initialize.c.o
+[6/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_info_get.c.o
+[7/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_performance_info_get.c.o
+[8/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_performance_system_info_get.c.o
+[9/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_release.c.o
+[10/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_block_pool_prioritize.c.o
+[11/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_allocate.c.o
+[12/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_cleanup.c.o
+[13/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_create.c.o
+[14/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_initialize.c.o
+[15/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_delete.c.o
+[16/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_info_get.c.o
+[17/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_performance_info_get.c.o
+[18/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_performance_system_info_get.c.o
+[19/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_prioritize.c.o
+[20/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_pool_search.c.o
+[21/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_byte_release.c.o
+[22/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_cleanup.c.o
+[23/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_create.c.o
+[24/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_delete.c.o
+[25/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_info_get.c.o
+[26/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_get.c.o
+[27/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_performance_info_get.c.o
+[28/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_initialize.c.o
+[29/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_set_notify.c.o
+[30/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_performance_system_info_get.c.o
+[31/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_initialize_high_level.c.o
+[32/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_event_flags_set.c.o
+[33/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_initialize_kernel_enter.c.o
+[34/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_initialize_kernel_setup.c.o
+[35/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_misra.c.o
+[36/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_create.c.o
+[37/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_cleanup.c.o
+[38/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_get.c.o
+[39/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_delete.c.o
+[40/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_initialize.c.o
+[41/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_info_get.c.o
+[42/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_performance_system_info_get.c.o
+[43/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_performance_info_get.c.o
+[44/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_prioritize.c.o
+[45/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_priority_change.c.o
+[46/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_cleanup.c.o
+[47/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_mutex_put.c.o
+[48/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_create.c.o
+[49/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_delete.c.o
+[50/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_flush.c.o
+[51/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_info_get.c.o
+[52/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_initialize.c.o
+[53/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_front_send.c.o
+[54/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_performance_info_get.c.o
+[55/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_performance_system_info_get.c.o
+[56/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_prioritize.c.o
+[57/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_receive.c.o
+[58/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_send_notify.c.o
+[59/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_queue_send.c.o
+[60/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_ceiling_put.c.o
+[61/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_create.c.o
+[62/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_cleanup.c.o
+[63/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_pool_info_get.c.o
+[64/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_delete.c.o
+[65/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_initialize.c.o
+[66/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_info_get.c.o
+[67/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_get.c.o
+[68/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_performance_info_get.c.o
+[69/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_performance_system_info_get.c.o
+[70/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_put.c.o
+[71/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_prioritize.c.o
+[72/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_semaphore_put_notify.c.o
+[73/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_entry_exit_notify.c.o
+[74/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_create.c.o
+[75/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_delete.c.o
+[76/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_identify.c.o
+[77/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_info_get.c.o
+[78/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_initialize.c.o
+[79/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_performance_info_get.c.o
+[80/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_performance_system_info_get.c.o
+[81/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_preemption_change.c.o
+[82/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_relinquish.c.o
+[83/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_priority_change.c.o
+[84/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_reset.c.o
+[85/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_resume.c.o
+[86/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_shell_entry.c.o
+[87/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_sleep.c.o
+[88/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_stack_analyze.c.o
+[89/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_stack_error_handler.c.o
+[90/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_stack_error_notify.c.o
+[91/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_suspend.c.o
+[92/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_system_preempt_check.c.o
+[93/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_system_resume.c.o
+[94/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_time_slice.c.o
+[95/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_system_suspend.c.o
+[96/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_terminate.c.o
+[97/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_time_slice_change.c.o
+[98/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_timeout.c.o
+[99/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_time_get.c.o
+[100/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_thread_wait_abort.c.o
+[101/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_time_set.c.o
+[102/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_activate.c.o
+[103/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_change.c.o
+[104/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_create.c.o
+[105/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_deactivate.c.o
+[106/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_delete.c.o
+[107/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_expiration_process.c.o
+[108/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_performance_info_get.c.o
+[109/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_initialize.c.o
+[110/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_info_get.c.o
+[111/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_performance_system_info_get.c.o
+[112/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_system_activate.c.o
+[113/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_system_deactivate.c.o
+[114/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_buffer_full_notify.c.o
+[115/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_timer_thread_entry.c.o
+[116/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_disable.c.o
+[117/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_enable.c.o
+[118/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_event_filter.c.o
+[119/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_initialize.c.o
+[120/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_event_unfilter.c.o
+[121/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_interrupt_control.c.o
+[122/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_isr_enter_insert.c.o
+[123/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_isr_exit_insert.c.o
+[124/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_object_register.c.o
+[125/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_object_unregister.c.o
+[126/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/tx_trace_user_event_insert.c.o
+[127/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_allocate.c.o
+[128/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_pool_create.c.o
+[129/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_pool_prioritize.c.o
+[130/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_pool_delete.c.o
+[131/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_block_release.c.o
+[132/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_allocate.c.o
+[133/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_pool_create.c.o
+[134/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_pool_delete.c.o
+[135/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_pool_prioritize.c.o
+[136/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_pool_info_get.c.o
+[137/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_byte_release.c.o
+[138/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_create.c.o
+[139/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_get.c.o
+[140/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_info_get.c.o
+[141/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_delete.c.o
+[142/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_set.c.o
+[143/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_event_flags_set_notify.c.o
+[144/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_delete.c.o
+[145/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_create.c.o
+[146/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_get.c.o
+[147/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_info_get.c.o
+[148/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_prioritize.c.o
+[149/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_mutex_put.c.o
+[150/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_delete.c.o
+[151/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_create.c.o
+[152/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_flush.c.o
+[153/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_front_send.c.o
+[154/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_info_get.c.o
+[155/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_prioritize.c.o
+[156/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_receive.c.o
+[157/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_send.c.o
+[158/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_queue_send_notify.c.o
+[159/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_ceiling_put.c.o
+[160/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_create.c.o
+[161/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_info_get.c.o
+[162/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_delete.c.o
+[163/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_get.c.o
+[164/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_prioritize.c.o
+[165/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_put.c.o
+[166/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_semaphore_put_notify.c.o
+[167/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_delete.c.o
+[168/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_entry_exit_notify.c.o
+[169/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_create.c.o
+[170/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_info_get.c.o
+[171/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_preemption_change.c.o
+[172/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_priority_change.c.o
+[173/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_relinquish.c.o
+[174/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_reset.c.o
+[175/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_suspend.c.o
+[176/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_resume.c.o
+[177/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_terminate.c.o
+[178/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_time_slice_change.c.o
+[179/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_thread_wait_abort.c.o
+[180/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_change.c.o
+[181/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_activate.c.o
+[182/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_create.c.o
+[183/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_deactivate.c.o
+[184/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_delete.c.o
+[185/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/common/src/txe_timer_info_get.c.o
+[186/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_context_save.c.o
+[187/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_context_restore.c.o
+[188/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_interrupt_control.c.o
+[189/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_initialize_low_level.c.o
+/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_initialize_low_level.c: In function ‘_tx_linux_timer_interrupt’:
+/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_initialize_low_level.c:330:5: warning: ignoring return value of ‘nice’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  330 |     nice(10);
+      |     ^~~~~~~~
+[190/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_schedule.c.o
+[191/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_system_return.c.o
+[192/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_stack_build.c.o
+/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_stack_build.c: In function ‘_tx_linux_thread_entry’:
+/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_thread_stack_build.c:142:5: warning: ignoring return value of ‘nice’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  142 |     nice(20);
+      |     ^~~~~~~~
+[193/205] Building C object CMakeFiles/tx.dir/tmp/mnemosyne-compare-vgmtfazh/threadx/ports/linux/gnu/src/tx_timer_interrupt.c.o
+[194/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/list.c.o
+[195/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/portable/ThirdParty/GCC/Posix/utils/wait_for_event.c.o
+[196/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/portable/MemMang/heap_4.c.o
+[197/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/portable/ThirdParty/GCC/Posix/port.c.o
+[198/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/queue.c.o
+[199/205] Linking C static library libtx.a
+[200/205] Building C object CMakeFiles/fr.dir/tmp/mnemosyne-compare-vgmtfazh/freertos/tasks.c.o
+[201/205] Linking C static library libfr.a
+[202/205] Building CXX object CMakeFiles/bench_freertos.dir/freertos.cpp.o
+[203/205] Linking CXX executable bench_freertos
+[204/205] Building CXX object CMakeFiles/bench_threadx.dir/threadx.cpp.o
+[205/205] Linking CXX executable bench_threadx
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Pinned CPU: 0
+Repeat: 0
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=24,clock_pair_ns_p95=52,clock_pair_ns_p99=119,clock_pair_ns_max=246
+ThreadX sizeof(TX_BYTE_POOL)=96 sizeof(ULONG)=4 compact=104 TLSF=696
+allocator=compact,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1527,allocate_ok_ns_p95=1924,allocate_ok_ns_p99=2162,allocate_ok_ns_max=289704,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1518,release_ns_p95=1958,release_ns_p99=2165,release_ns_max=482443
+allocator=tlsf64kS4,workload=small8to128,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=50061,allocate_ok_ns_p50=80,allocate_ok_ns_p95=160,allocate_ok_ns_p99=247,allocate_ok_ns_max=46338,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=59,release_ns_p95=125,release_ns_p99=215,release_ns_max=42413
+allocator=ThreadX_byte_pool,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2009,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=50061,allocate_ok_ns_p50=3176,allocate_ok_ns_p95=10258,allocate_ok_ns_p99=13125,allocate_ok_ns_max=331267,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=95,release_ns_p95=189,release_ns_p99=251,release_ns_max=85469
+allocator=compact,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=20961,allocate_ok_ns_p50=750,allocate_ok_ns_p95=1016,allocate_ok_ns_p99=1146,allocate_ok_ns_max=43878,allocate_fail_ns_count=29100,allocate_fail_ns_p50=853,allocate_fail_ns_p95=1107,allocate_fail_ns_p99=1239,allocate_fail_ns_max=42613,release_ns_count=20910,release_ns_p50=815,release_ns_p95=1133,release_ns_p99=1290,release_ns_max=62722
+allocator=tlsf64kS4,workload=mixed1to4096,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=19840,allocate_ok_ns_p50=104,allocate_ok_ns_p95=148,allocate_ok_ns_p99=257,allocate_ok_ns_max=4114,allocate_fail_ns_count=30221,allocate_fail_ns_p50=51,allocate_fail_ns_p95=76,allocate_fail_ns_p99=140,allocate_fail_ns_max=4281,release_ns_count=19792,release_ns_p50=78,release_ns_p95=134,release_ns_p99=217,release_ns_max=15361
+allocator=ThreadX_byte_pool,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2033,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=21016,allocate_ok_ns_p50=2162,allocate_ok_ns_p95=4910,allocate_ok_ns_p99=6104,allocate_ok_ns_max=94565,allocate_fail_ns_count=29045,allocate_fail_ns_p50=4378,allocate_fail_ns_p95=6735,allocate_fail_ns_p99=7802,allocate_fail_ns_max=195905,release_ns_count=20965,release_ns_p50=106,release_ns_p95=230,release_ns_p99=280,release_ns_max=7713
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=24,clock_pair_ns_p95=54,clock_pair_ns_p99=113,clock_pair_ns_max=232
+allocator=FreeRTOS_heap4,workload=small8to128,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1622,allocate_ok_ns_p95=2043,allocate_ok_ns_p99=2307,allocate_ok_ns_max=820239,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1615,release_ns_p95=2038,release_ns_p99=2340,release_ns_max=75775
+allocator=FreeRTOS_heap4,workload=mixed1to4096,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=20974,allocate_ok_ns_p50=1678,allocate_ok_ns_p95=2124,allocate_ok_ns_p99=2331,allocate_ok_ns_max=22745,allocate_fail_ns_count=29087,allocate_fail_ns_p50=1730,allocate_fail_ns_p95=2195,allocate_fail_ns_p99=2400,allocate_fail_ns_max=48067,release_ns_count=20925,release_ns_p50=1680,release_ns_p95=2131,release_ns_p99=2346,release_ns_max=27368
+Repeat: 1
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=26,clock_pair_ns_p95=46,clock_pair_ns_p99=58,clock_pair_ns_max=3648
+ThreadX sizeof(TX_BYTE_POOL)=96 sizeof(ULONG)=4 compact=104 TLSF=696
+allocator=compact,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1454,allocate_ok_ns_p95=1912,allocate_ok_ns_p99=2169,allocate_ok_ns_max=243618,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1428,release_ns_p95=1917,release_ns_p99=2173,release_ns_max=267301
+allocator=tlsf64kS4,workload=small8to128,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=50061,allocate_ok_ns_p50=77,allocate_ok_ns_p95=130,allocate_ok_ns_p99=226,allocate_ok_ns_max=4059,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=57,release_ns_p95=103,release_ns_p99=170,release_ns_max=4352
+allocator=ThreadX_byte_pool,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2009,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=50061,allocate_ok_ns_p50=4344,allocate_ok_ns_p95=10854,allocate_ok_ns_p99=13130,allocate_ok_ns_max=187978,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=105,release_ns_p95=213,release_ns_p99=256,release_ns_max=22288
+allocator=compact,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=20961,allocate_ok_ns_p50=760,allocate_ok_ns_p95=1046,allocate_ok_ns_p99=1202,allocate_ok_ns_max=41094,allocate_fail_ns_count=29100,allocate_fail_ns_p50=867,allocate_fail_ns_p95=1141,allocate_fail_ns_p99=1304,allocate_fail_ns_max=46122,release_ns_count=20910,release_ns_p50=828,release_ns_p95=1161,release_ns_p99=1326,release_ns_max=52570
+allocator=tlsf64kS4,workload=mixed1to4096,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=19840,allocate_ok_ns_p50=102,allocate_ok_ns_p95=146,allocate_ok_ns_p99=263,allocate_ok_ns_max=4511,allocate_fail_ns_count=30221,allocate_fail_ns_p50=48,allocate_fail_ns_p95=71,allocate_fail_ns_p99=144,allocate_fail_ns_max=4356,release_ns_count=19792,release_ns_p50=75,release_ns_p95=135,release_ns_p99=220,release_ns_max=4459
+allocator=ThreadX_byte_pool,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2033,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=21016,allocate_ok_ns_p50=2257,allocate_ok_ns_p95=5161,allocate_ok_ns_p99=6333,allocate_ok_ns_max=383349,allocate_fail_ns_count=29045,allocate_fail_ns_p50=4565,allocate_fail_ns_p95=7033,allocate_fail_ns_p99=7991,allocate_fail_ns_max=431924,release_ns_count=20965,release_ns_p50=110,release_ns_p95=235,release_ns_p99=281,release_ns_max=42399
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=24,clock_pair_ns_p95=44,clock_pair_ns_p99=111,clock_pair_ns_max=219
+allocator=FreeRTOS_heap4,workload=small8to128,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1676,allocate_ok_ns_p95=2137,allocate_ok_ns_p99=2377,allocate_ok_ns_max=36743,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1667,release_ns_p95=2129,release_ns_p99=2372,release_ns_max=39912
+allocator=FreeRTOS_heap4,workload=mixed1to4096,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=20974,allocate_ok_ns_p50=1725,allocate_ok_ns_p95=2173,allocate_ok_ns_p99=2368,allocate_ok_ns_max=193979,allocate_fail_ns_count=29087,allocate_fail_ns_p50=1781,allocate_fail_ns_p95=2239,allocate_fail_ns_p99=2446,allocate_fail_ns_max=24263,release_ns_count=20925,release_ns_p50=1729,release_ns_p95=2178,release_ns_p99=2373,release_ns_max=30284
+Repeat: 2
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=23,clock_pair_ns_p95=45,clock_pair_ns_p99=112,clock_pair_ns_max=251
+ThreadX sizeof(TX_BYTE_POOL)=96 sizeof(ULONG)=4 compact=104 TLSF=696
+allocator=compact,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1490,allocate_ok_ns_p95=1900,allocate_ok_ns_p99=2120,allocate_ok_ns_max=170607,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1480,release_ns_p95=1925,release_ns_p99=2136,release_ns_max=187148
+allocator=tlsf64kS4,workload=small8to128,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=50061,allocate_ok_ns_p50=90,allocate_ok_ns_p95=217,allocate_ok_ns_p99=256,allocate_ok_ns_max=46083,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=72,release_ns_p95=146,release_ns_p99=221,release_ns_max=14835
+allocator=ThreadX_byte_pool,workload=small8to128,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2009,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=50061,allocate_ok_ns_p50=5761,allocate_ok_ns_p95=12177,allocate_ok_ns_p99=13663,allocate_ok_ns_max=64422,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=165,release_ns_p95=240,release_ns_p99=262,release_ns_max=47571
+allocator=compact,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2044,capacity16_after_coalescing=2044,largest_before=65408,largest_after=65408,allocate_ok_ns_count=20961,allocate_ok_ns_p50=825,allocate_ok_ns_p95=1091,allocate_ok_ns_p99=1203,allocate_ok_ns_max=40211,allocate_fail_ns_count=29100,allocate_fail_ns_p50=935,allocate_fail_ns_p95=1185,allocate_fail_ns_p99=1284,allocate_fail_ns_max=48822,release_ns_count=20910,release_ns_p50=890,release_ns_p95=1187,release_ns_p99=1313,release_ns_max=44947
+allocator=tlsf64kS4,workload=mixed1to4096,reserved=65536,control_reserved=704,backing=64832,capacity16_before=810,capacity16_after=810,capacity16_after_coalescing=810,largest_before=57280,largest_after=57280,allocate_ok_ns_count=19840,allocate_ok_ns_p50=116,allocate_ok_ns_p95=252,allocate_ok_ns_p99=285,allocate_ok_ns_max=573,allocate_fail_ns_count=30221,allocate_fail_ns_p50=65,allocate_fail_ns_p95=135,allocate_fail_ns_p99=215,allocate_fail_ns_max=3643,release_ns_count=19792,release_ns_p50=88,release_ns_p95=185,release_ns_p99=259,release_ns_max=3761
+allocator=ThreadX_byte_pool,workload=mixed1to4096,reserved=65536,control_reserved=112,backing=65424,capacity16_before=2044,capacity16_after=2033,capacity16_after_coalescing=2044,largest_before=65392,largest_after=65392,allocate_ok_ns_count=21016,allocate_ok_ns_p50=3107,allocate_ok_ns_p95=5878,allocate_ok_ns_p99=6543,allocate_ok_ns_max=204501,allocate_fail_ns_count=29045,allocate_fail_ns_p50=6336,allocate_fail_ns_p95=7185,allocate_fail_ns_p99=9762,allocate_fail_ns_max=12139887,release_ns_count=20965,release_ns_p50=180,release_ns_p95=256,release_ns_p99=278,release_ns_max=227577
+host_thread_policy=0 priority=0 sizeof(void*)=8
+,clock_pair_ns_count=10000,clock_pair_ns_p50=25,clock_pair_ns_p95=44,clock_pair_ns_p99=51,clock_pair_ns_max=2241361
+allocator=FreeRTOS_heap4,workload=small8to128,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=50061,allocate_ok_ns_p50=1736,allocate_ok_ns_p95=2155,allocate_ok_ns_p99=2394,allocate_ok_ns_max=24591,allocate_fail_ns_count=0,allocate_fail_ns_p50=0,allocate_fail_ns_p95=0,allocate_fail_ns_p99=0,allocate_fail_ns_max=0,release_ns_count=49939,release_ns_p50=1727,release_ns_p95=2145,release_ns_p99=2394,release_ns_max=26669
+allocator=FreeRTOS_heap4,workload=mixed1to4096,reserved=65536,control_reserved=64,backing=65472,capacity16_before=2045,capacity16_after=2045,capacity16_after_coalescing=2045,largest_before=65440,largest_after=65440,allocate_ok_ns_count=20974,allocate_ok_ns_p50=1751,allocate_ok_ns_p95=2173,allocate_ok_ns_p99=2442,allocate_ok_ns_max=2157410,allocate_fail_ns_count=29087,allocate_fail_ns_p50=1810,allocate_fail_ns_p95=2253,allocate_fail_ns_p99=2514,allocate_fail_ns_max=3444003,release_ns_count=20925,release_ns_p50=1756,release_ns_p95=2212,release_ns_p99=2472,release_ns_max=1096731
+Retained source/build: /tmp/mnemosyne-compare-vgmtfazh
+
+Verified heap4 .bss =64 bytes
+                 U abort
+                 U memset
+0000000000000390 0000000000000040 T pvPortCalloc
+0000000000000000 0000000000000217 T pvPortMalloc
+0000000000000000 0000000000000005 t pvPortMalloc.cold
+0000000000000020 0000000000000008 b pxEnd
+                 U ucHeap
+                 U vPortEnterCritical
+                 U vPortExitCritical
+0000000000000220 0000000000000112 T vPortFree
+0000000000000005 0000000000000005 t vPortFree.cold
+00000000000003d0 00000000000000be T vPortGetHeapStats
+0000000000000490 000000000000003c T vPortHeapResetState
+0000000000000380 0000000000000005 T vPortInitialiseBlocks
+                 U vTaskSuspendAll
+0000000000000018 0000000000000008 b xFreeBytesRemaining
+0000000000000010 0000000000000008 b xMinimumEverFreeBytesRemaining
+0000000000000008 0000000000000008 b xNumberOfSuccessfulAllocations
+0000000000000000 0000000000000008 b xNumberOfSuccessfulFrees
+0000000000000340 000000000000000c T xPortGetFreeHeapSize
+0000000000000350 000000000000000c T xPortGetMinimumEverFreeHeapSize
+0000000000000360 0000000000000013 T xPortResetHeapMinimumEverFreeHeapSize
+0000000000000030 0000000000000010 b xStart
+                 U xTaskResumeAll
+Fixture SHA256 b64be5d98d63b6eec161702fa7fdff8ea903300261e763a9c1f60994e4e855ff examples/allocator-comparison/CMakeLists.txt
+Fixture SHA256 81ba8201a09cf57fd7f41ecee4ffc3410d77693781398c17fb3a4affa22d751c examples/allocator-comparison/FreeRTOSConfig.h
+Fixture SHA256 cc7dd53a33b3e3c43b6549089238bf79a7566713592ad591aeaafeb3f6dd9c74 examples/allocator-comparison/freertos.cpp
+Fixture SHA256 d5ebc3df8a2bfa252e0d0f164e0d3aabbe2dba82b96b24bc3021cc92b2df732d examples/allocator-comparison/run.py
+Fixture SHA256 43b034972bfaec991f50b243302016f7dd4a08330d10864e0fd66362e109ee86 examples/allocator-comparison/threadx.cpp
+Fixture SHA256 f8e6da2be5b9683b8abfca3c9609abc562b722051422a9a2c6e083563c155c4f examples/allocator-comparison/trace.hpp
