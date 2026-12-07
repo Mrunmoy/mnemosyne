@@ -1,18 +1,21 @@
 #pragma once
 #include "core.hpp"
+#include "ownership_failure.hpp"
 namespace mnemosyne {
 // release_fn must succeed for valid live ownership. Serialize externally.
 class exclusive_lease {
     resource owner_{};
     allocation storage_{};
+    ownership_failure_handler failure_{};
 public:
     exclusive_lease() = default;
-    exclusive_lease(resource owner, allocation storage) noexcept : owner_(owner), storage_(storage) {}
+    exclusive_lease(resource owner, allocation storage, ownership_failure_handler failure = nullptr) noexcept
+        : owner_(owner), storage_(storage), failure_(failure) {}
     exclusive_lease(const exclusive_lease&) = delete;
     exclusive_lease& operator=(const exclusive_lease&) = delete;
-    exclusive_lease(exclusive_lease&& other) noexcept : owner_(other.owner_), storage_(other.storage_) { other.storage_ = {}; }
+    exclusive_lease(exclusive_lease&& other) noexcept : owner_(other.owner_), storage_(other.storage_), failure_(other.failure_) { other.storage_ = {}; }
     exclusive_lease& operator=(exclusive_lease&&) = delete;
-    ~exclusive_lease() { (void)reset(); }
+    ~exclusive_lease() { const auto status = reset(); if (status != error::none) ownership_contract_failure(status, failure_); }
     allocation view() const noexcept { return storage_; }
     error reset() noexcept {
         if (!storage_.data) return error::none;
@@ -27,10 +30,12 @@ class shared_lease_control {
     resource owner_{};
     allocation storage_{};
     std::size_t references_{};
+    ownership_failure_handler failure_{};
 public:
     shared_lease_control() = default;
     shared_lease_control(const shared_lease_control&) = delete;
     shared_lease_control& operator=(const shared_lease_control&) = delete;
+    ~shared_lease_control() { if (references_) ownership_contract_failure(error::busy, failure_); }
     std::size_t references() const noexcept { return references_; }
 };
 // Control storage and resource outlive every lease; all operations require external serialization.
@@ -43,11 +48,11 @@ public:
     shared_read_lease& operator=(const shared_read_lease&) = delete;
     shared_read_lease(shared_read_lease&& other) noexcept : control_(other.control_) { other.control_ = nullptr; }
     shared_read_lease& operator=(shared_read_lease&&) = delete;
-    ~shared_read_lease() { (void)reset(); }
-    static result<shared_read_lease> create(shared_lease_control& c, resource owner, allocation memory) noexcept {
+    ~shared_read_lease() { const auto status = reset(); if (status != error::none) ownership_contract_failure(status, control_->failure_); }
+    static result<shared_read_lease> create(shared_lease_control& c, resource owner, allocation memory, ownership_failure_handler failure = nullptr) noexcept {
         if (c.references_) return {{}, error::busy};
         if (!memory.data || !memory.size || !owner.release_fn) return {{}, error::invalid_argument};
-        c.owner_ = owner; c.storage_ = memory; c.references_ = 1;
+        c.owner_ = owner; c.storage_ = memory; c.references_ = 1; c.failure_ = failure;
         return {shared_read_lease(c)};
     }
     result<shared_read_lease> share() const noexcept {

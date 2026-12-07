@@ -1,0 +1,3 @@
+         U __aeabi_uldivmod
+         U memcpy
+         U memset

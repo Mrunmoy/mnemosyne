@@ -1,5 +1,6 @@
 #pragma once
 #include "core.hpp"
+#include "ownership_failure.hpp"
 namespace mnemosyne {
 enum class dma_direction { to_device, from_device, bidirectional };
 struct dma_hooks {
@@ -10,7 +11,8 @@ struct dma_hooks {
     error (*finish)(void*, allocation, dma_direction) noexcept{};
     void (*unmap)(void*, std::uint64_t, std::size_t) noexcept{};
 };
-// Explicit release: destruction never recycles memory still accessible to hardware.
+// Explicit release is mandatory before destruction. For recoverable abandonment,
+// use buffer_registry and dma_transfer from recovery.hpp.
 class dma_buffer {
     allocation memory_{};
     resource owner_{};
@@ -18,8 +20,10 @@ class dma_buffer {
     std::uint64_t device_address_{};
     dma_direction direction_{};
     bool device_owned_{};
+    ownership_failure_handler failure_{};
 public:
-    dma_buffer() = default;
+    explicit dma_buffer(ownership_failure_handler failure = nullptr) noexcept : failure_(failure) {}
+    ~dma_buffer() { if (memory_.data) ownership_contract_failure(error::busy, failure_); }
     dma_buffer(const dma_buffer&) = delete;
     dma_buffer& operator=(const dma_buffer&) = delete;
     error initialize(allocation memory, resource owner, dma_hooks hooks, std::size_t cache_line) noexcept {
@@ -32,6 +36,8 @@ public:
         memory_ = memory; owner_ = owner; hooks_ = hooks; return error::none;
     }
     error submit(dma_direction direction) noexcept {
+        if (direction != dma_direction::to_device && direction != dma_direction::from_device && direction != dma_direction::bidirectional)
+            return error::invalid_argument;
         if (!memory_.data) return error::invalid_argument;
         if (device_owned_) return error::busy;
         auto mapped = hooks_.map(hooks_.context, memory_, direction);
