@@ -1,0 +1,51 @@
+-- The CXX compiler identification is GNU 14.3.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-final-installed-m0/package-build
+[ 12%] Building CXX object CMakeFiles/runtime.dir/src/runtime.cpp.obj
+[ 25%] Building CXX object CMakeFiles/failure_policy.dir/src/failure_policy.cpp.obj
+[ 37%] Linking CXX static library libfailure_policy.a
+[ 37%] Built target failure_policy
+[ 50%] Linking CXX static library libruntime.a
+[ 50%] Built target runtime
+[ 75%] Building CXX object CMakeFiles/global_c.dir/src/global_c.cpp.obj
+[ 75%] Building CXX object CMakeFiles/global_new_noexcept.dir/src/global_new_noexcept.cpp.obj
+[ 87%] Linking CXX static library libglobal_new_noexcept.a
+[100%] Linking CXX static library libglobal_c.a
+[100%] Built target global_c
+[100%] Built target global_new_noexcept
+-- The CXX compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-final-installed-m0/consumer-build
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x2): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+   text	   data	    bss	    dec	    hex	filename
+   6545	     80	   8112	  14737	   3991	/tmp/mnemosyne-final-installed-m0/consumer-build/acceptance.elf
+Mnemosyne Cortex-M0 exception-disabled runtime acceptance
+heap capacity=4096
+heap control bytes=948
+verified final free bytes=4096
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1312
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+PASS installed ARM consumer: microbit (/tmp/mnemosyne-final-installed-m0)

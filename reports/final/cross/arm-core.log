@@ -1,0 +1,43 @@
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_pages(mnemosyne::page_allocator&, std::span<long long unsigned int>, std::span<mnemosyne::page_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:48:29: note: parameter passing for argument of type 'std::span<long long unsigned int>' changed in GCC 7.1
+   48 | extern "C" mnemosyne::error probe_pages(mnemosyne::page_allocator &p,
+      |                             ^~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:48:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_regions(mnemosyne::region_manager&, std::span<const mnemosyne::region_descriptor>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:64:1: note: parameter passing for argument of type 'std::span<const mnemosyne::region_descriptor>' changed in GCC 7.1
+   64 | probe_regions(mnemosyne::region_manager &manager,
+      | ^~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_buddy(mnemosyne::buddy_allocator&, std::span<mnemosyne::buddy_node>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:142:29: note: parameter passing for argument of type 'std::span<mnemosyne::buddy_node>' changed in GCC 7.1
+  142 | extern "C" mnemosyne::error probe_buddy(mnemosyne::buddy_allocator &buddy,
+      |                             ^~~~~~~~~~~
+In file included from /home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:187:
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp: In function 'mnemosyne::result<unsigned int> probe_scatter_recovery(mnemosyne::buffer_registry&, std::span<const mnemosyne::dma_transfer_token>, std::span<mnemosyne::dma_segment>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp:49:1: note: parameter passing for argument of type 'std::span<const mnemosyne::dma_transfer_token>' changed in GCC 7.1
+   49 | probe_scatter_recovery(mnemosyne::buffer_registry &registry,
+      | ^~~~~~~~~~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp:49:1: note: parameter passing for argument of type 'std::span<mnemosyne::dma_segment>' changed in GCC 7.1
+In file included from /home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:189:
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp: In member function 'mnemosyne::error mnemosyne::page_reference_pool::initialize(std::span<mnemosyne::page_owner_record>, std::span<mnemosyne::page_reference_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp:54:11: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+   54 |     error initialize(std::span<page_owner_record> owners,
+      |           ^~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp:54:11: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_page_sharing(mnemosyne::page_reference_pool&, mnemosyne::page_allocator&, mnemosyne::page_allocation, std::span<mnemosyne::page_owner_record>, std::span<mnemosyne::page_reference_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:207:1: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+  207 | probe_page_sharing(mnemosyne::page_reference_pool &pool, mnemosyne::page_allocator &source,
+      | ^~~~~~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:207:1: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:212:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+  212 |     auto e = pool.initialize(owners, refs);
+      |              ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:212:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:212:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+         U __aeabi_uldivmod
+         U __ctzdi2
+         U memcpy
+         U memset
+   text	   data	    bss	    dec	    hex	filename
+  22448	      0	      0	  22448	   57b0	/tmp/mnemosyne-final-arm-core/core_probe.o
+PASS: instantiated core dependency audit; artifacts: /tmp/mnemosyne-final-arm-core
+Stack usage records are in core_probe.su; these are per-function static estimates, not call-chain maxima.

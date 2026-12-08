@@ -19,3 +19,7 @@ Components include fixed/object pools, checkpoint arenas, first-fit and bounded 
 Read [contracts](docs/contracts.md), [heap](docs/heap.md), [static allocation](docs/static.md), [physical memory and DMA](docs/physical.md), [buddy](docs/buddy.md), [runtime](docs/runtime.md), and [validation status](docs/status.md) before integration. The experimental segregated heap is distinct from [bounded TLSF](docs/tlsf-bounded.md); the latter has separate checked and precondition-based modes. Platform protection, MMU/MPU configuration and hardware cache operations belong to injected platform services.
 
 Reports distinguish operation selections, successful verified allocations, exhaustion, fuzz inputs and actual wall-clock duration. No finite test campaign establishes absence of allocator defects.
+
+## Qualification artifacts
+
+See [the consolidated report](docs/qualification-report.md), [capability matrix and limitations](docs/capability-matrix.md), [embedded memory footprint](docs/embedded-footprint.md), and [actual RTOS allocator benchmarks](reports/allocator-comparison-summary.md). Exact historical endurance manifests and complete logs are preserved in `reports/endurance/`; final integration evidence is in `reports/final/`.

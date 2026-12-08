@@ -1,0 +1,142 @@
+[
+  {
+    "name": "arm-throwing",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "examples/arm/build.sh"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {},
+    "returncode": 0,
+    "seconds": 3.0488304070022423,
+    "sha256": "0bdb98a5614e1aebcdcdc8aaecf3fe3c51ec51d9b0380573b68bf7410843c30b"
+  },
+  {
+    "name": "arm-allocator-variants",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "python3",
+      "tools/check_allocator_firmware.py",
+      "--output",
+      "/tmp/mnemosyne-final-arm-variants"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {},
+    "returncode": 0,
+    "seconds": 6.4555565220071,
+    "sha256": "ec5ae521b804f04a3b0f9ad9a5f150e02fcb3f5aa4b28d44dafe59ce857b1631"
+  },
+  {
+    "name": "arm-installed-m4",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "tools/check_installed_arm.sh"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {
+      "ARM_BUILD_DIR": "/tmp/mnemosyne-final-installed-m4"
+    },
+    "returncode": 0,
+    "seconds": 2.7572996980161406,
+    "sha256": "66c86f4e4ae1f63bb9a4247ce2886ae8ff30c81a92aa643d5bdc028ae3ccab50"
+  },
+  {
+    "name": "arm-installed-m0",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "tools/check_installed_arm.sh"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {
+      "ARM_BUILD_DIR": "/tmp/mnemosyne-final-installed-m0",
+      "ARM_BOARD": "microbit"
+    },
+    "returncode": 0,
+    "seconds": 2.5768373619939666,
+    "sha256": "bd3fb02d88915edc9ffa958aba68910ca331cb41d2f07c5e1fd87bf6bd542f25"
+  },
+  {
+    "name": "arm-ownership",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "examples/ownership_arm/build.sh"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {},
+    "returncode": 0,
+    "seconds": 0.9236081969866063,
+    "sha256": "59371f7d508f691922c3b04c5368a367feebf828a693713e3c853a93c430802f"
+  },
+  {
+    "name": "arm-core",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "tools/check_core.sh",
+      "-mcpu=cortex-m4",
+      "-mthumb"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {
+      "CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "NM": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-nm",
+      "SIZE": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-size",
+      "MNEMOSYNE_CHECK_DIR": "/tmp/mnemosyne-final-arm-core"
+    },
+    "returncode": 0,
+    "seconds": 2.159653784998227,
+    "sha256": "ea15b9d49637f8d0bb176efa4a435e5a689988dce8585a548b8ab1b2236d8ca1"
+  },
+  {
+    "name": "aarch64",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "command": [
+      "bash",
+      "tools/check_aarch64.sh"
+    ],
+    "toolchain": {
+      "ARM_CXX": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+      "QEMU_ARM": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "AARCH64_CXX": "/nix/store/620wxb05w8yirl55hwq53cd4iz8k41rq-aarch64-unknown-linux-gnu-gcc-wrapper-13.2.0/bin/aarch64-unknown-linux-gnu-g++",
+      "QEMU_AARCH64": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64"
+    },
+    "extra_env": {},
+    "returncode": 0,
+    "seconds": 109.36922063300153,
+    "sha256": "54a32350a566e52c14e2711900113e30fc95fe5731b012c55618f130afaa4a62"
+  }
+]

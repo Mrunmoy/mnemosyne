@@ -1,0 +1,48 @@
+Loading Zephyr default modules (Zephyr base).
+-- Application: /home/mrumoy/sandbox/cpp/mnemosyne/examples/zephyr
+-- CMake version: 3.22.1
+-- Found Python3: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.10") found components: Interpreter 
+-- Cache files will be written to: /tmp/mnemosyne-zephyr-pzrfscgg/source/.cache
+-- Zephyr version: 4.3.99 (/tmp/mnemosyne-zephyr-pzrfscgg/source), build: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: native_sim, qualifiers: native/64
+-- Found toolchain: host (gcc/ld)
+-- Could NOT find Dtc (missing: DTC) (Required is at least version "1.4.6")
+-- Found BOARD.dts: /tmp/mnemosyne-zephyr-pzrfscgg/source/boards/native/native_sim/native_sim_64.dts
+-- Generated zephyr.dts: /tmp/mnemosyne-final-zephyr/zephyr/zephyr.dts
+-- Generated pickled edt: /tmp/mnemosyne-final-zephyr/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /tmp/mnemosyne-final-zephyr/zephyr/include/generated/zephyr/devicetree_generated.h
+Parsing /tmp/mnemosyne-zephyr-pzrfscgg/source/Kconfig
+Loaded configuration '/tmp/mnemosyne-zephyr-pzrfscgg/source/boards/native/native_sim/native_sim_64_defconfig'
+Merged configuration '/home/mrumoy/sandbox/cpp/mnemosyne/examples/zephyr/prj.conf'
+Configuration saved to '/tmp/mnemosyne-final-zephyr/zephyr/.config'
+Kconfig header saved to '/tmp/mnemosyne-final-zephyr/zephyr/include/generated/zephyr/autoconf.h'
+-- Found GnuLd: /usr/bin/ld.bfd (found version "2.38") 
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/gcc
+-- Found gen_kobject_list: /tmp/mnemosyne-zephyr-pzrfscgg/source/scripts/build/gen_kobject_list.py
+CMake Warning at /tmp/mnemosyne-zephyr-pzrfscgg/source/CMakeLists.txt:2336 (message):
+  __ASSERT() statements are globally ENABLED
+
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-final-zephyr
+[1/96] Preparing syscall dependency handling
+
+[2/96] Generating include/generated/zephyr/version.h
+-- Zephyr version: 4.3.99 (/tmp/mnemosyne-zephyr-pzrfscgg/source), build: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88
+[3/96] Generating misc/generated/syscalls_subdirs.trigger
+[4/96] Generating misc/generated/syscalls.json, misc/generated/struct_tags.json
+[5/96] Generating include/generated/zephyr/syscall_dispatch.c, include/generated/zephyr/syscall_exports_llext.c, syscall_weakdefs_llext.c, include/generated/zephyr/syscall_list.h
+[6/96] Generating include/generated/device-api-sections.ld, include/generated/device-api-sections.cmake
+[7/96] Generating include/generated/zephyr/kobj-types-enum.h, include/generated/zephyr/otype-to-str.h, include/generated/zephyr/otype-to-size.h
+[8/96] Generating include/generated/zephyr/driver-validation.h
+[9/96] Building C object zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj
+FAILED: zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj 
+ccache /usr/bin/gcc -DKERNEL -DK_HEAP_MEM_POOL_SIZE=0 -D__ZEPHYR__=1 -I/tmp/mnemosyne-zephyr-pzrfscgg/source/kernel/include -I/tmp/mnemosyne-zephyr-pzrfscgg/source/arch/posix/include -I/tmp/mnemosyne-final-zephyr/zephyr/include/generated/zephyr -I/tmp/mnemosyne-zephyr-pzrfscgg/source/include -I/tmp/mnemosyne-final-zephyr/zephyr/include/generated -I/tmp/mnemosyne-zephyr-pzrfscgg/source/soc/native/inf_clock -I/tmp/mnemosyne-zephyr-pzrfscgg/source/boards/native/native_sim -I/tmp/mnemosyne-zephyr-pzrfscgg/source/scripts/native_simulator/common/src/include -I/tmp/mnemosyne-zephyr-pzrfscgg/source/scripts/native_simulator/native/src/include -fno-strict-aliasing -Os -imacros /tmp/mnemosyne-final-zephyr/zephyr/include/generated/zephyr/autoconf.h -fno-common -g -gdwarf-4 -fdiagnostics-color=always -Wall -Wformat -Wformat-security -Wno-format-zero-length -Wdouble-promotion -Wno-pointer-sign -Wpointer-arith -Wexpansion-to-defined -Wno-unused-but-set-variable -Werror=implicit-int -fno-pic -fno-pie -fno-asynchronous-unwind-tables -fno-reorder-functions --param=min-pagesize=0 -fno-defer-pop -fmacro-prefix-map=/home/mrumoy/sandbox/cpp/mnemosyne/examples/zephyr=CMAKE_SOURCE_DIR -fmacro-prefix-map=/tmp/mnemosyne-zephyr-pzrfscgg/source=ZEPHYR_BASE -ffunction-sections -fdata-sections -m64 -fPIC -fvisibility=hidden -fno-freestanding -std=c17 -fno-lto -MD -MT zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj -MF zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj.d -o zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj -c /tmp/mnemosyne-zephyr-pzrfscgg/source/arch/posix/core/offsets/offsets.c
+ccache: error: Failed to create temporary file for /run/user/1000/ccache-tmp/tmp.cpp_stdout.iIgeMX: Read-only file system
+ninja: build stopped: subcommand failed.
+timeout: failed to run command ‘/tmp/mnemosyne-final-zephyr/zephyr/zephyr.exe’: No such file or directory

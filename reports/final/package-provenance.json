@@ -1,0 +1,11 @@
+{
+  "source_commit": "d05deac09ee6da3eeaee366c85814614474c6035",
+  "version": "0.1.0-qualification",
+  "created_utc": "2026-12-08T09:33:16.029336+00:00",
+  "host": "x86_64",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "build_type": "MinSizeRel",
+  "runtime_global_new": true,
+  "runtime_global_c": true,
+  "remote_publication": false
+}

@@ -1,3 +1,5 @@
+> Historical foundation status. Current integrated qualification is documented in [qualification-report.md](qualification-report.md), [capability-matrix.md](capability-matrix.md) and [embedded-footprint.md](embedded-footprint.md).
+
 # Validation and delivery status — 7 December 2026
 
 This is a substantial initial subsystem, not completion of the entire production-qualification mission. Executed evidence is distinguished from unverified portability and planned endurance work. All implementation changes are local; nothing has been pushed or published. Elysium and the other ecosystem repositories were inspected read-only.

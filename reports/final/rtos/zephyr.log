@@ -1,0 +1,91 @@
+[1/88] Building C object zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj
+[2/88] Generating include/generated/zephyr/offsets.h
+[3/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/libc/validate_libc.c.obj
+[4/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/cpp/abi/cpp_dtors.c.obj
+[5/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/heap/heap.c.obj
+[6/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_packaged.c.obj
+[7/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/clock.c.obj
+[8/88] Building CXX object CMakeFiles/app.dir/main.cpp.obj
+[9/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/printk.c.obj
+[10/88] Linking CXX static library app/libapp.a
+[11/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/sem.c.obj
+[12/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/thread_entry.c.obj
+[13/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf.c.obj
+[14/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_complete.c.obj
+[15/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/assert.c.obj
+[16/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/dec.c.obj
+[17/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/hex.c.obj
+[18/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/rb.c.obj
+[19/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/timeutil.c.obj
+[20/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/bitmask.c.obj
+[21/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/getopt/getopt.c.obj
+[22/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/bitarray.c.obj
+[23/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/getopt/getopt_common.c.obj
+[24/88] Building C object zephyr/CMakeFiles/zephyr.dir/misc/generated/configs.c.obj
+[25/88] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/ring_buffer.c.obj
+[26/88] Building C object zephyr/CMakeFiles/zephyr.dir/subsys/tracing/tracing_none.c.obj
+[27/88] Building C object zephyr/arch/common/CMakeFiles/arch__common.dir/init.c.obj
+[28/88] Linking C static library zephyr/libzephyr.a
+[29/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/irq.c.obj
+[30/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/posix_core_nsi.c.obj
+[31/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/cpuhalt.c.obj
+[32/88] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/native_tasks.c.obj
+[33/88] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/native_remap.c.obj
+[34/88] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/soc.c.obj
+[35/88] Linking C static library zephyr/soc/soc/native/libsoc__native__inf_clock.a
+[36/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/fatal.c.obj
+[37/88] Generating linker_zephyr_pre0.cmd
+[38/88] Building C object zephyr/CMakeFiles/zephyr_pre0.dir/misc/empty_file.c.obj
+[39/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/thread.c.obj
+[40/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/cmdline.c.obj
+[41/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/cpu_wait.c.obj
+[42/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/nsi_if.c.obj
+[43/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/misc.c.obj
+[44/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/posix_arch_if.c.obj
+[45/88] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/irq_handler.c.obj
+[46/88] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/swap.c.obj
+[47/88] Linking C static library zephyr/boards/native/native_sim/libboards__native__native_sim.a
+[48/88] Linking C static library zephyr/arch/arch/posix/core/libarch__posix__core.a
+[49/88] Linking C static library zephyr/arch/common/libarch__common.a
+[50/88] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/sys_clock_init.c.obj
+[51/88] Building C object zephyr/drivers/console/CMakeFiles/drivers__console.dir/posix_arch_console.c.obj
+[52/88] Linking C static library zephyr/drivers/console/libdrivers__console.a
+[53/88] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/native_sim_timer.c.obj
+[54/88] Linking C static library zephyr/drivers/timer/libdrivers__timer.a
+[55/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/main_weak.c.obj
+[56/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/banner.c.obj
+[57/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/busy_wait.c.obj
+[58/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/device.c.obj
+[59/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/errno.c.obj
+[60/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/fatal.c.obj
+[61/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/init.c.obj
+[62/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/kheap.c.obj
+[63/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/float.c.obj
+[64/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/version.c.obj
+[65/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mem_slab.c.obj
+[66/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/idle.c.obj
+[67/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mailbox.c.obj
+[68/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/msg_q.c.obj
+[69/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mutex.c.obj
+[70/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sem.c.obj
+[71/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/queue.c.obj
+[72/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/system_work_q.c.obj
+[73/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/stack.c.obj
+[74/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/condvar.c.obj
+[75/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/work.c.obj
+[76/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/thread.c.obj
+[77/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/pipe.c.obj
+[78/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeslicing.c.obj
+[79/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sched.c.obj
+[80/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/spinlock_validate.c.obj
+[81/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeout.c.obj
+[82/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timer.c.obj
+[83/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mempool.c.obj
+[84/88] Building C object zephyr/kernel/CMakeFiles/kernel.dir/dynamic_disabled.c.obj
+[85/88] Linking C static library zephyr/kernel/libkernel.a
+[86/88] Linking CXX executable zephyr/zephyr.elf
+Generating files from /tmp/mnemosyne-final-zephyr/zephyr/zephyr.elf for board: native_sim/native/64
+[87/88] Building native simulator runner, and linking final executable
+[88/88] Running utility command for native_runner_executable
+*** Booting Zephyr OS build ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88 ***
+MNEMOSYNE ZEPHYR PASS: priority inheritance/restoration, cross-thread release, slab exhaustion; 60000 allocator cycles, 20000 native slab cycles

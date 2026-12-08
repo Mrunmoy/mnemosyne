@@ -1,0 +1,29 @@
+{
+  "variant": "external_256",
+  "compiler": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+  "qemu": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+  "flags": [
+    "-std=c++20",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfloat-abi=soft",
+    "-Os",
+    "-g",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-rtti",
+    "-fno-threadsafe-statics",
+    "-fno-builtin",
+    "-fstack-usage",
+    "-I/home/mrumoy/sandbox/cpp/mnemosyne/include"
+  ],
+  "elf_sha256": "cb422ee1416dd0c3a0dfbc277198af8ae069e229ba99c376f7c676ffe8ee25cb",
+  "input_sha256": {
+    "/home/mrumoy/sandbox/cpp/mnemosyne/src/runtime.cpp": "d9993e0af5282fdd73cdd5559082d3a6cddf221c3b8a76fb039c4c1f75b4c0cb",
+    "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_new.cpp": "c8e49399f774c8b3c4ef611ebd3e4169ca737e0df5828e4d90a36e2f6096238a",
+    "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_c.cpp": "0d7eb4fb6e752f90db96ea1fe3a95f2721ebbffd8d0b497223f5779bd9fa5e9c",
+    "/tmp/mnemosyne-final-three-heaps/external_256/acceptance.cpp": "ec05cbfd568385184e213a75e2f650aa16ff15128f7be4c2b3e91efe3846bd82",
+    "/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/heap.hpp": "dba70a98c4d6c3a28faa6e3ae43fd8242fae577d394a597359751a62cbe33e2f",
+    "/tmp/mnemosyne-final-three-heaps/external_256/mps2.ld": "7a8783f6625e68794e0d6fcbeb758f25ab409266695c213303b5997dec9e7557"
+  }
+}

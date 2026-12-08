@@ -1,0 +1,7 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-final-fuzz
+[1/2] Building CXX object CMakeFiles/fuzz_tlsf_geometry.dir/tests/fuzz_tlsf_geometry.cpp.o
+[2/2] Linking CXX executable fuzz_tlsf_geometry
+Writable corpus: /tmp/mnemosyne-fuzz-corpus.KmSvmZ
+Terminated

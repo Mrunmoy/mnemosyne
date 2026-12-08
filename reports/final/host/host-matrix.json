@@ -1,0 +1,286 @@
+[
+  {
+    "name": "gcc-debug",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/gcc-debug",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/gcc-debug",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/gcc-debug",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 46.73678874198231,
+    "log_sha256": "939772ee14a9882bca055a1a6dd5248229d184f576b670e623233dc1588feeca"
+  },
+  {
+    "name": "gcc-release",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/gcc-release",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/gcc-release",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/gcc-release",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 32.69439181301277,
+    "log_sha256": "9ef8b9d634444d6506d6d556a80833d36cbc3e63637421d1de6982225f15d830"
+  },
+  {
+    "name": "gcc-size",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/gcc-size",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=MinSizeRel",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/gcc-size",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/gcc-size",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 29.926115739013767,
+    "log_sha256": "e74757399942def3f0e5a9e1f1e433751ca7f4747e755d7e998ec60fb5e6f5d3"
+  },
+  {
+    "name": "clang-debug",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/clang-debug",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/clang++",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF",
+        "-DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11",
+        "-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/clang-debug",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/clang-debug",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 51.45305322299828,
+    "log_sha256": "c9e6a382a4682384ec8e8a0af163874e420196bd147a4a1018b3ed4289a21265"
+  },
+  {
+    "name": "clang-release",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/clang-release",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/clang++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF",
+        "-DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11",
+        "-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/clang-release",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/clang-release",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 28.331928464001976,
+    "log_sha256": "90cd574a63517e12d411ce0e053d9d51acda758ebbd36b997701107756ebdcbb"
+  },
+  {
+    "name": "sanitizers",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/sanitizers",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=ON"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/sanitizers",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/sanitizers",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 72.6291476280021,
+    "log_sha256": "4a94b60012d1accfa1593cc6c87d0be6d7a913449d3b2516db03cbad65ae884f"
+  },
+  {
+    "name": "noexcept",
+    "revision": "d05deac09ee6da3eeaee366c85814614474c6035",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/mrumoy/sandbox/cpp/mnemosyne",
+        "-B",
+        "/tmp/mnemosyne-final-host/noexcept",
+        "-G",
+        "Ninja",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/mnemosyne-final-host/noexcept",
+        "--parallel",
+        "2"
+      ],
+      [
+        "ctest",
+        "--test-dir",
+        "/tmp/mnemosyne-final-host/noexcept",
+        "--output-on-failure",
+        "--timeout",
+        "180",
+        "-j2"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 32.82111427601194,
+    "log_sha256": "24d12981e09de46d9b9165338f297c7ec133d3c71a3d3e8ced890a4f1f295afa"
+  }
+]

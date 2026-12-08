@@ -1,0 +1,63 @@
+aarch64-unknown-linux-gnu-g++ (GCC) 13.2.0
+qemu-aarch64 version 8.2.7
+PASS AArch64 page_sharing
+PASS AArch64 page_zones
+page sharing model: sequences=597871 adoptions=840150 shares=437586 releases=1277736 full_recovery=1
+PASS AArch64 page_models
+PASS AArch64 page_review
+PASS AArch64 recovery
+PASS AArch64 recovery_limits
+PASS AArch64 recovery_constraints
+PASS AArch64 recovery_scatter
+recovery model sequences=271453 decisions=1332588 adoptions=95451 releases=95451 transfers=13186 completed=13186 expected_refusals=2256 payload_errors=0 full_recovery=1
+PASS AArch64 recovery_model
+recovery concurrent allocations=40000 cross_thread_releases=40000 transfers=40000 payload_errors=0 full_recovery=1
+PASS AArch64 recovery_concurrency
+PASS AArch64 recovery_review
+PASS AArch64 compact_heap
+compact heap exhaustive: sequences=1508598 decisions=7448703 allocations=1234406 releases=1234406 reallocations=174123 zero_reallocations=140264 expected_failures=1060289
+PASS AArch64 compact_exhaustive
+PASS AArch64 tlsf_geometry
+compact bytes=4096 object=104 selections=100000 allocations=17648 releases=17648 reallocations=851 expected_failures=63868 recovery=4096
+compact bytes=65536 object=104 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S1 bytes=4096 object=248 selections=100000 allocations=11984 releases=11984 reallocations=391 expected_failures=75651 recovery=4096
+tlsf-S2 bytes=8192 object=368 selections=100000 allocations=20578 releases=20578 reallocations=1157 expected_failures=57707 recovery=8192
+tlsf-S4 bytes=16384 object=624 selections=100000 allocations=31757 releases=31757 reallocations=3314 expected_failures=33200 recovery=16384
+tlsf-fast-S4 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S8-min32 bytes=32768 object=1168 selections=100000 allocations=41818 releases=41818 reallocations=10195 expected_failures=6203 recovery=32768
+tlsf-S16-min64-align64 bytes=65536 object=2328 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S4-align8 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+PASS AArch64 allocator_configurations
+PASS AArch64 allocator_corruption
+PASS AArch64 heap
+heap exhaustive: sequences=1508598 decisions=7448703 allocations=1596191 releases=1424419 reallocations=283428 zero_reallocations=171772 expected_failures=643890
+PASS AArch64 heap_exhaustive
+static allocators: 256 pool occupancy transitions and ownership regressions passed
+PASS AArch64 static
+independent static review regressions passed
+PASS AArch64 static_review
+physical model: 26402 allocations, 26402 releases; regions, DMA and lease tests passed
+PASS AArch64 physical
+buddy: 271453 exhaustive sequences, 351183 allocations, 351183 releases
+PASS AArch64 buddy
+segregated operations=20000 successful_allocations=11964 releases=11964 object_bytes=2224
+PASS AArch64 tlsf
+PASS AArch64 slab
+PASS AArch64 stack
+PASS AArch64 hardened
+concurrency: 32000 verified allocations and cross-thread releases; full recovery
+PASS AArch64 concurrency
+tlsf checked=0 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+tlsf checked=1 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+PASS AArch64 tlsf_bounded
+tlsf independent boundary review: successes=10064 exhaustion=10416 cases=20480
+PASS AArch64 tlsf_review
+PASS AArch64 runtime_reentrancy
+PASS AArch64 adapters
+PASS AArch64 review
+hardened runtime review: failed realloc preserves original payload and ownership
+PASS AArch64 hardened_review
+PASS AArch64 runtime_concurrency
+PASS AArch64 global_new
+PASS AArch64 global_c
+AArch64 execution complete; binaries: /tmp/mnemosyne-final-aarch64

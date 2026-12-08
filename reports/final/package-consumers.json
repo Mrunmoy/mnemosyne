@@ -1,0 +1,12 @@
+{
+  "source_commit": "d05deac09ee6da3eeaee366c85814614474c6035",
+  "consumers_passed": [
+    "pool",
+    "heap",
+    "pmr",
+    "runtime"
+  ],
+  "extracted_package": "/tmp/mnemosyne-package-7nbwa9u0/extracted/mnemosyne-0.1.0-qualification-linux-x86_64",
+  "pool_selective_linking": "passed",
+  "package_work_directory": "/tmp/mnemosyne-package-7nbwa9u0"
+}
