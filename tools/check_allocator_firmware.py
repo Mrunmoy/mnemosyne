@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Execute existing embedded acceptance with compact/configured heap backends."""
-import argparse,hashlib,json,os,pathlib,shutil,subprocess,tempfile
+import argparse,hashlib,json,os,pathlib,re,shutil,subprocess,tempfile
 p=argparse.ArgumentParser()
 p.add_argument('--compiler',default=os.environ.get('ARM_CXX','arm-none-eabi-g++'))
 p.add_argument('--qemu',default=os.environ.get('QEMU_ARM','qemu-system-arm'))
@@ -10,8 +10,8 @@ compiler=shutil.which(a.compiler);qemu=shutil.which(a.qemu)
 if not compiler or not qemu: raise SystemExit('ARM compiler and QEMU executable are both required')
 output=a.output or pathlib.Path(tempfile.mkdtemp(prefix='mnemosyne-allocator-firmware-'));output.mkdir(parents=True,exist_ok=True)
 text=(root/'examples/arm/acceptance.cpp').read_text()
-old_type='using heap_type=mnemosyne::first_fit_heap<256>;'
-old_init='heap=::new(heap_object) heap_type(std::span<std::byte>{_heap_start,heap_size});'
+old_type=re.search(r'using heap_type\s*=\s*mnemosyne::first_fit_heap<256>;', text).group(0)
+old_init=re.search(r'heap\s*=\s*::new\s*\(heap_object\)\s*heap_type\(std::span<std::byte>\{_heap_start,\s*heap_size\}\);', text).group(0)
 if text.count(old_type)!=1 or text.count(old_init)!=1: raise SystemExit('acceptance fixture changed: review substitutions')
 flags=['-std=c++20','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft','-Os','-g','-ffunction-sections','-fdata-sections','-fno-rtti','-fno-threadsafe-statics','-fno-builtin','-fstack-usage','-I'+str(root/'include')]
 variants={'compact':('mnemosyne/compact_heap.hpp','mnemosyne::compact_heap'), 'tlsf_64k_S4':('mnemosyne/tlsf_bounded.hpp','mnemosyne::tlsf_bounded<false,65536,4>')}

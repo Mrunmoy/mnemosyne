@@ -1,0 +1,13 @@
+# Physical pages, zones and shared ownership
+
+`page_allocator` manages numeric 64-bit physical addresses. It never dereferences a physical address. The page count, caller-provided bitmap and allocation records are bounded by `size_t`; arithmetic rejects an address range whose exclusive end cannot be represented. Page size and alignment in pages must be powers of two. Non-power-of-two page counts are supported.
+
+Initialization rejects overlapping bitmap and record storage. Reserved pages remain occupied without becoming releasable allocation handles. A successful allocation returns its allocator identity, start address, extent and generation; release requires all four to match. Generations never wrap into reusable identities. Allocation, reservation and release validate bitmap/accounting consistency before mutation. These scans are linear in the configured page count and belong outside interrupt critical sections where that latency is unacceptable.
+
+`page_zone_manager` selects from immutable caller-owned descriptors. Zones must have disjoint physical address ranges. Selection uses the first descriptor meeting every requested capability bit. Exhaustion fallback is explicitly enabled per request; incompatible zones and other errors never trigger fallback. Descriptors and source allocators must outlive the manager and outstanding allocations. Reconfiguration refuses while an existing zone has live allocations.
+
+`page_reference_pool` adds bounded shared ownership using separate caller-owned owner and reference records. `adopt` transfers a native allocation only on success; the caller remains responsible after failure. Each successful `share` returns a separate generation identity. Copying a reference value does not create another reference. Releasing the last identity releases the physical extent; a refused native release preserves the reference records. Exhausted record budgets return `error::exhausted` without consuming the source allocation.
+
+The allocation returned by `view` is borrowed: do not pass it directly to the source allocator's release function. The registry, its metadata and source allocators must outlive every reference. Destroying the registry is not an automatic release operation. A common externally injected lock must serialize registry operations and accesses to its source allocators. `verify` traverses reference records and source page invariants; it is a diagnostic integrity check, not protection against arbitrary writes or an authentication mechanism.
+
+These APIs establish ownership and allocation policy only. Page tables, MPU regions, permissions, TLB invalidation and address-space enforcement remain responsibilities of the host operating system.

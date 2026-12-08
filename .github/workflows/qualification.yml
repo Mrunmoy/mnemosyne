@@ -1,0 +1,63 @@
+name: Scheduled qualification
+on:
+  schedule:
+    - cron: '17 13 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scheduled-qualification
+  cancel-in-progress: false
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        allocator: [external, compact, tlsf, tlsf_configured, tlsf_checked]
+        distribution: [mixed, boundary, bimodal]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: scripts/soak.sh --allocator '${{ matrix.allocator }}' --distribution '${{ matrix.distribution }}' --seconds 3600 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/campaign"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: campaign-${{ matrix.allocator }}-${{ matrix.distribution }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/campaign/*.json
+            ${{ runner.temp }}/campaign/*.jsonl
+            ${{ runner.temp }}/campaign/*.log
+          if-no-files-found: error
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [heap, segregated, tlsf_bounded, compact_heap, tlsf_geometry, recovery]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: scripts/fuzz.sh '${{ matrix.target }}' 3600
+  overnight:
+    if: github.event_name == 'workflow_dispatch' && vars.MNEMOSYNE_OVERNIGHT_RUNNER_ENABLED == 'true'
+    runs-on: [self-hosted, mnemosyne-endurance]
+    timeout-minutes: 600
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: scripts/soak.sh --allocator tlsf --seconds 28800 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/overnight-$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: overnight-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/overnight-${{ github.run_id }}/*.json
+            ${{ runner.temp }}/overnight-${{ github.run_id }}/*.jsonl
+            ${{ runner.temp }}/overnight-${{ github.run_id }}/*.log

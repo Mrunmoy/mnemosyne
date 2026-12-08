@@ -5,7 +5,7 @@ output=${RECOVERY_BUILD_DIR:-/tmp/mnemosyne-recovery-validation}
 compiler=${CXX:-g++}
 mkdir -p "$output"
 flags=(-std=c++20 -O2 -g -UNDEBUG -Wall -Wextra -Wpedantic -Werror -fno-exceptions -fno-rtti -pthread -I"$root/include")
-if [[ ${RECOVERY_SANITIZE:-0} == 1 ]]; then flags+=(-fsanitize=address,undefined -fno-omit-frame-pointer); fi
+if [[ ${RECOVERY_SANITIZE:-0} == 1 ]]; then flags+=("-fsanitize=address,undefined" -fno-omit-frame-pointer); fi
 runner=()
 if [[ -n ${RECOVERY_RUNNER:-} ]]; then runner+=("$RECOVERY_RUNNER"); fi
 "$compiler" --version | head -1

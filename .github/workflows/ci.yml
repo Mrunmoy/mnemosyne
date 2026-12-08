@@ -1,14 +1,103 @@
-name: host
-on: [push, pull_request]
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
- test:
-  runs-on: ubuntu-latest
-  strategy:
-   matrix:
-    compiler: [g++, clang++]
-    mode: [Debug, Release]
-  steps:
-   - uses: actions/checkout@v4
-   - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.mode }} -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
-   - run: cmake --build build --parallel
-   - run: ctest --test-dir build --output-on-failure
+  host:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+        mode: [Debug, Release, MinSizeRel]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: scripts/test.sh '${{ matrix.mode }}' -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
+        env:
+          CXX: ${{ matrix.compiler }}
+          MNEMOSYNE_JOBS: 2
+      - run: scripts/test.sh Release -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON -DMNEMOSYNE_GLOBAL_C=ON
+        env:
+          MNEMOSYNE_BUILD_DIR: build/noexcept
+          CXX: ${{ matrix.compiler }}
+      - run: tools/check_core.sh
+        env:
+          CXX: ${{ matrix.compiler }}
+  hygiene:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y clang-format-18 clang-tidy-18 shellcheck
+      - run: scripts/format.sh --check
+        env:
+          CLANG_FORMAT: clang-format-18
+      - run: scripts/analyze.sh
+        env:
+          CLANG_TIDY: clang-tidy-18
+      - run: shellcheck scripts/*.sh tools/check_*.sh examples/arm/build.sh
+  sanitize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: scripts/test.sh Debug -DMNEMOSYNE_SANITIZE=ON
+      - run: tools/check_tsan.sh
+      - run: scripts/fuzz.sh heap 30 && scripts/fuzz.sh tlsf_bounded 30 && scripts/fuzz.sh compact_heap 30 && scripts/fuzz.sh recovery 30
+        env:
+          MNEMOSYNE_BUILD_DIR: build/fuzz
+  arm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib qemu-system-arm
+      - run: tools/check_core.sh -mcpu=cortex-m4 -mthumb
+        env:
+          CXX: arm-none-eabi-g++
+          NM: arm-none-eabi-nm
+          SIZE: arm-none-eabi-size
+      - run: examples/arm/build.sh && examples/arm/build_noexcept.sh && examples/ownership_arm/build.sh
+        env:
+          ARM_CXX: arm-none-eabi-g++
+          QEMU_ARM: qemu-system-arm
+  aarch64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y g++-aarch64-linux-gnu qemu-user
+      - run: tools/check_aarch64.sh
+        env:
+          AARCH64_CXX: aarch64-linux-gnu-g++
+          QEMU_AARCH64: qemu-aarch64
+          QEMU_LD_PREFIX: /usr/aarch64-linux-gnu
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: scripts/package.sh --revision "$GITHUB_SHA" --output dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validated-package-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error

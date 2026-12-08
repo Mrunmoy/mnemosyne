@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+build=${MNEMOSYNE_BUILD_DIR:-"$root/build/benchmark"}
+MNEMOSYNE_BUILD_DIR="$build" "$root/scripts/build.sh" Release
+exec "$build/benchmark_heaps" "$@"

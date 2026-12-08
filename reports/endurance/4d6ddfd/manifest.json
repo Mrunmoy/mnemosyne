@@ -1,0 +1,13 @@
+{
+  "commit": "4d6ddfd17b4a6cac71c70ec1b7c7e56559a93950",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "flags": "-std=c++20 -O3 -UNDEBUG -fno-exceptions -fno-rtti",
+  "heap_bytes": 32768,
+  "descriptors": 256,
+  "live_slots": 96,
+  "seed_start": 1984,
+  "seconds_requested": 28800,
+  "binary_sha256": "f0c19aa35c27982dede3317b01a8d040068ad49d03c024c348b9e1266f1f877f",
+  "started_utc": "2026-12-07T06:02:55.112572+00:00",
+  "limitations": "Baseline runner records repeated mixed million-decision traces with complete recovery each trace; does not report latency distribution or retain allocations between traces."
+}
