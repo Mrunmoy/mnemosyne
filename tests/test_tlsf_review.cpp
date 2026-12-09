@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -5,7 +7,8 @@
 #include <limits>
 #include <mnemosyne/tlsf_bounded.hpp>
 
-template <bool Checked> void arithmetic_edges()
+template <bool Checked>
+void arithmetic_edges()
 {
     alignas(4096) std::array<std::byte, 8192> memory;
     mnemosyne::tlsf_bounded<Checked> heap;

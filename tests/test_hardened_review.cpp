@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -7,13 +9,13 @@
 using namespace mnemosyne;
 struct refusing_backend
 {
-    first_fit_heap<32> &heap;
+    first_fit_heap<32>& heap;
     bool reject_next_release{};
     result<allocation> allocate(std::size_t size, std::size_t alignment) noexcept
     {
         return heap.allocate(size, alignment);
     }
-    error release(void *pointer) noexcept
+    error release(void* pointer) noexcept
     {
         if (reject_next_release)
         {
@@ -30,7 +32,7 @@ int main()
     refusing_backend backend{heap};
     hardened_resource<8> hardened(as_resource(backend));
     assert(runtime::register_resource(as_resource(hardened)) == error::none);
-    auto *original = static_cast<unsigned char *>(runtime::allocate(8));
+    auto* original = static_cast<unsigned char*>(runtime::allocate(8));
     assert(original);
     for (unsigned i = 0; i < 8; ++i)
         original[i] = static_cast<unsigned char>(42 + i);

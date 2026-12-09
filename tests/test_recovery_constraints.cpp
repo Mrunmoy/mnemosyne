@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/recovery.hpp>
@@ -14,25 +16,25 @@ int main()
     std::array<buffer_record, 3> records{};
     buffer_registry registry(records);
     simulation s;
-    resource owner{nullptr, nullptr, [](void *, void *) noexcept { return error::none; }};
+    resource owner{nullptr, nullptr, [](void*, void*) noexcept { return error::none; }};
     dma_hooks hooks{&s,
-                    [](void *p, allocation, dma_direction) noexcept -> result<std::uint64_t>
+                    [](void* p, allocation, dma_direction) noexcept -> result<std::uint64_t>
                     {
-                        auto &s = *static_cast<simulation *>(p);
+                        auto& s = *static_cast<simulation*>(p);
                         ++s.maps;
                         return s.map_failure ? result<std::uint64_t>{0, error::exhausted}
                                              : result<std::uint64_t>{s.mapped};
                     },
-                    [](void *p, allocation, dma_direction) noexcept
+                    [](void* p, allocation, dma_direction) noexcept
                     {
-                        auto &s = *static_cast<simulation *>(p);
+                        auto& s = *static_cast<simulation*>(p);
                         ++s.prepares;
                         return s.prepare_failure ? error::busy : error::none;
                     },
-                    [](void *) noexcept { return true; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *p, std::uint64_t, std::size_t) noexcept
-                    { ++static_cast<simulation *>(p)->unmaps; }};
+                    [](void*) noexcept { return true; },
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void* p, std::uint64_t, std::size_t) noexcept
+                    { ++static_cast<simulation*>(p)->unmaps; }};
     auto a = registry.adopt(owner, {bytes.data(), 128});
     auto b = registry.adopt(owner, {bytes.data() + 128, 128});
     assert(a && b);
@@ -50,8 +52,8 @@ int main()
     assert(registry.configure_dma(a.value, hooks, c) == error::incompatible);
     c.cache_line = 64;
     c.context = &s;
-    c.accept = [](void *p, allocation, std::uint64_t, dma_direction) noexcept
-    { return static_cast<simulation *>(p)->accepted; };
+    c.accept = [](void* p, allocation, std::uint64_t, dma_direction) noexcept
+    { return static_cast<simulation*>(p)->accepted; };
     assert(registry.configure_dma(a.value, hooks, c) == error::none);
     assert(registry.configure_dma(b.value, hooks, c) == error::none);
     assert(registry.submit(a.value, static_cast<dma_direction>(99)).status ==

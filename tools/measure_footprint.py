@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Extract actual cross-compiled object sizes without executing target code."""
 import argparse,pathlib,subprocess,struct,json,hashlib,tempfile
 p=argparse.ArgumentParser();p.add_argument('--compiler',required=True);p.add_argument('--objcopy',required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();root=pathlib.Path(__file__).resolve().parent.parent

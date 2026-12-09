@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdint>
@@ -15,18 +17,18 @@ struct live
     unsigned char pattern{};
     std::size_t charged{};
 };
-void check(const live &x)
+void check(const live& x)
 {
     for (std::size_t j = 0; j < x.a.size; ++j)
         assert(static_cast<unsigned char>(x.a.data[j]) == x.pattern);
 }
-void paint(live &x, allocation a, unsigned char pattern, std::size_t charged)
+void paint(live& x, allocation a, unsigned char pattern, std::size_t charged)
 {
     x = {a, pattern, charged};
     std::memset(a.data, pattern, a.size);
 }
 } // namespace
-extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t length)
+extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t length)
 {
     static_pool<32, 8, 16> small;
     static_pool<64, 8, 32> large;
@@ -53,7 +55,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t leng
         const auto op = data[i] % 8;
         const std::size_t n = data[i + 1] % 100, alignment = std::size_t{1} << (data[i + 2] % 7),
                           slot = data[i + 3] % 16;
-        for (const auto &x : leases)
+        for (const auto& x : leases)
             if (x.a.data)
                 check(x);
         for (std::size_t j = 0; j < depth; ++j)
@@ -99,7 +101,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t leng
         }
         else if (op == 1 && leases[slot].a.data)
         {
-            auto &x = leases[slot];
+            auto& x = leases[slot];
             assert(slab.release(x.a.data + 1) == error::invalid_pointer);
             assert(slab.release(x.a.data) == error::none);
             assert(slab.release(x.a.data) == error::invalid_pointer);
@@ -183,7 +185,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t leng
         assert(small.stats().live_allocations == small_count);
         assert(large.stats().live_allocations == large_count);
     }
-    for (auto &x : leases)
+    for (auto& x : leases)
         if (x.a.data)
         {
             check(x);

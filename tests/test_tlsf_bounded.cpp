@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -5,7 +7,8 @@
 #include <limits>
 #include <mnemosyne/tlsf_bounded.hpp>
 
-template <bool Checked> void campaign()
+template <bool Checked>
+void campaign()
 {
     using namespace mnemosyne;
     alignas(4096) std::array<std::byte, 65536> memory{};
@@ -60,7 +63,7 @@ template <bool Checked> void campaign()
     std::size_t ok = 0, released = 0, failures = 0;
     for (unsigned operation = 0; operation < 100000; ++operation)
     {
-        auto &s = slots[next() % slots.size()];
+        auto& s = slots[next() % slots.size()];
         if (s.a.data)
         {
             check(s);
@@ -101,7 +104,7 @@ template <bool Checked> void campaign()
                 assert(address % align == 0);
                 assert(r.value.data >= memory.data() &&
                        r.value.data + size <= memory.data() + memory.size());
-                for (const auto &t : slots)
+                for (const auto& t : slots)
                     if (t.a.data)
                     {
                         auto other = reinterpret_cast<std::uintptr_t>(t.a.data);

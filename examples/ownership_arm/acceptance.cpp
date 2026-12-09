@@ -1,17 +1,22 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <mnemosyne/pool.hpp>
 #include <mnemosyne/recovery.hpp>
 using namespace mnemosyne;
 namespace
 {
-int semihost(unsigned operation, const void *argument)
+int semihost(unsigned operation, const void* argument)
 {
     register unsigned r0 asm("r0") = operation;
-    register const void *r1 asm("r1") = argument;
+    register const void* r1 asm("r1") = argument;
     asm volatile("bkpt 0xab" : "+r"(r0) : "r"(r1) : "memory");
     return static_cast<int>(r0);
 }
-void print(const char *message) { (void)semihost(4, message); }
+void print(const char* message)
+{
+    (void)semihost(4, message);
+}
 [[noreturn]] void finish(unsigned code)
 {
     unsigned args[]{0x20026, code};
@@ -19,10 +24,10 @@ void print(const char *message) { (void)semihost(4, message); }
     for (;;)
         asm volatile("wfi");
 }
-void number(const char *label, std::size_t number)
+void number(const char* label, std::size_t number)
 {
     char digits[24];
-    auto *p = digits + sizeof(digits);
+    auto* p = digits + sizeof(digits);
     *--p = 0;
     *--p = '\n';
     do
@@ -45,22 +50,22 @@ void require(bool value, unsigned line)
 using pool_type = static_pool<128, 2, 64>;
 struct device
 {
-    pool_type *pool;
+    pool_type* pool;
     bool refuse{}, done{}, finish_fail{};
     unsigned releases{}, unmaps{};
 };
 } // namespace
-extern "C" void *memset(void *out, int value, std::size_t n)
+extern "C" void* memset(void* out, int value, std::size_t n)
 {
-    auto *p = static_cast<unsigned char *>(out);
+    auto* p = static_cast<unsigned char*>(out);
     for (std::size_t i = 0; i < n; ++i)
         p[i] = static_cast<unsigned char>(value);
     return out;
 }
-extern "C" void *memcpy(void *out, const void *in, std::size_t n)
+extern "C" void* memcpy(void* out, const void* in, std::size_t n)
 {
-    auto *p = static_cast<unsigned char *>(out);
-    auto *q = static_cast<const unsigned char *>(in);
+    auto* p = static_cast<unsigned char*>(out);
+    auto* q = static_cast<const unsigned char*>(in);
     for (std::size_t i = 0; i < n; ++i)
         p[i] = q[i];
     return out;
@@ -78,9 +83,9 @@ extern "C" [[noreturn]] void firmware_main()
     device controller{&pool};
     std::array<buffer_record, 2> records{};
     buffer_registry registry(records);
-    resource owner{&controller, nullptr, [](void *context, void *memory) noexcept
+    resource owner{&controller, nullptr, [](void* context, void* memory) noexcept
                    {
-                       auto &d = *static_cast<device *>(context);
+                       auto& d = *static_cast<device*>(context);
                        if (d.refuse)
                            return error::busy;
                        auto status = d.pool->release(memory);
@@ -107,16 +112,16 @@ extern "C" [[noreturn]] void firmware_main()
     h = registry.adopt(owner, raw.value);
     CHECK(h);
     dma_hooks hooks{&controller,
-                    [](void *, allocation memory, dma_direction) noexcept -> result<std::uint64_t>
+                    [](void*, allocation memory, dma_direction) noexcept -> result<std::uint64_t>
                     { return {reinterpret_cast<std::uintptr_t>(memory.data)}; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *context) noexcept { return static_cast<device *>(context)->done; },
-                    [](void *context, allocation, dma_direction) noexcept {
-                        return static_cast<device *>(context)->finish_fail ? error::busy
-                                                                           : error::none;
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void* context) noexcept { return static_cast<device*>(context)->done; },
+                    [](void* context, allocation, dma_direction) noexcept {
+                        return static_cast<device*>(context)->finish_fail ? error::busy
+                                                                          : error::none;
                     },
-                    [](void *context, std::uint64_t, std::size_t) noexcept
-                    { ++static_cast<device *>(context)->unmaps; }};
+                    [](void* context, std::uint64_t, std::size_t) noexcept
+                    { ++static_cast<device*>(context)->unmaps; }};
     dma_constraints constraints;
     constraints.cache_line = 64;
     constraints.device_alignment = 64;

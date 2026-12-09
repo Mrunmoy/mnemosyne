@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/heap.hpp>
@@ -8,7 +10,7 @@ namespace
 using heap_type = mnemosyne::first_fit_heap<128>;
 alignas(256) std::array<std::byte, 65536> memory;
 alignas(heap_type) std::byte control[sizeof(heap_type)];
-heap_type *heap;
+heap_type* heap;
 unsigned created{}, destroyed{};
 __attribute__((constructor(101))) void begin()
 {
@@ -25,8 +27,14 @@ __attribute__((destructor(101))) void end()
     heap->~heap_type();
 }
 } // namespace
-extern "C" void note_creation() { ++created; }
-extern "C" void note_destruction() { ++destroyed; }
+extern "C" void note_creation()
+{
+    ++created;
+}
+extern "C" void note_destruction()
+{
+    ++destroyed;
+}
 int main()
 {
     assert(created == 2 && destroyed == 0);

@@ -1,9 +1,13 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 extern "C"
 {
 #include "FreeRTOS.h"
+
 #include "task.h"
 }
 #include "trace.hpp"
+
 #include <cstdlib>
 extern "C"
 {
@@ -11,8 +15,8 @@ extern "C"
 }
 static StaticTask_t task_buffer, idle_buffer;
 static StackType_t stack[configMINIMAL_STACK_SIZE], idle_stack[configMINIMAL_STACK_SIZE];
-extern "C" void vApplicationGetIdleTaskMemory(StaticTask_t **t, StackType_t **s,
-                                              configSTACK_DEPTH_TYPE *n)
+extern "C" void vApplicationGetIdleTaskMemory(StaticTask_t** t, StackType_t** s,
+                                              configSTACK_DEPTH_TYPE* n)
 {
     *t = &idle_buffer;
     *s = idle_stack;
@@ -20,8 +24,14 @@ extern "C" void vApplicationGetIdleTaskMemory(StaticTask_t **t, StackType_t **s,
 }
 struct adapter
 {
-    void *allocate(std::size_t n) { return pvPortMalloc(n); }
-    void release(void *p) { vPortFree(p); }
+    void* allocate(std::size_t n)
+    {
+        return pvPortMalloc(n);
+    }
+    void release(void* p)
+    {
+        vPortFree(p);
+    }
     void verify()
     {
         HeapStats_t stats;
@@ -29,7 +39,7 @@ struct adapter
         assert(stats.xNumberOfFreeBlocks == 1);
     }
 };
-static void run(void *)
+static void run(void*)
 {
     environment();
     adapter h;

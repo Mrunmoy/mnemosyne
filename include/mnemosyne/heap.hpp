@@ -1,5 +1,17 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+/**
+ * @file heap.hpp
+ * @brief External-metadata first-fit allocation with coalescing.
+ * @details The caller-owned region outlives this object and its allocations. Descriptor capacity is
+ * a separate budget; splitting can exhaust descriptors before bytes.
+ * Allocation/release/reallocation traverse bounded configured metadata and require external
+ * synchronization. Failed reallocation retains the original block.
+ * @see docs/heap.md
+ */
 #pragma once
 #include "core.hpp"
+
 #include <array>
 #include <cstring>
 
@@ -7,7 +19,8 @@ namespace mnemosyne
 {
 // Address-ordered first fit. Metadata lives in this object, outside the payload.
 // Traversals are O(MaxBlocks); synchronization is the caller's responsibility.
-template <std::size_t MaxBlocks = 256> class first_fit_heap
+template <std::size_t MaxBlocks = 256>
+class first_fit_heap
 {
     static_assert(MaxBlocks > 0);
     static constexpr std::size_t none = MaxBlocks;
@@ -26,7 +39,7 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
                 return i;
         return none;
     }
-    std::size_t find(void *pointer) const noexcept
+    std::size_t find(void* pointer) const noexcept
     {
         if (!pointer || storage_.empty())
             return none;
@@ -45,8 +58,9 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         return {{}, e};
     }
 
-  public:
-    explicit first_fit_heap(std::span<std::byte> storage) noexcept : storage_(storage)
+public:
+    explicit first_fit_heap(std::span<std::byte> storage) noexcept
+        : storage_(storage)
     {
         if (storage.size() > std::numeric_limits<std::uintptr_t>::max() -
                                  reinterpret_cast<std::uintptr_t>(storage.data()))
@@ -56,8 +70,14 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         counters_.capacity = storage_.size();
         counters_.metadata_bytes = sizeof(*this);
     }
-    first_fit_heap(const first_fit_heap &) = delete;
-    first_fit_heap &operator=(const first_fit_heap &) = delete;
+    first_fit_heap(const first_fit_heap&) = delete;
+    first_fit_heap& operator=(const first_fit_heap&) = delete;
+    /**
+     * @brief Request storage with the supplied size and alignment; inspect failure before accessing
+     * the value.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<allocation> allocate(std::size_t size,
                                 std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
@@ -68,7 +88,7 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         const auto base = reinterpret_cast<std::uintptr_t>(storage_.data());
         for (std::size_t i = 0; i != none && blocks_[i].used; i = blocks_[i].next)
         {
-            auto &b = blocks_[i];
+            auto& b = blocks_[i];
             if (b.live)
                 continue;
             auto aligned = align_up(base + b.offset, alignment);
@@ -100,14 +120,20 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         }
         return failed(error::exhausted);
     }
-    error release(void *pointer) noexcept
+    /**
+     * @brief Return the exact owned allocation or identity; a refusal must be handled by the
+     * caller.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    error release(void* pointer) noexcept
     {
         if (!pointer)
             return error::none;
         const auto i = find(pointer);
         if (i == none)
             return error::invalid_pointer;
-        auto &b = blocks_[i];
+        auto& b = blocks_[i];
         counters_.allocated_bytes -= b.extent;
         counters_.requested_bytes -= b.requested;
         --counters_.live_allocations;
@@ -131,6 +157,11 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
             }
         return error::none;
     }
+    /**
+     * @brief Allocate zero-initialized bytes after checked count-times-size arithmetic.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<allocation> callocate(std::size_t count, std::size_t size,
                                  std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
@@ -142,7 +173,13 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
             std::memset(allocated.value.data, 0, total.value);
         return allocated;
     }
-    result<allocation> reallocate(void *pointer, std::size_t size) noexcept
+    /**
+     * @brief Resize a live allocation; on nonzero-size failure the original allocation remains
+     * owned.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    result<allocation> reallocate(void* pointer, std::size_t size) noexcept
     {
         if (!pointer)
             return allocate(size);
@@ -154,7 +191,7 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
             release(pointer);
             return {{}};
         }
-        auto &b = blocks_[index];
+        auto& b = blocks_[index];
         if (size <= b.extent - (b.payload - b.offset))
         {
             counters_.requested_bytes -= b.requested;
@@ -169,10 +206,16 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         release(pointer);
         return replacement;
     }
+    /**
+     * @brief Read allocation accounting; synchronize with concurrent mutation using the same
+     * policy.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     statistics stats() const noexcept
     {
         auto out = counters_;
-        for (const auto &b : blocks_)
+        for (const auto& b : blocks_)
             if (b.used && !b.live)
             {
                 out.free_bytes += b.extent;
@@ -181,6 +224,12 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
             }
         return out;
     }
+    /**
+     * @brief Check documented metadata invariants without establishing a memory-protection
+     * boundary.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error verify() const noexcept
     {
         if (storage_.empty())
@@ -191,7 +240,7 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
         {
             if (i >= MaxBlocks || ++count > MaxBlocks)
                 return error::corrupt;
-            const auto &b = blocks_[i];
+            const auto& b = blocks_[i];
             if (!b.used || b.offset != offset || !b.extent || b.extent > storage_.size() - offset)
                 return error::corrupt;
             if (!b.live && previous_free)
@@ -212,7 +261,7 @@ template <std::size_t MaxBlocks = 256> class first_fit_heap
             i = b.next;
         }
         std::size_t used = 0;
-        for (const auto &b : blocks_)
+        for (const auto& b : blocks_)
             used += b.used;
         return offset == storage_.size() && used == count && live == counters_.live_allocations &&
                        bytes == counters_.allocated_bytes && requested == counters_.requested_bytes

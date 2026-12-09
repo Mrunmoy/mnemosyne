@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: scripts/soak.sh --allocator '${{ matrix.allocator }}' --distribution '${{ matrix.distribution }}' --seconds 3600 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/campaign"
+      - run: tools/build.sh soak --allocator '${{ matrix.allocator }}' --distribution '${{ matrix.distribution }}' --seconds 3600 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/campaign"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -45,14 +45,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - run: scripts/fuzz.sh '${{ matrix.target }}' 3600
   overnight:
-    if: github.event_name == 'workflow_dispatch' && vars.MNEMOSYNE_OVERNIGHT_RUNNER_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MNEMOSYNE_OVERNIGHT_RUNNER_ENABLED == 'true'
     runs-on: [self-hosted, mnemosyne-endurance]
     timeout-minutes: 600
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: scripts/soak.sh --allocator tlsf --seconds 28800 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/overnight-$GITHUB_RUN_ID"
+      - run: tools/build.sh soak --allocator tlsf --seconds 28800 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/overnight-$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

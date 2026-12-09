@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Execute existing embedded acceptance with compact/configured heap backends."""
 import argparse,hashlib,json,os,pathlib,re,shutil,subprocess,tempfile
 p=argparse.ArgumentParser()

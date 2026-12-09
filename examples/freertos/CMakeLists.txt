@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 cmake_minimum_required(VERSION 3.20)
 project(mnemosyne_freertos_validation LANGUAGES C CXX)
 set(FREERTOS_KERNEL_DIR "" CACHE PATH "Existing FreeRTOS-Kernel V11.3.3 source; read-only")

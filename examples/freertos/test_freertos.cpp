@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <mnemosyne/pool.hpp>
 #include <mnemosyne/synchronized.hpp>
 extern "C"
@@ -17,8 +19,14 @@ StaticSemaphore_t mutex_storage{}, available_storage{};
 SemaphoreHandle_t mutex{}, available{};
 struct kernel_lock
 {
-    void lock() noexcept { assert(xSemaphoreTake(mutex, portMAX_DELAY) == pdTRUE); }
-    void unlock() noexcept { assert(xSemaphoreGive(mutex) == pdTRUE); }
+    void lock() noexcept
+    {
+        assert(xSemaphoreTake(mutex, portMAX_DELAY) == pdTRUE);
+    }
+    void unlock() noexcept
+    {
+        assert(xSemaphoreGive(mutex) == pdTRUE);
+    }
 } lock;
 static_pool<32, 2, 32> priority_raw;
 static_pool<32, 1, 32> waiting_raw;
@@ -37,7 +45,7 @@ void done()
     xTaskNotifyGive(supervisor);
     vTaskDelete(nullptr);
 }
-void high_task(void *)
+void high_task(void*)
 {
     assert(ulTaskNotifyTake(pdTRUE, portMAX_DELAY) == 1);
     auto a = priority_pool.allocate(32, 32);
@@ -51,14 +59,14 @@ void high_task(void *)
     high_done = true;
     done();
 }
-void medium_task(void *)
+void medium_task(void*)
 {
     assert(ulTaskNotifyTake(pdTRUE, portMAX_DELAY) == 1);
     medium_ran = true;
     assert(high_done.load());
     done();
 }
-void low_task(void *)
+void low_task(void*)
 {
     lock.lock();
     auto a = priority_raw.allocate(32, 32);
@@ -75,7 +83,7 @@ void low_task(void *)
     assert(uxTaskPriorityGet(nullptr) == 1);
     done();
 }
-void waiter_task(void *argument)
+void waiter_task(void* argument)
 {
     auto expected = static_cast<unsigned>(reinterpret_cast<std::uintptr_t>(argument));
     assert(ulTaskNotifyTake(pdTRUE, portMAX_DELAY) == 1);
@@ -93,7 +101,7 @@ void waiter_task(void *argument)
     assert(xSemaphoreGive(available) == pdTRUE);
     done();
 }
-void supervisor_task(void *)
+void supervisor_task(void*)
 {
     unsigned finished = 0;
     while (finished < 3)
@@ -122,13 +130,13 @@ void supervisor_task(void *)
     for (;;)
         vTaskDelay(1);
 }
-void watchdog_task(void *)
+void watchdog_task(void*)
 {
     vTaskDelay(5000);
     assert(false && "RTOS regression timed out");
 }
-TaskHandle_t create(unsigned slot, TaskFunction_t entry, const char *name, unsigned priority,
-                    void *argument = nullptr)
+TaskHandle_t create(unsigned slot, TaskFunction_t entry, const char* name, unsigned priority,
+                    void* argument = nullptr)
 {
     auto handle = xTaskCreateStatic(entry, name, configMINIMAL_STACK_SIZE, argument, priority,
                                     stacks[slot].data(), &tasks[slot]);
@@ -136,8 +144,8 @@ TaskHandle_t create(unsigned slot, TaskFunction_t entry, const char *name, unsig
     return handle;
 }
 } // namespace
-extern "C" void vApplicationGetIdleTaskMemory(StaticTask_t **task, StackType_t **stack,
-                                              configSTACK_DEPTH_TYPE *depth)
+extern "C" void vApplicationGetIdleTaskMemory(StaticTask_t** task, StackType_t** stack,
+                                              configSTACK_DEPTH_TYPE* depth)
 {
     *task = &idle_task;
     *stack = idle_stack;
@@ -153,8 +161,8 @@ int main()
     high = create(1, high_task, "high", 4);
     medium = create(2, medium_task, "medium", 3);
     create(3, low_task, "low", 1);
-    waiter_high = create(4, waiter_task, "waiter-high", 3, reinterpret_cast<void *>(0));
-    waiter_low = create(5, waiter_task, "waiter-low", 2, reinterpret_cast<void *>(1));
+    waiter_high = create(4, waiter_task, "waiter-high", 3, reinterpret_cast<void*>(0));
+    waiter_low = create(5, waiter_task, "waiter-low", 2, reinterpret_cast<void*>(1));
     create(6, watchdog_task, "watchdog", 6);
     vTaskStartScheduler();
     assert(completed);

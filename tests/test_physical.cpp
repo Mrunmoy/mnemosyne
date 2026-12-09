@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -30,7 +32,7 @@ int main()
     assert(p.allocate(66).status == error::exhausted);
     assert(p.release(b.value) == error::none);
     std::array<page_allocation, 63> live{};
-    for (auto &h : live)
+    for (auto& h : live)
     {
         auto r = p.allocate(1);
         assert(r);
@@ -54,27 +56,27 @@ int main()
     assert(invalid.initialize(regions) == error::invalid_argument);
     alignas(64) std::array<std::byte, 128> memory{};
     hooks_state state;
-    resource owner{&state, nullptr, [](void *v, void *) noexcept
+    resource owner{&state, nullptr, [](void* v, void*) noexcept
                    {
-                       ++static_cast<hooks_state *>(v)->releases;
+                       ++static_cast<hooks_state*>(v)->releases;
                        return error::none;
                    }};
     dma_hooks hooks{&state,
-                    [](void *, allocation, dma_direction) noexcept -> result<std::uint64_t>
+                    [](void*, allocation, dma_direction) noexcept -> result<std::uint64_t>
                     { return {0x2000}; },
-                    [](void *v, allocation, dma_direction) noexcept
+                    [](void* v, allocation, dma_direction) noexcept
                     {
-                        ++static_cast<hooks_state *>(v)->prepared;
+                        ++static_cast<hooks_state*>(v)->prepared;
                         return error::none;
                     },
-                    [](void *v) noexcept { return static_cast<hooks_state *>(v)->done; },
-                    [](void *v, allocation, dma_direction) noexcept
+                    [](void* v) noexcept { return static_cast<hooks_state*>(v)->done; },
+                    [](void* v, allocation, dma_direction) noexcept
                     {
-                        ++static_cast<hooks_state *>(v)->completed;
+                        ++static_cast<hooks_state*>(v)->completed;
                         return error::none;
                     },
-                    [](void *v, std::uint64_t, std::size_t) noexcept
-                    { ++static_cast<hooks_state *>(v)->unmapped; }};
+                    [](void* v, std::uint64_t, std::size_t) noexcept
+                    { ++static_cast<hooks_state*>(v)->unmapped; }};
     dma_buffer dma;
     assert(dma.initialize({memory.data(), memory.size()}, owner, hooks, 64) == error::none);
     assert(dma.submit(dma_direction::from_device) == error::none);
@@ -89,7 +91,7 @@ int main()
     assert(state.releases == 1);
     {
         exclusive_lease one(owner, {memory.data(), memory.size()});
-        exclusive_lease two(static_cast<exclusive_lease &&>(one));
+        exclusive_lease two(static_cast<exclusive_lease&&>(one));
         assert(!one.view().data);
         assert(two.view().size == 128);
     }

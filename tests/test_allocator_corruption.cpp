@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdint>
@@ -50,8 +52,8 @@ int main()
     a = tlsf.allocate(16);
     assert(a);
     std::memset(a.value.data, 0x52, 16);
-    auto *representation = reinterpret_cast<std::byte *>(&tlsf);
-    const auto second_start = heap::first_level_count * heap::second_level_count * sizeof(void *);
+    auto* representation = reinterpret_cast<std::byte*>(&tlsf);
+    const auto second_start = heap::first_level_count * heap::second_level_count * sizeof(void*);
     const auto second_offset =
         second_start +
         (std::bit_width(tlsf.stats().largest_free_block) - 1) * sizeof(std::uint16_t);

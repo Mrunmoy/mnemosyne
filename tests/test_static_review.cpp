@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -21,15 +23,15 @@ int main()
     slots[0].next = saved;
     assert(pool.stats().live_allocations == 0);
     assert(pool.initialize(memory, slots, 32, 32) == error::none);
-    std::array<void *, 8> pointers{};
-    for (auto &p : pointers)
+    std::array<void*, 8> pointers{};
+    for (auto& p : pointers)
     {
         auto a = pool.allocate(1, 1);
         assert(a);
         p = a.value.data;
     }
     for (auto p : pointers)
-        assert(pool.release(static_cast<std::byte *>(p) + 1) == error::invalid_pointer);
+        assert(pool.release(static_cast<std::byte*>(p) + 1) == error::invalid_pointer);
     assert(pool.stats().live_allocations == 8);
     for (auto p : pointers)
         assert(pool.release(p) == error::none);

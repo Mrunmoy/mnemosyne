@@ -40,11 +40,11 @@ Authoritative POSIX Issue 8 sources: [free](https://pubs.opengroup.org/onlinepub
 
 Set `MNEMOSYNE_NOEXCEPT_PMR=1` for the separate Cortex-M4 PMR variant. It executes successfully without exception machinery, but the vendor's precompiled libstdc++_nano PMR object includes RTTI for memory_resource and its default resources. The script explicitly reports that dependency instead of claiming a fully RTTI-free PMR firmware. The default dedicated-allocator firmware has neither exception nor RTTI machinery in the entire linked ELF. An RTTI-free PMR runtime would require a suitably configured standard-library build; no private standard-library implementation was substituted.
 
-`reports/qualification/noexcept-*.txt` preserve actual output and linked footprint. Stack painting measures only this workload's high-water mark, not worst-case usage. Newlib nosys link warnings for unimplemented signal/process stubs remain visible; those facilities are not exercised. Picolibc has not been executed by this workstream.
+`reports/qualification/noexcept-*.txt` preserve actual output and linked footprint. Stack painting measures only this workload's high-water mark, not worst-case usage. Newlib nosys link warnings for unimplemented signal/process stubs remain visible; those facilities are not exercised. Picolibc has not been executed by this qualification.
 
 ## Reproduction
 
-`tools/check_runtime.sh` compiles and executes host C boundaries, container propagation, new-handler behavior, static lifetime, recursion and exception-disabled policy tests. It verifies exact subprocess outcomes: configured fatal exit 73 and SIGABRT if a handler incorrectly returns. `CXX` and `EXTRA_CXX_FLAGS` select an existing compiler; the local Clang 14 invocation used GCC 11 header/library paths recorded in the workstream report.
+`tools/check_runtime.sh` compiles and executes host C boundaries, container propagation, new-handler behavior, static lifetime, recursion and exception-disabled policy tests. It verifies exact subprocess outcomes: configured fatal exit 73 and SIGABRT if a handler incorrectly returns. `CXX` and `EXTRA_CXX_FLAGS` select an existing compiler; the local Clang 14 invocation used GCC 11 header/library paths recorded in the qualification report.
 
 For embedded execution, set `ARM_CXX` and `QEMU_ARM`, then run `examples/arm/build_noexcept.sh`. Set `ARM_BOARD=microbit` and a distinct `ARM_BUILD_DIR` for Cortex-M0; use a separate directory for the optional PMR mode. Build products are isolated under `/tmp` by default. These examples execute emulated machines, not physical boards or real DMA controllers.
 

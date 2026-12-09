@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -21,7 +23,8 @@ void require(bool condition)
     if (!condition)
         std::abort();
 }
-template <class Heap> void run(const char *name, Heap &heap, std::size_t backing)
+template <class Heap>
+void run(const char* name, Heap& heap, std::size_t backing)
 {
     std::array<live, 64> slots{};
     std::array<long long, iterations> allocations{}, releases{};
@@ -43,7 +46,7 @@ template <class Heap> void run(const char *name, Heap &heap, std::size_t backing
     auto initial = heap.stats().free_bytes;
     for (std::size_t step = 0; step < iterations; ++step)
     {
-        auto &s = slots[next() % slots.size()];
+        auto& s = slots[next() % slots.size()];
         auto size = std::size_t(next() % 2048 + 1);
         auto pattern = static_cast<unsigned char>(next());
         if (s.a.data)
@@ -67,7 +70,7 @@ template <class Heap> void run(const char *name, Heap &heap, std::size_t backing
             ++ok;
             auto address = reinterpret_cast<std::uintptr_t>(result.value.data);
             require(address % 16 == 0);
-            for (const auto &other : slots)
+            for (const auto& other : slots)
                 if (other.a.data)
                 {
                     auto oa = reinterpret_cast<std::uintptr_t>(other.a.data);
@@ -89,12 +92,12 @@ template <class Heap> void run(const char *name, Heap &heap, std::size_t backing
                 worst_fragmentation =
                     std::max(worst_fragmentation,
                              1.0 - double(stats.largest_free_block) / double(stats.free_bytes));
-            for (const auto &slot : slots)
+            for (const auto& slot : slots)
                 check(slot);
         }
     }
     std::size_t cleanup = 0;
-    for (auto &s : slots)
+    for (auto& s : slots)
         if (s.a.data)
         {
             check(s);
@@ -104,7 +107,7 @@ template <class Heap> void run(const char *name, Heap &heap, std::size_t backing
     require(heap.verify() == mnemosyne::error::none);
     require(heap.stats().free_bytes == initial);
     require(ok == rc + cleanup);
-    auto print = [](const char *operation, auto &values, std::size_t count)
+    auto print = [](const char* operation, auto& values, std::size_t count)
     {
         std::sort(values.begin(), values.begin() + count);
         std::printf(

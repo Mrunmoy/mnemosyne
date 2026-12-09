@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdlib>
@@ -12,17 +14,17 @@ int main()
     assert(heap.initialize(storage) == mnemosyne::error::none);
     assert(mnemosyne::runtime::register_resource(mnemosyne::as_resource(heap)) ==
            mnemosyne::error::none);
-    auto inside = [](void *p)
+    auto inside = [](void* p)
     {
         auto a = reinterpret_cast<std::uintptr_t>(p),
              b = reinterpret_cast<std::uintptr_t>(storage.data());
         return a >= b && a - b < storage.size();
     };
     {
-        auto *raw = std::malloc(1024);
+        auto* raw = std::malloc(1024);
         assert(raw && inside(raw));
         std::free(raw);
-        auto *object = new int(42);
+        auto* object = new int(42);
         assert(inside(object) && *object == 42);
         delete object;
         std::vector<int> samples;

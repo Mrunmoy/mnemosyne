@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <barrier>
 #include <cassert>
@@ -13,16 +15,16 @@ constexpr std::size_t clients = 4, rounds = 10000, buffer_bytes = 128;
 using pool_type = static_pool<buffer_bytes, clients, 64>;
 struct device
 {
-    pool_type *pool{};
+    pool_type* pool{};
     bool active{}, refuse{}, finish_fails{};
     std::uint64_t address{};
     std::size_t releases{}, maps{}, unmaps{};
 };
-resource owner(device &d)
+resource owner(device& d)
 {
-    return {&d, nullptr, [](void *context, void *pointer) noexcept
+    return {&d, nullptr, [](void* context, void* pointer) noexcept
             {
-                auto &d = *static_cast<device *>(context);
+                auto& d = *static_cast<device*>(context);
                 assert(!d.active);
                 if (d.refuse)
                     return error::busy;
@@ -32,27 +34,27 @@ resource owner(device &d)
                 return status;
             }};
 }
-dma_hooks hooks(device &d)
+dma_hooks hooks(device& d)
 {
     return {&d,
-            [](void *context, allocation, dma_direction) noexcept -> result<std::uint64_t>
+            [](void* context, allocation, dma_direction) noexcept -> result<std::uint64_t>
             {
-                auto &d = *static_cast<device *>(context);
+                auto& d = *static_cast<device*>(context);
                 assert(!d.active);
                 ++d.maps;
                 return {d.address};
             },
-            [](void *, allocation, dma_direction) noexcept { return error::none; },
-            [](void *context) noexcept { return !static_cast<device *>(context)->active; },
-            [](void *context, allocation, dma_direction) noexcept
+            [](void*, allocation, dma_direction) noexcept { return error::none; },
+            [](void* context) noexcept { return !static_cast<device*>(context)->active; },
+            [](void* context, allocation, dma_direction) noexcept
             {
-                auto &d = *static_cast<device *>(context);
+                auto& d = *static_cast<device*>(context);
                 assert(!d.active);
                 return d.finish_fails ? error::busy : error::none;
             },
-            [](void *context, std::uint64_t, std::size_t) noexcept
+            [](void* context, std::uint64_t, std::size_t) noexcept
             {
-                auto &d = *static_cast<device *>(context);
+                auto& d = *static_cast<device*>(context);
                 assert(!d.active);
                 ++d.unmaps;
             }};
@@ -85,7 +87,7 @@ int main()
                         std::lock_guard held(mutex);
                         auto a = pool.allocate(buffer_bytes, 64);
                         assert(a);
-                        for (auto &byte : std::span(a.value.data, a.value.size))
+                        for (auto& byte : std::span(a.value.data, a.value.size))
                             byte = pattern;
                         auto h = registry.adopt(owner(devices[index]), a.value);
                         assert(h);
@@ -114,7 +116,7 @@ int main()
                     const auto previous = (index + clients - 1) % clients;
                     {
                         std::lock_guard held(mutex);
-                        auto &device = devices[previous];
+                        auto& device = devices[previous];
                         auto handle = handles[previous];
                         auto token = tokens[previous];
                         if (device.finish_fails)
@@ -137,7 +139,7 @@ int main()
                             assert(bytes);
                             for (auto value : bytes.value)
                                 assert(value == static_cast<std::byte>((round + previous) % 256));
-                            auto moved = static_cast<recoverable_shared_lease &&>(shared.value);
+                            auto moved = static_cast<recoverable_shared_lease&&>(shared.value);
                             assert(!shared.value.view());
                             assert(moved.view());
                         }
@@ -154,12 +156,12 @@ int main()
                     phase.arrive_and_wait();
                 }
             });
-    for (auto &thread : threads)
+    for (auto& thread : threads)
         thread.join();
     assert(registry.stats().live_allocations == 0 && registry.stats().pinned_allocations == 0);
     assert(pool.stats().free_bytes == clients * buffer_bytes);
     std::size_t releases = 0, transfers = 0;
-    for (const auto &device : devices)
+    for (const auto& device : devices)
     {
         assert(device.maps == device.unmaps);
         releases += device.releases;

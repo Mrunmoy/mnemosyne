@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Snapshot pinned Git objects; compile and run native_sim with host C++20."""
 import hashlib, os, pathlib, subprocess, sys, tempfile
 here=pathlib.Path(__file__).resolve().parent

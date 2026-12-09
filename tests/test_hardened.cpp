@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/hardened.hpp>
@@ -20,7 +22,7 @@ int main()
     assert(guarded.release(a.value.data) == mnemosyne::error::invalid_pointer);
     assert(!guarded.allocate(SIZE_MAX));
     std::array<mnemosyne::allocation, 4> live{};
-    for (auto &x : live)
+    for (auto& x : live)
     {
         auto item = guarded.allocate(16);
         assert(item);

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstring>
@@ -36,7 +38,7 @@ int main()
     assert(slab.stats().live_allocations == 0);
     assert(slab.initialize(classes, records, true) == error::none);
     std::array<allocation, 4> all{};
-    for (auto &x : all)
+    for (auto& x : all)
     {
         auto r = slab.allocate(8, 8);
         assert(r);
@@ -69,7 +71,7 @@ int main()
     std::array<live, 4> slots{};
     for (unsigned i = 0; i < 20000; ++i)
     {
-        auto &s = slots[next() % slots.size()];
+        auto& s = slots[next() % slots.size()];
         if (s.a.data)
         {
             for (std::size_t n = 0; n < s.a.size; ++n)
@@ -82,7 +84,7 @@ int main()
             auto result = slab.allocate(next() % 64 + 1, 8);
             if (result)
             {
-                for (const auto &t : slots)
+                for (const auto& t : slots)
                     if (t.a.data)
                         assert(t.a.data != result.value.data);
                 s = {result.value, static_cast<unsigned char>(next())};
@@ -111,7 +113,10 @@ int main()
         {
             return backing.allocate(n, alignment);
         }
-        error release(void *p) noexcept { return busy ? error::busy : backing.release(p); }
+        error release(void* p) noexcept
+        {
+            return busy ? error::busy : backing.release(p);
+        }
     } gated;
     std::array<slab_class, 1> gated_class{{{16, 16, as_resource(gated)}}};
     assert(slab.initialize(gated_class, records) == error::none);

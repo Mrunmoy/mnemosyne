@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/heap.hpp>
@@ -5,7 +7,7 @@
 #include <new>
 namespace
 {
-void *reservation;
+void* reservation;
 unsigned calls;
 void recover()
 {
@@ -28,16 +30,16 @@ int main()
     assert(runtime::register_resource(as_resource(heap)) == error::none);
     reservation = ::operator new(50000);
     std::set_new_handler(recover);
-    auto *p = ::operator new(50000);
+    auto* p = ::operator new(50000);
     assert(p && calls == 1 && !reservation);
     ::operator delete(p);
     std::set_new_handler(throwing_handler);
-    assert(::operator new(100000, std::nothrow) == nullptr &&calls == 2);
+    assert(::operator new(100000, std::nothrow) == nullptr&& calls == 2);
     bool caught = false;
     try
     {
-        auto *impossible = ::operator new(100000);
-        *static_cast<volatile unsigned char *>(impossible) = 1;
+        auto* impossible = ::operator new(100000);
+        *static_cast<volatile unsigned char*>(impossible) = 1;
         ::operator delete(impossible);
     }
     catch (int e)

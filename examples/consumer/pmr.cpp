@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <mnemosyne/adapters.hpp>
 #include <mnemosyne/heap.hpp>

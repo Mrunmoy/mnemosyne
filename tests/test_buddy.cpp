@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -10,7 +12,7 @@ struct operation
     unsigned value;
 };
 std::size_t sequences{}, allocations{}, releases{};
-void replay(const std::vector<operation> &ops)
+void replay(const std::vector<operation>& ops)
 {
     std::array<buddy_node, 15> nodes{};
     buddy_allocator b;
@@ -77,7 +79,7 @@ void replay(const std::vector<operation> &ops)
     assert(b.free_pages() == 8 && b.largest_free_order() == 3 && b.verify() == error::none);
     ++sequences;
 }
-void explore(std::vector<operation> &ops, unsigned depth)
+void explore(std::vector<operation>& ops, unsigned depth)
 {
     replay(ops);
     if (!depth)

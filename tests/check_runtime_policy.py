@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Check exact nonreturning-policy outcomes without treating arbitrary failure as success."""
 import resource
 import signal

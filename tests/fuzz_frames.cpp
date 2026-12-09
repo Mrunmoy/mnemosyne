@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdint>
@@ -5,7 +7,7 @@
 #include <mnemosyne/page.hpp>
 using namespace mnemosyne;
 // Independent occupancy oracle: no allocator metadata/tree is inspected.
-extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *bytes, std::size_t length)
+extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* bytes, std::size_t length)
 {
     constexpr std::uint64_t base = 0x100000, page_size = 4096;
     std::array<std::uint64_t, 1> bitmap{};
@@ -18,7 +20,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *bytes, std::size_t len
     std::array<bool, 32> po{}, bo{};
     std::array<page_allocation, 32> ph{};
     std::array<buddy_allocation, 32> bh{};
-    auto first = [](const auto &used, std::size_t count, std::size_t align)
+    auto first = [](const auto& used, std::size_t count, std::size_t align)
     {
         for (std::size_t start = 0; start + count <= 32; ++start)
         {
@@ -89,7 +91,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *bytes, std::size_t len
         }
         else if (op >= 4)
         {
-            auto &occupied = op == 4 ? po : bo;
+            auto& occupied = op == 4 ? po : bo;
             const std::size_t n = bytes[i + 2] % 10;
             error expected = (!n || slot + n > 32) ? error::invalid_argument : error::none;
             if (expected == error::none)

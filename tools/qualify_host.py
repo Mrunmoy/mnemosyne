@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Run isolated host configurations and record exact commands and source revision."""
 import argparse,hashlib,json,os,pathlib,subprocess,time
 p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--build-root',type=pathlib.Path,required=True);a=p.parse_args()
@@ -10,12 +12,13 @@ for name,compiler,mode,sanitize,noexcept in configs:
  build=a.build_root/name
  flags=['-DMNEMOSYNE_GLOBAL_C='+('OFF' if sanitize else 'ON'),'-DMNEMOSYNE_GLOBAL_NEW='+('OFF' if sanitize or noexcept else 'ON'),'-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT='+('ON' if noexcept else 'OFF'),'-DMNEMOSYNE_SANITIZE='+('ON' if sanitize else 'OFF')]
  if 'clang' in name and pathlib.Path('/usr/include/c++/11').exists():flags+=['-DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11','-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11']
- commands=[['cmake','-S',str(root),'-B',str(build),'-G','Ninja',f'-DCMAKE_CXX_COMPILER={compiler}',f'-DCMAKE_BUILD_TYPE={mode}',*flags],['cmake','--build',str(build),'--parallel','2'],['ctest','--test-dir',str(build),'--output-on-failure','--timeout','180','-j2']]
+ canonical='sanitizers' if sanitize else ('clang' if 'clang' in name else ('release' if mode=='MinSizeRel' else 'debug'))
+ commands=[['bash',str(root/'tools/build.sh'),canonical,f'-DCMAKE_BUILD_TYPE={mode}',*flags]]
  started=time.monotonic();status=0
  with (a.output/(name+'.log')).open('w') as log:
   for command in commands:
    log.write(json.dumps(command)+'\n');log.flush()
-   env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0')
+   env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0',CXX=compiler,CLANGXX=compiler,MNEMOSYNE_MODE=mode,MNEMOSYNE_BUILD_DIR=str(build))
    status=subprocess.run(command,cwd=root,stdout=log,stderr=subprocess.STDOUT,env=env).returncode
    if status:break
  results.append({'name':name,'revision':revision,'commands':commands,'returncode':status,'seconds':time.monotonic()-started,'log_sha256':hashlib.sha256((a.output/(name+'.log')).read_bytes()).hexdigest()})

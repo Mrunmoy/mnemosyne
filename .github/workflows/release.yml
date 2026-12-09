@@ -1,5 +1,16 @@
 name: Release
 on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact current main SHA with successful push CI
+        required: true
+        type: string
+      version:
+        description: Stable release version
+        required: true
+        default: v0.1.0
+        type: string
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -11,26 +22,27 @@ concurrency:
   cancel-in-progress: false
 jobs:
   eligibility:
-    if: vars.MNEMOSYNE_RELEASES_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    if: vars.MNEMOSYNE_RELEASES_ENABLED == 'true' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       eligible: ${{ steps.check.outputs.eligible }}
       revision: ${{ steps.check.outputs.revision }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
       - id: check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REVISION: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          set -euo pipefail
-          count=$(gh api "repos/$GITHUB_REPOSITORY/commits/$REVISION/pulls" --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | length')
-          if [[ "$count" -gt 0 ]]; then
-            echo 'eligible=true' >> "$GITHUB_OUTPUT"
-            echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
-          fi
+          REVISION: ${{ github.event_name == 'workflow_dispatch' && inputs.revision || github.event.workflow_run.head_sha }}
+          RELEASE_EVENT: ${{ github.event_name }}
+        run: python3 tools/release_gate.py
+
   prepare:
     needs: eligibility
     if: needs.eligibility.outputs.eligible == 'true'
@@ -45,18 +57,22 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - id: version
+        env:
+          REQUESTED_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
         run: |
           set -euo pipefail
           if git tag --points-at HEAD | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo 'This commit already has a release tag' >&2
             exit 1
           fi
-          tag=$(scripts/release.sh next-version)
+          tag=${REQUESTED_VERSION:-$(tools/release.sh next-version)}
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - env:
           REVISION: ${{ needs.eligibility.outputs.revision }}
           VERSION: ${{ steps.version.outputs.tag }}
-        run: scripts/package.sh --revision "$REVISION" --version "$VERSION" --output dist
+        run: tools/release.sh package "$VERSION" --revision "$REVISION" --output dist
+      - run: tools/release.sh check dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-package-${{ needs.eligibility.outputs.revision }}

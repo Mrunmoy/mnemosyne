@@ -42,7 +42,7 @@ The extra current-default workload executes 2,000,000 checked decisions on 64 Ki
 
 Reproduced regressions include overlapping physical-page bitmap/record storage, an impossible compact payload offset accepted by verification, and a page-sharing source-pointer mismatch followed before validation. Fixes reject these states before mutation or dereference. Runtime work also addresses backend recursion, C free errno behavior, release refusal handling and aligned_alloc error classification. Tests retain each relevant failure contract.
 
-Independent workstreams reviewed allocator, runtime and ownership code. Their original reports and source/binary hashes remain available; coordinator validation separately reruns the integrated host, emulator, dependency, concurrency and installed-consumer tests. The earlier 2,724,018 static/frame/region fuzz inputs and 617,730 ownership fuzz inputs are agent-reported, commit-pinned evidence, not newly counted final-run inputs. No formal verification claim is made.
+Separate source reviews covered allocator, runtime and ownership code. Their original reports and source/binary hashes remain available; integrated validation separately reruns the integrated host, emulator, dependency, concurrency and installed-consumer tests. The earlier 2,724,018 static/frame/region fuzz inputs and 617,730 ownership fuzz inputs are separately recorded, commit-pinned evidence, not newly counted final-run inputs. No formal verification claim is made.
 
 ## Embedded footprint and real RTOS comparisons
 

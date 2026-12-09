@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <cstdlib>
 #include <mnemosyne/failure_policy.hpp>
 namespace mnemosyne::runtime

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -9,16 +11,16 @@ namespace
 {
 struct live
 {
-    std::byte *pointer{};
+    std::byte* pointer{};
     std::size_t size{}, alignment{1};
     unsigned tag{};
 };
-unsigned char pattern(const live &x, std::size_t n)
+unsigned char pattern(const live& x, std::size_t n)
 {
     return static_cast<unsigned char>((n * 131u) ^ (n >> 8) ^ x.tag);
 }
 template <class Heap, std::size_t Bytes>
-void exercise(const char *label, std::size_t selections = 100000)
+void exercise(const char* label, std::size_t selections = 100000)
 {
     alignas(4096) std::array<std::byte, Bytes> memory{};
     Heap heap;
@@ -32,12 +34,12 @@ void exercise(const char *label, std::size_t selections = 100000)
         random ^= random << 17;
         return random;
     };
-    auto check = [](const live &x)
+    auto check = [](const live& x)
     {
         for (std::size_t i = 0; i < x.size; ++i)
             assert(std::to_integer<unsigned char>(x.pointer[i]) == pattern(x, i));
     };
-    auto fill = [](const live &x)
+    auto fill = [](const live& x)
     {
         for (std::size_t i = 0; i < x.size; ++i)
             x.pointer[i] = std::byte{pattern(x, i)};
@@ -45,7 +47,7 @@ void exercise(const char *label, std::size_t selections = 100000)
     std::size_t allocations = 0, releases = 0, reallocations = 0, failures = 0;
     for (std::size_t step = 0; step < selections; ++step)
     {
-        auto &x = items[next() % items.size()];
+        auto& x = items[next() % items.size()];
         if (x.pointer)
         {
             check(x);
@@ -96,13 +98,13 @@ void exercise(const char *label, std::size_t selections = 100000)
                        base = reinterpret_cast<std::uintptr_t>(memory.data());
             assert(address >= base && address - base < Bytes && x.size <= Bytes - (address - base));
             assert(address % x.alignment == 0);
-            for (const auto &y : items)
+            for (const auto& y : items)
                 if (y.pointer && &y != &x)
                     assert(x.pointer + x.size <= y.pointer || y.pointer + y.size <= x.pointer);
         }
         assert(heap.verify() == mnemosyne::error::none);
         std::size_t live_bytes = 0, live_count = 0;
-        for (const auto &y : items)
+        for (const auto& y : items)
             if (y.pointer)
             {
                 live_bytes += y.size;
@@ -114,7 +116,7 @@ void exercise(const char *label, std::size_t selections = 100000)
         assert(stats.requested_bytes == live_bytes && stats.live_allocations == live_count);
         assert(stats.allocated_bytes + stats.free_bytes == Bytes);
     }
-    for (auto &x : items)
+    for (auto& x : items)
         if (x.pointer)
         {
             check(x);
@@ -128,7 +130,8 @@ void exercise(const char *label, std::size_t selections = 100000)
                 label, Bytes, sizeof(Heap), selections, allocations, releases, reallocations,
                 failures, heap.stats().free_bytes);
 }
-template <class Heap> void boundaries()
+template <class Heap>
+void boundaries()
 {
     alignas(4096) std::array<std::byte, 65536> memory{};
     Heap heap;

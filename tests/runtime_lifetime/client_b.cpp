@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <cassert>
 #include <vector>
 extern "C" void note_creation();
@@ -7,7 +9,11 @@ namespace
 struct client
 {
     std::vector<int> v;
-    client() : v(128, 29) { note_creation(); }
+    client()
+        : v(128, 29)
+    {
+        note_creation();
+    }
     ~client()
     {
         assert(v[127] == 29);

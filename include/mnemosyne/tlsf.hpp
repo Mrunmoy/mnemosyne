@@ -1,5 +1,17 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+/**
+ * @file tlsf.hpp
+ * @brief Experimental segregated allocation backend.
+ * @details This earlier allocator remains distinct from tlsf_bounded and carries no bounded-search
+ * guarantee. Caller-owned storage and exact live allocation ownership are required. Use the
+ * documented checked release and verification contract rather than assuming arbitrary-corruption
+ * resistance.
+ * @see docs/tlsf-bounded.md
+ */
 #pragma once
 #include "core.hpp"
+
 #include <bit>
 #include <cstring>
 #include <new>
@@ -7,6 +19,7 @@
 namespace mnemosyne
 {
 // Experimental two-level segregated heap; see docs/tlsf.md for complexity.
+/** @brief Segregated heap; follows the ownership and failure contract of this module. */
 class segregated_heap
 {
     struct alignas(std::max_align_t) block
@@ -17,10 +30,10 @@ class segregated_heap
     static constexpr std::size_t levels = std::numeric_limits<std::size_t>::digits;
     static constexpr std::size_t divisions = 4;
     static constexpr std::size_t quantum = alignof(block);
-    block *bins_[levels * divisions]{};
+    block* bins_[levels * divisions]{};
     std::uint8_t second_[levels]{};
     std::uint64_t first_{};
-    std::byte *storage_{};
+    std::byte* storage_{};
     std::size_t capacity_{};
     statistics counters_{};
     static std::size_t index(std::size_t size) noexcept
@@ -30,8 +43,11 @@ class segregated_heap
         auto step = base / divisions;
         return level * divisions + (step ? (size - base) / step : 0);
     }
-    block *first_block() const noexcept { return reinterpret_cast<block *>(storage_); }
-    void insert(block *b) noexcept
+    block* first_block() const noexcept
+    {
+        return reinterpret_cast<block*>(storage_);
+    }
+    void insert(block* b) noexcept
     {
         auto i = index(b->span);
         auto level = i / divisions;
@@ -43,7 +59,7 @@ class segregated_heap
         second_[level] |= std::uint8_t(1u << (i % divisions));
         first_ |= std::uint64_t{1} << level;
     }
-    void remove(block *b) noexcept
+    void remove(block* b) noexcept
     {
         auto i = index(b->span);
         auto level = i / divisions;
@@ -61,11 +77,11 @@ class segregated_heap
                 first_ &= ~(std::uint64_t{1} << level);
         }
     }
-    bool physical(const block *candidate) const noexcept
+    bool physical(const block* candidate) const noexcept
     {
         if (!storage_)
             return false;
-        auto *b = first_block();
+        auto* b = first_block();
         while (b)
         {
             if (b == candidate)
@@ -74,18 +90,24 @@ class segregated_heap
         }
         return false;
     }
-    block *find_pointer(void *pointer) const noexcept
+    block* find_pointer(void* pointer) const noexcept
     {
-        for (auto *b = first_block(); b; b = b->next)
-            if (b->requested && reinterpret_cast<std::byte *>(b) + b->offset == pointer)
+        for (auto* b = first_block(); b; b = b->next)
+            if (b->requested && reinterpret_cast<std::byte*>(b) + b->offset == pointer)
                 return b;
         return nullptr;
     }
 
-  public:
+public:
     segregated_heap() noexcept = default;
-    segregated_heap(const segregated_heap &) = delete;
-    segregated_heap &operator=(const segregated_heap &) = delete;
+    segregated_heap(const segregated_heap&) = delete;
+    segregated_heap& operator=(const segregated_heap&) = delete;
+    /**
+     * @brief Validate and bind the supplied storage/configuration; inspect the returned status
+     * before use.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error initialize(std::span<std::byte> storage) noexcept
     {
         if (counters_.live_allocations)
@@ -95,29 +117,35 @@ class segregated_heap
             return error::invalid_argument;
         if (storage.size() > std::numeric_limits<std::uintptr_t>::max() - address)
             return error::overflow;
-        for (auto &b : bins_)
+        for (auto& b : bins_)
             b = nullptr;
-        for (auto &b : second_)
+        for (auto& b : second_)
             b = 0;
         first_ = 0;
         storage_ = storage.data();
         capacity_ = storage.size() & ~(quantum - 1);
         counters_ = {};
-        auto *b = ::new (storage_) block{};
+        auto* b = ::new (storage_) block{};
         b->span = capacity_;
         insert(b);
         return error::none;
     }
+    /**
+     * @brief Check documented metadata invariants without establishing a memory-protection
+     * boundary.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error verify() const noexcept
     {
         if (!storage_)
             return error::invalid_argument;
         std::size_t consumed = 0, live = 0, used = 0, requested = 0, free_count = 0;
-        block *previous = nullptr;
-        for (auto *b = first_block(); b;)
+        block* previous = nullptr;
+        for (auto* b = first_block(); b;)
         {
             if (consumed > capacity_ - sizeof(block) ||
-                reinterpret_cast<std::byte *>(b) != storage_ + consumed)
+                reinterpret_cast<std::byte*>(b) != storage_ + consumed)
                 return error::corrupt;
             if (b->previous != previous || b->span < sizeof(block) || b->span % quantum ||
                 b->span > capacity_ - consumed)
@@ -138,8 +166,8 @@ class segregated_heap
                     return error::corrupt;
             }
             consumed += b->span;
-            auto *expected =
-                consumed == capacity_ ? nullptr : reinterpret_cast<block *>(storage_ + consumed);
+            auto* expected =
+                consumed == capacity_ ? nullptr : reinterpret_cast<block*>(storage_ + consumed);
             if (b->next != expected)
                 return error::corrupt;
             previous = b;
@@ -153,8 +181,8 @@ class segregated_heap
         {
             if (bool(bins_[i]) != bool(second_[i / divisions] & (1u << (i % divisions))))
                 return error::corrupt;
-            block *prev = nullptr;
-            for (auto *b = bins_[i]; b;)
+            block* prev = nullptr;
+            for (auto* b = bins_[i]; b;)
             {
                 if (++listed > free_count || !physical(b))
                     return error::corrupt;
@@ -169,6 +197,12 @@ class segregated_heap
                 return error::corrupt;
         return listed == free_count ? error::none : error::corrupt;
     }
+    /**
+     * @brief Request storage with the supplied size and alignment; inspect failure before accessing
+     * the value.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<allocation> allocate(std::size_t size,
                                 std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
@@ -188,8 +222,8 @@ class segregated_heap
             return {{}, valid};
         // Within the first bin, scan to avoid discarding fitting blocks at class boundaries.
         auto i = index(total.value);
-        block *chosen = nullptr;
-        for (auto *b = bins_[i]; b; b = b->free_next)
+        block* chosen = nullptr;
+        for (auto* b = bins_[i]; b; b = b->free_next)
             if (b->span >= total.value)
             {
                 chosen = b;
@@ -224,7 +258,7 @@ class segregated_heap
         remove(chosen);
         if (chosen->span - actual >= sizeof(block) + quantum)
         {
-            auto *tail = ::new (reinterpret_cast<std::byte *>(chosen) + actual) block{};
+            auto* tail = ::new (reinterpret_cast<std::byte*>(chosen) + actual) block{};
             tail->span = chosen->span - actual;
             tail->previous = chosen;
             tail->next = chosen->next;
@@ -242,16 +276,22 @@ class segregated_heap
         counters_.requested_bytes += size;
         if (counters_.allocated_bytes > counters_.peak_allocated_bytes)
             counters_.peak_allocated_bytes = counters_.allocated_bytes;
-        return {{reinterpret_cast<std::byte *>(chosen) + offset, size}};
+        return {{reinterpret_cast<std::byte*>(chosen) + offset, size}};
     }
-    error release(void *pointer) noexcept
+    /**
+     * @brief Return the exact owned allocation or identity; a refusal must be handled by the
+     * caller.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    error release(void* pointer) noexcept
     {
         if (!pointer)
             return error::none;
         auto valid = verify();
         if (valid != error::none)
             return valid;
-        auto *b = find_pointer(pointer);
+        auto* b = find_pointer(pointer);
         if (!b)
             return error::invalid_pointer;
         counters_.allocated_bytes -= b->span;
@@ -261,7 +301,7 @@ class segregated_heap
         b->requested = b->offset = 0;
         if (b->next && !b->next->requested)
         {
-            auto *next = b->next;
+            auto* next = b->next;
             remove(next);
             b->span += next->span;
             b->next = next->next;
@@ -270,7 +310,7 @@ class segregated_heap
         }
         if (b->previous && !b->previous->requested)
         {
-            auto *prev = b->previous;
+            auto* prev = b->previous;
             remove(prev);
             prev->span += b->span;
             prev->next = b->next;
@@ -281,6 +321,11 @@ class segregated_heap
         insert(b);
         return error::none;
     }
+    /**
+     * @brief Allocate zero-initialized bytes after checked count-times-size arithmetic.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<allocation> callocate(std::size_t count, std::size_t size,
                                  std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
@@ -292,7 +337,13 @@ class segregated_heap
             std::memset(a.value.data, 0, total.value);
         return a;
     }
-    result<allocation> reallocate(void *pointer, std::size_t size,
+    /**
+     * @brief Resize a live allocation; on nonzero-size failure the original allocation remains
+     * owned.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    result<allocation> reallocate(void* pointer, std::size_t size,
                                   std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
         if (!pointer)
@@ -302,23 +353,31 @@ class segregated_heap
         auto valid = verify();
         if (valid != error::none)
             return {{}, valid};
-        auto *b = find_pointer(pointer);
+        auto* b = find_pointer(pointer);
         if (!b)
             return {{}, error::invalid_pointer};
         auto replacement = allocate(size, alignment);
         if (!replacement)
             return replacement;
         std::memcpy(replacement.value.data, pointer, size < b->requested ? size : b->requested);
+        // The old allocation remains live; callers must serialize the complete reallocation
+        // operation.
         (void)release(pointer);
         return replacement;
     }
+    /**
+     * @brief Read allocation accounting; synchronize with concurrent mutation using the same
+     * policy.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     statistics stats() const noexcept
     {
         auto s = counters_;
         s.capacity = capacity_;
         if (verify() != error::none)
             return s;
-        for (auto *b = first_block(); b; b = b->next)
+        for (auto* b = first_block(); b; b = b->next)
         {
             s.metadata_bytes += sizeof(block);
             if (!b->requested)

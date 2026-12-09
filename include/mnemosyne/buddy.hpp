@@ -1,8 +1,20 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+/**
+ * @file buddy.hpp
+ * @brief Power-of-two physical extents with generation ownership.
+ * @details The allocator manages numeric addresses without mapping them. Caller-owned nodes and
+ * configured physical range remain valid throughout use. Splits, merges and reservations obey the
+ * configured tree budget; exact owner/order/generation are required for release.
+ * @see docs/buddy.md
+ */
 #pragma once
 #include "core.hpp"
+
 #include <bit>
 namespace mnemosyne
 {
+/** @brief Buddy state; follows the ownership and failure contract of this module. */
 enum class buddy_state : unsigned char
 {
     free,
@@ -10,20 +22,24 @@ enum class buddy_state : unsigned char
     allocated,
     reserved
 };
+/** @brief Buddy node; follows the ownership and failure contract of this module. */
 struct buddy_node
 {
     std::uint64_t generation{};
     int largest{-1};
     buddy_state state{buddy_state::free};
 };
+/** @brief Buddy allocator; follows the ownership and failure contract of this module. */
 class buddy_allocator;
+/** @brief Buddy allocation; follows the ownership and failure contract of this module. */
 struct buddy_allocation
 {
     std::uint64_t address{};
     unsigned order{};
     std::uint64_t generation{};
-    const buddy_allocator *owner{};
+    const buddy_allocator* owner{};
 };
+/** @brief Buddy allocator; follows the ownership and failure contract of this module. */
 class buddy_allocator
 {
     std::span<buddy_node> nodes_{};
@@ -34,7 +50,7 @@ class buddy_allocator
     {
         if (!order || i >= nodes_.size() / 2)
             return false;
-        auto &parent = nodes_[i];
+        auto& parent = nodes_[i];
         if (parent.state == buddy_state::split)
             return true;
         if (parent.state != buddy_state::free)
@@ -51,9 +67,9 @@ class buddy_allocator
     {
         if (!order || i >= nodes_.size() / 2)
             return false;
-        auto &left = nodes_[2 * i + 1];
-        auto &right = nodes_[2 * i + 2];
-        auto &parent = nodes_[i];
+        auto& left = nodes_[2 * i + 1];
+        auto& right = nodes_[2 * i + 2];
+        auto& parent = nodes_[i];
         if (left.state == buddy_state::free && right.state == buddy_state::free)
         {
             parent.state = buddy_state::free;
@@ -138,11 +154,11 @@ class buddy_allocator
             return status;
         return refresh(i, order) ? error::none : error::corrupt;
     }
-    error check(std::size_t i, unsigned order, std::size_t &free) const noexcept
+    error check(std::size_t i, unsigned order, std::size_t& free) const noexcept
     {
         if (i >= nodes_.size())
             return error::corrupt;
-        const auto &n = nodes_[i];
+        const auto& n = nodes_[i];
         if (n.state == buddy_state::free)
         {
             if (n.largest != static_cast<int>(order))
@@ -157,8 +173,8 @@ class buddy_allocator
             return !order && n.largest == -1 ? error::none : error::corrupt;
         if (n.state != buddy_state::split || !order || i >= nodes_.size() / 2)
             return error::corrupt;
-        const auto &l = nodes_[2 * i + 1];
-        const auto &r = nodes_[2 * i + 2];
+        const auto& l = nodes_[2 * i + 1];
+        const auto& r = nodes_[2 * i + 2];
         if ((l.state == buddy_state::free && r.state == buddy_state::free) ||
             n.largest != (l.largest > r.largest ? l.largest : r.largest))
             return error::corrupt;
@@ -168,10 +184,16 @@ class buddy_allocator
         return check(2 * i + 2, order - 1, free);
     }
 
-  public:
+public:
     buddy_allocator() = default;
-    buddy_allocator(const buddy_allocator &) = delete;
-    buddy_allocator &operator=(const buddy_allocator &) = delete;
+    buddy_allocator(const buddy_allocator&) = delete;
+    buddy_allocator& operator=(const buddy_allocator&) = delete;
+    /**
+     * @brief Validate and bind the supplied storage/configuration; inspect the returned status
+     * before use.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error initialize(std::uint64_t base, std::size_t page_size, std::size_t pages,
                      std::span<buddy_node> metadata) noexcept
     {
@@ -194,11 +216,17 @@ class buddy_allocator
         count_ = free_ = pages;
         order_ = static_cast<unsigned>(std::countr_zero(pages));
         nodes_ = metadata.first(needed);
-        for (auto &n : nodes_)
+        for (auto& n : nodes_)
             n = {};
         nodes_[0].largest = static_cast<int>(order_);
         return error::none;
     }
+    /**
+     * @brief Request storage with the supplied size and alignment; inspect failure before accessing
+     * the value.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<buddy_allocation> allocate(unsigned order) noexcept
     {
         if (!count_)
@@ -207,6 +235,11 @@ class buddy_allocator
             return {{}, error::exhausted};
         return take(0, order_, 0, order);
     }
+    /**
+     * @brief Exclude an address range from subsequent physical allocation.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error reserve(std::uint64_t address, std::size_t pages) noexcept
     {
         if (!count_ || !pages || address < base_ || (address - base_) % page_size_)
@@ -226,6 +259,12 @@ class buddy_allocator
         free_ -= pages;
         return error::none;
     }
+    /**
+     * @brief Return the exact owned allocation or identity; a refusal must be handled by the
+     * caller.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error release(buddy_allocation a) noexcept
     {
         if (a.owner != this || !count_ || a.address < base_ || (a.address - base_) % page_size_)
@@ -244,7 +283,7 @@ class buddy_allocator
             if (nodes_[parent].state != buddy_state::split)
                 return error::stale_handle;
         }
-        auto &n = nodes_[node];
+        auto& n = nodes_[node];
         if (n.state != buddy_state::allocated || n.generation != a.generation)
             return error::stale_handle;
         n.state = buddy_state::free;
@@ -259,9 +298,34 @@ class buddy_allocator
         }
         return error::none;
     }
-    std::size_t free_pages() const noexcept { return free_; }
-    int largest_free_order() const noexcept { return count_ ? nodes_[0].largest : -1; }
-    std::size_t metadata_bytes() const noexcept { return nodes_.size_bytes(); }
+    /**
+     * @brief Return the current number of available physical pages.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t free_pages() const noexcept
+    {
+        return free_;
+    }
+    int largest_free_order() const noexcept
+    {
+        return count_ ? nodes_[0].largest : -1;
+    }
+    /**
+     * @brief Return metadata storage bytes, excluding separately managed payload storage.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t metadata_bytes() const noexcept
+    {
+        return nodes_.size_bytes();
+    }
+    /**
+     * @brief Check documented metadata invariants without establishing a memory-protection
+     * boundary.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error verify() const noexcept
     {
         if (!count_)

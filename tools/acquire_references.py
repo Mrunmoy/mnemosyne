@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Acquire publicly accessible sources privately and record exact content hashes."""
 import argparse, hashlib, json, pathlib, urllib.request
 p=argparse.ArgumentParser()

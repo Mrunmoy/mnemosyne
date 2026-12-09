@@ -1,18 +1,30 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+/**
+ * @file stack.hpp
+ * @brief Bounded last-in-first-out allocation.
+ * @details Storage and stack records outlive allocations. Only the top live allocation can be
+ * released; an out-of-order release returns busy. Record exhaustion is independent of byte
+ * exhaustion. No object destructor is called by raw-storage release.
+ * @see docs/static.md
+ */
 #pragma once
 #include "core.hpp"
 
 namespace mnemosyne
 {
+/** @brief Stack record; follows the ownership and failure contract of this module. */
 struct stack_record
 {
     std::size_t offset{}, previous_used{}, requested{};
 };
+/** @brief Stack allocator; follows the ownership and failure contract of this module. */
 class stack_allocator
 {
     std::span<std::byte> storage_{};
     std::span<stack_record> records_{};
     statistics stats_{};
-    static void increment(std::size_t &value) noexcept
+    static void increment(std::size_t& value) noexcept
     {
         if (value != std::numeric_limits<std::size_t>::max())
             ++value;
@@ -23,10 +35,16 @@ class stack_allocator
         return {{}, e};
     }
 
-  public:
+public:
     stack_allocator() noexcept = default;
-    stack_allocator(const stack_allocator &) = delete;
-    stack_allocator &operator=(const stack_allocator &) = delete;
+    stack_allocator(const stack_allocator&) = delete;
+    stack_allocator& operator=(const stack_allocator&) = delete;
+    /**
+     * @brief Validate and bind the supplied storage/configuration; inspect the returned status
+     * before use.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error initialize(std::span<std::byte> storage, std::span<stack_record> records) noexcept
     {
         if (stats_.live_allocations)
@@ -53,6 +71,12 @@ class stack_allocator
         stats_.metadata_bytes = metadata.value;
         return error::none;
     }
+    /**
+     * @brief Request storage with the supplied size and alignment; inspect failure before accessing
+     * the value.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<allocation> allocate(std::size_t size,
                                 std::size_t alignment = alignof(std::max_align_t)) noexcept
     {
@@ -84,7 +108,13 @@ class stack_allocator
             stats_.peak_allocated_bytes = stats_.allocated_bytes;
         return {{storage_.data() + offset, size}};
     }
-    error release(void *pointer) noexcept
+    /**
+     * @brief Return the exact owned allocation or identity; a refusal must be handled by the
+     * caller.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    error release(void* pointer) noexcept
     {
         if (!pointer)
             return error::none;
@@ -94,7 +124,7 @@ class stack_allocator
         auto base = reinterpret_cast<std::uintptr_t>(storage_.data());
         if (address < base || address - base >= storage_.size())
             return error::invalid_pointer;
-        const auto &top = records_[stats_.live_allocations - 1];
+        const auto& top = records_[stats_.live_allocations - 1];
         if (address - base != top.offset)
         {
             for (std::size_t i = 0; i + 1 < stats_.live_allocations; ++i)
@@ -114,6 +144,15 @@ class stack_allocator
         stats_.largest_free_block = stats_.free_bytes;
         return error::none;
     }
-    statistics stats() const noexcept { return stats_; }
+    /**
+     * @brief Read allocation accounting; synchronize with concurrent mutation using the same
+     * policy.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    statistics stats() const noexcept
+    {
+        return stats_;
+    }
 };
 } // namespace mnemosyne

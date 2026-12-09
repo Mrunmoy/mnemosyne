@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <limits>
@@ -11,13 +13,16 @@ namespace
 struct fallible_resource
 {
     mnemosyne::first_fit_heap<32> heap;
-    void *protected_pointer{};
-    explicit fallible_resource(std::span<std::byte> memory) : heap(memory) {}
+    void* protected_pointer{};
+    explicit fallible_resource(std::span<std::byte> memory)
+        : heap(memory)
+    {
+    }
     mnemosyne::result<mnemosyne::allocation> allocate(std::size_t n, std::size_t a) noexcept
     {
         return heap.allocate(n, a);
     }
-    mnemosyne::error release(void *p) noexcept
+    mnemosyne::error release(void* p) noexcept
     {
         return p == protected_pointer ? mnemosyne::error::busy : heap.release(p);
     }
@@ -57,7 +62,7 @@ int main()
         {
             (void)alloc(r1).allocate(std::numeric_limits<std::size_t>::max());
         }
-        catch (const std::bad_array_new_length &)
+        catch (const std::bad_array_new_length&)
         {
             caught = true;
         }
@@ -66,14 +71,14 @@ int main()
     assert(h1.stats().live_allocations == 0);
     fallible_resource fallible(memory);
     assert(runtime::register_resource(as_resource(fallible)) == error::none);
-    auto *original = runtime::allocate(32);
+    auto* original = runtime::allocate(32);
     assert(original);
-    static_cast<std::byte *>(original)[0] = std::byte{0xa5};
+    static_cast<std::byte*>(original)[0] = std::byte{0xa5};
     fallible.protected_pointer = original;
     // Backend ownership refusal must not be hidden by a successful realloc return.
     assert(runtime::reallocate(original, 64) == nullptr);
     assert(runtime::live_allocations() == 1);
-    assert(static_cast<std::byte *>(original)[0] == std::byte{0xa5});
+    assert(static_cast<std::byte*>(original)[0] == std::byte{0xa5});
     fallible.protected_pointer = nullptr;
     assert(runtime::release(original) == error::none);
     assert(runtime::register_resource({}) == error::none);

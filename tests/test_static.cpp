@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -9,8 +11,15 @@ struct tracked
 {
     static inline int live = 0;
     int value;
-    explicit tracked(int v) noexcept : value(v) { ++live; }
-    ~tracked() noexcept { --live; }
+    explicit tracked(int v) noexcept
+        : value(v)
+    {
+        ++live;
+    }
+    ~tracked() noexcept
+    {
+        --live;
+    }
 };
 int main()
 {
@@ -22,7 +31,7 @@ int main()
     assert(!p.allocate(33, 1));
     assert(!p.allocate(1, 64));
     assert(!p.allocate(1, 3));
-    std::array<void *, 8> pointers{};
+    std::array<void*, 8> pointers{};
     for (std::size_t i = 0; i < 8; ++i)
     {
         auto a = p.allocate(i + 1, 32);
@@ -45,13 +54,13 @@ int main()
     assert(p.stats().requested_bytes == 0);
     for (unsigned mask = 0; mask < 256; ++mask)
     {
-        for (auto &q : pointers)
+        for (auto& q : pointers)
         {
             auto a = p.allocate(32, 32);
             assert(a);
             q = a.value.data;
         }
-        std::array<void *, 8> second{};
+        std::array<void*, 8> second{};
         std::size_t count = 0;
         for (unsigned i = 0; i < 8; ++i)
             if (mask & (1u << i))

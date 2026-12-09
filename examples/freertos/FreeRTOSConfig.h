@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #pragma once
 #include <stdlib.h>
 #define configUSE_PREEMPTION 1

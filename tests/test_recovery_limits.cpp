@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/recovery.hpp>
@@ -6,9 +8,9 @@ int main()
 {
     alignas(64) std::array<std::byte, 128> memory{};
     unsigned releases = 0;
-    resource owner{&releases, nullptr, [](void *p, void *) noexcept
+    resource owner{&releases, nullptr, [](void* p, void*) noexcept
                    {
-                       ++*static_cast<unsigned *>(p);
+                       ++*static_cast<unsigned*>(p);
                        return error::none;
                    }};
     std::array<buffer_record, 1> records{};
@@ -28,12 +30,12 @@ int main()
     assert(h2);
     assert(registry.release(h.value) == error::stale_handle);
     dma_hooks hooks{nullptr,
-                    [](void *, allocation, dma_direction) noexcept -> result<std::uint64_t>
+                    [](void*, allocation, dma_direction) noexcept -> result<std::uint64_t>
                     { return {4096}; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *) noexcept { return true; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *, std::uint64_t, std::size_t) noexcept {}};
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void*) noexcept { return true; },
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void*, std::uint64_t, std::size_t) noexcept {}};
     dma_constraints constraints;
     constraints.cache_line = 64;
     assert(registry.configure_dma(h2.value, hooks, constraints) == error::none);

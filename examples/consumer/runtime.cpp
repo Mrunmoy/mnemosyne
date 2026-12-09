@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cstdlib>
 #include <mnemosyne/heap.hpp>
@@ -11,7 +13,7 @@ int main()
         mnemosyne::error::none)
         return 1;
     {
-        auto *p = std::malloc(128);
+        auto* p = std::malloc(128);
         if (!p)
             return 2;
         const auto address = reinterpret_cast<std::uintptr_t>(p),

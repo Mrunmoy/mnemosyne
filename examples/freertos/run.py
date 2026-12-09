@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Snapshot pinned upstream inputs and execute the real FreeRTOS POSIX regression."""
 import hashlib
 from pathlib import Path

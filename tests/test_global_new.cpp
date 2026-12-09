@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/adapters.hpp>
@@ -11,7 +13,10 @@ struct alignas(256) item
 };
 struct throwing
 {
-    throwing() { throw 42; }
+    throwing()
+    {
+        throw 42;
+    }
 };
 int main()
 {
@@ -20,11 +25,11 @@ int main()
     assert(mnemosyne::runtime::register_resource(mnemosyne::as_resource(heap)) ==
            mnemosyne::error::none);
     {
-        auto *object = new item;
+        auto* object = new item;
         assert(object->value == 17);
         assert(reinterpret_cast<std::uintptr_t>(object) % 256 == 0);
         delete object;
-        auto *array = new item[4];
+        auto* array = new item[4];
         delete[] array;
         std::vector<int> v;
         v.reserve(256);
@@ -37,7 +42,7 @@ int main()
         p.reserve(256);
         try
         {
-            auto *t = new throwing;
+            auto* t = new throwing;
             delete t;
             assert(false);
         }
@@ -49,10 +54,10 @@ int main()
         bool failed = false;
         try
         {
-            auto *q = ::operator new(100000);
+            auto* q = ::operator new(100000);
             ::operator delete(q);
         }
-        catch (const std::bad_alloc &)
+        catch (const std::bad_alloc&)
         {
             failed = true;
         }

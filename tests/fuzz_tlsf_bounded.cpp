@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -14,26 +16,26 @@ void require(bool condition)
 }
 struct live
 {
-    std::byte *pointer{};
+    std::byte* pointer{};
     std::size_t size{}, alignment{1};
     unsigned char tag{};
 };
-unsigned char pattern(const live &a, std::size_t i)
+unsigned char pattern(const live& a, std::size_t i)
 {
     return static_cast<unsigned char>((i * 131u) ^ a.tag ^ (i >> 8));
 }
-void verify_payload(const live &a, std::size_t count)
+void verify_payload(const live& a, std::size_t count)
 {
     for (std::size_t i = 0; i < count; ++i)
         require(std::to_integer<unsigned char>(a.pointer[i]) == pattern(a, i));
 }
-void fill(const live &a)
+void fill(const live& a)
 {
     for (std::size_t i = 0; i < a.size; ++i)
         a.pointer[i] = std::byte{pattern(a, i)};
 }
 } // namespace
-extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size)
 {
     alignas(256) std::array<std::byte, 2048> memory;
     mnemosyne::tlsf_bounded<true> heap;
@@ -41,7 +43,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size
     std::array<live, 16> objects{};
     for (std::size_t cursor = 0; cursor + 4 <= size; cursor += 4)
     {
-        auto &a = objects[data[cursor + 1] % objects.size()];
+        auto& a = objects[data[cursor + 1] % objects.size()];
         const auto command = data[cursor] % 8;
         std::size_t requested =
             (static_cast<std::size_t>(data[cursor + 2]) << 3) | (data[cursor + 3] & 7);
@@ -104,7 +106,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size
         std::size_t bytes = 0, count = 0;
         for (std::size_t i = 0; i < objects.size(); ++i)
         {
-            const auto &x = objects[i];
+            const auto& x = objects[i];
             if (!x.pointer)
                 continue;
             const auto address = reinterpret_cast<std::uintptr_t>(x.pointer);
@@ -114,7 +116,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size
             require(address % x.alignment == 0);
             for (std::size_t j = 0; j < i; ++j)
             {
-                const auto &y = objects[j];
+                const auto& y = objects[j];
                 if (!y.pointer)
                     continue;
                 auto other = reinterpret_cast<std::uintptr_t>(y.pointer);
@@ -129,7 +131,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size
         require(stats.allocated_bytes + stats.free_bytes == memory.size());
         require(heap.verify() == mnemosyne::error::none);
     }
-    for (const auto &a : objects)
+    for (const auto& a : objects)
         if (a.pointer)
             require(heap.release(a.pointer) == mnemosyne::error::none);
     require(heap.stats().free_bytes == memory.size());

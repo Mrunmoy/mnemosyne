@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 # Build/install the package, then compile a separate firmware consumer using only
 # its installed headers and archives. ARM_CXX and QEMU_ARM must identify tools.
 set -euo pipefail
@@ -24,12 +26,15 @@ set(CMAKE_ASM_COMPILER "$compiler")
 set(CMAKE_CXX_FLAGS_INIT "-mcpu=$cpu -mthumb -mfloat-abi=soft -Os -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-builtin")
 set(CMAKE_ASM_FLAGS_INIT "-mcpu=$cpu -mthumb")
 CMAKE
+installed=${MNEMOSYNE_INSTALLED_PREFIX:-$output/install}
+if [[ -z ${MNEMOSYNE_INSTALLED_PREFIX:-} ]]; then
 cmake -S "$root" -B "$output/package-build" -DCMAKE_TOOLCHAIN_FILE="$output/toolchain.cmake" \
  -DCMAKE_INSTALL_PREFIX="$output/install" -DCMAKE_INSTALL_LIBDIR=lib -DMNEMOSYNE_BUILD_TESTS=OFF \
- -DBUILD_TESTING=OFF -DMNEMOSYNE_RUNTIME=ON -DMNEMOSYNE_RUNTIME_MAX_ALLOCATIONS="$budget" \
+ -DMNEMOSYNE_PACKAGE_VERSION="${MNEMOSYNE_PACKAGE_VERSION:-0.1.0}" -DBUILD_TESTING=OFF -DMNEMOSYNE_RUNTIME=ON -DMNEMOSYNE_RUNTIME_MAX_ALLOCATIONS="$budget" \
  -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON
 cmake --build "$output/package-build" --parallel 2
 cmake --install "$output/package-build" > "$output/install.log"
+fi
 cp "$root/examples/arm/acceptance_noexcept.cpp" "$output/consumer/main.cpp"
 cp "$root/examples/arm/$startup" "$output/consumer/startup.S"
 cp "$root/examples/arm/$linker" "$output/consumer/board.ld"
@@ -45,7 +50,7 @@ target_link_options(acceptance PRIVATE -nostartfiles --specs=nano.specs --specs=
  "-Wl,--gc-sections,-Map,${CMAKE_CURRENT_BINARY_DIR}/acceptance.map" "-T${CMAKE_CURRENT_SOURCE_DIR}/board.ld")
 CMAKE
 cmake -S "$output/consumer" -B "$output/consumer-build" -DCMAKE_TOOLCHAIN_FILE="$output/toolchain.cmake" \
- -Dmnemosyne_DIR="$output/install/lib/cmake/mnemosyne" -DDESCRIPTORS="$descriptors" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+ -Dmnemosyne_DIR="$installed/lib/cmake/mnemosyne" -DDESCRIPTORS="$descriptors" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build "$output/consumer-build" --parallel 2 --verbose > "$output/consumer-build.log"
 elf="$output/consumer-build/acceptance.elf"
 "${ARM_NM:-${compiler%g++}nm}" -C "$elf" > "$output/symbols.txt"
@@ -53,7 +58,7 @@ if grep -E '__cxa_throw|__cxa_allocate_exception|__gxx_personality|_Unwind_|type
  echo 'FAIL: exception, RTTI, or out-of-line atomic machinery in firmware' >&2; exit 1
 fi
 for archive in global_new_noexcept global_c runtime failure_policy; do
- grep -F "$output/install/lib/lib$archive.a(" "$output/consumer-build/acceptance.map" > /dev/null
+ grep -F "$installed/lib/lib$archive.a(" "$output/consumer-build/acceptance.map" > /dev/null
 done
 if grep -F "$root/include" "$output/consumer-build/compile_commands.json"; then
  echo 'FAIL: consumer compiled against source headers' >&2;exit 1
@@ -63,5 +68,5 @@ set -o pipefail
 timeout 30 "$QEMU_ARM" -M "$board" -nographic -monitor none -serial none \
  -semihosting-config enable=on,target=native -kernel "$elf" 2>&1 | tee "$output/qemu.log"
 grep -F 'PASS ordinary allocation exhaustion reached configured nonreturning policy' "$output/qemu.log" > /dev/null
-sha256sum "$elf" "$output/install/lib/"*.a > "$output/artifact-sha256.txt"
+sha256sum "$elf" "$installed/lib/"*.a > "$output/artifact-sha256.txt"
 printf 'PASS installed ARM consumer: %s (%s)\n' "$board" "$output"

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include "recovery_model.hpp"
 namespace
 {
@@ -18,7 +20,7 @@ void enumerate(unsigned depth)
 int main()
 {
     enumerate(0);
-    const auto &total = recovery_model::total;
+    const auto& total = recovery_model::total;
     std::printf(
         "recovery model sequences=%zu decisions=%zu adoptions=%zu releases=%zu transfers=%zu "
         "completed=%zu expected_refusals=%zu payload_errors=0 full_recovery=1\n",

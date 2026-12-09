@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/recovery.hpp>
@@ -8,14 +10,14 @@ int main()
     std::array<buffer_record, 2> records{};
     buffer_registry registry(records);
     std::uint64_t address = 4096;
-    resource owner{nullptr, nullptr, [](void *, void *) noexcept { return error::none; }};
+    resource owner{nullptr, nullptr, [](void*, void*) noexcept { return error::none; }};
     dma_hooks hooks{&address,
-                    [](void *context, allocation, dma_direction) noexcept -> result<std::uint64_t>
-                    { return {*static_cast<std::uint64_t *>(context)}; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *) noexcept { return true; },
-                    [](void *, allocation, dma_direction) noexcept { return error::none; },
-                    [](void *, std::uint64_t, std::size_t) noexcept {}};
+                    [](void* context, allocation, dma_direction) noexcept -> result<std::uint64_t>
+                    { return {*static_cast<std::uint64_t*>(context)}; },
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void*) noexcept { return true; },
+                    [](void*, allocation, dma_direction) noexcept { return error::none; },
+                    [](void*, std::uint64_t, std::size_t) noexcept {}};
     auto a = registry.adopt(owner, {bytes.data(), 128});
     auto b = registry.adopt(owner, {bytes.data() + 128, 128});
     assert(a && b);

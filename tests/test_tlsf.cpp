@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -28,7 +30,7 @@ int main()
         random ^= random << 5;
         return random;
     };
-    auto verify_payload = [](const live &s)
+    auto verify_payload = [](const live& s)
     {
         for (std::size_t j = 0; j < s.a.size; ++j)
             assert(static_cast<unsigned char>(s.a.data[j]) == s.pattern);
@@ -36,7 +38,7 @@ int main()
     std::size_t successful = 0, releases = 0;
     for (unsigned operation = 0; operation < 20000; ++operation)
     {
-        auto &slot = slots[next() % slots.size()];
+        auto& slot = slots[next() % slots.size()];
         if (slot.a.data)
         {
             verify_payload(slot);
@@ -75,7 +77,7 @@ int main()
                 assert(begin % alignment == 0);
                 assert(a.value.data >= memory.data() &&
                        a.value.data + size <= memory.data() + memory.size());
-                for (const auto &other : slots)
+                for (const auto& other : slots)
                     if (other.a.data)
                     {
                         auto ob = reinterpret_cast<std::uintptr_t>(other.a.data);
@@ -87,10 +89,10 @@ int main()
         }
         assert(heap.verify() == error::none);
         if (operation % 100 == 0)
-            for (const auto &s : slots)
+            for (const auto& s : slots)
                 verify_payload(s);
     }
-    for (auto &s : slots)
+    for (auto& s : slots)
         if (s.a.data)
         {
             verify_payload(s);

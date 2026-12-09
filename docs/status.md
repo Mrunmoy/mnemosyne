@@ -2,7 +2,7 @@
 
 # Validation and delivery status — 7 December 2026
 
-This is a substantial initial subsystem, not completion of the entire production-qualification mission. Executed evidence is distinguished from unverified portability and planned endurance work. All implementation changes are local; nothing has been pushed or published. Elysium and the other ecosystem repositories were inspected read-only.
+This is a substantial initial subsystem, not completion of the entire production qualification. Executed evidence is distinguished from unverified portability and planned endurance work. All implementation changes are local; nothing has been pushed or published. Elysium and the other ecosystem repositories were inspected read-only.
 
 ## Implemented capabilities
 
@@ -49,7 +49,7 @@ Independent reviews found and fixed ignored release refusal during runtime reall
 
 Public C++20 N4861, POSIX alignment, GNU linker and published TLSF research documents were acquired with SHA-256 manifests. The original authors' TLSF site still timed out; a published-paper mirror and author bibliography supplied the research. Restricted documents are not included. Third-party provenance and source limitations are in references.md and THIRD_PARTY.md.
 
-## Outstanding mission work
+## Historical outstanding work
 
 **No one-hour, eight-hour or 24-hour wall-clock campaign has been executed.** tools/endurance.py is only smoke-tested; it records binary identity and actual elapsed duration, and does not turn a short run into endurance evidence. Long-duration validation must use an immutable reviewed revision/configuration and be repeated after relevant fixes.
 

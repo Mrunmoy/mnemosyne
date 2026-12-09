@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cerrno>
@@ -29,7 +31,7 @@ int main()
         {
             v.reserve(65536);
         }
-        catch (const std::bad_alloc &)
+        catch (const std::bad_alloc&)
         {
             failed = true;
         }
@@ -38,21 +40,21 @@ int main()
     assert(heap.stats().live_allocations == 0);
     using namespace mnemosyne;
     assert(runtime::register_resource(r) == error::none);
-    auto *p = runtime::callocate(16, 4);
+    auto* p = runtime::callocate(16, 4);
     assert(p);
     assert(runtime::register_resource({}) == error::busy);
     for (int i = 0; i < 64; ++i)
-        assert(static_cast<unsigned char *>(p)[i] == 0);
+        assert(static_cast<unsigned char*>(p)[i] == 0);
     std::memset(p, 0xaa, 64);
     assert(!runtime::reallocate(p, 65537));
-    auto *q = runtime::reallocate(p, 128);
+    auto* q = runtime::reallocate(p, 128);
     assert(q);
     for (int i = 0; i < 64; ++i)
-        assert(static_cast<unsigned char *>(q)[i] == 0xaa);
+        assert(static_cast<unsigned char*>(q)[i] == 0xaa);
     assert(runtime::release(q) == error::none);
-    void *sentinel = reinterpret_cast<void *>(std::uintptr_t{1});
+    void* sentinel = reinterpret_cast<void*>(std::uintptr_t{1});
     assert(runtime::posix_allocate(&sentinel, 3, 10) == EINVAL);
-    assert(sentinel == reinterpret_cast<void *>(std::uintptr_t{1}));
+    assert(sentinel == reinterpret_cast<void*>(std::uintptr_t{1}));
     assert(!runtime::aligned_allocate(64, 65));
     assert(runtime::register_resource({}) == error::none);
     assert(heap.verify() == error::none && heap.stats().free_bytes == memory.size());

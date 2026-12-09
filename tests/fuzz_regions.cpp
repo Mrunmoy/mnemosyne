@@ -1,16 +1,18 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdint>
 #include <mnemosyne/region.hpp>
 using namespace mnemosyne;
-extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *input, std::size_t length)
+extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* input, std::size_t length)
 {
     std::array<region_descriptor, 8> descriptors{};
     const auto count = length / 4 < 8 ? length / 4 : 8;
     bool valid = true;
     for (std::size_t i = 0; i < count; ++i)
     {
-        auto &d = descriptors[i];
+        auto& d = descriptors[i];
         d.begin = input[i * 4] * 16;
         d.size = input[i * 4 + 1];
         d.capabilities = input[i * 4 + 2];
@@ -21,7 +23,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *input, std::size_t len
         // Compare distances, independently of the manager's interval-end expression.
         for (std::size_t j = 0; j < i; ++j)
         {
-            const auto &p = descriptors[j];
+            const auto& p = descriptors[j];
             if ((d.begin >= p.begin && d.begin - p.begin < p.size) ||
                 (p.begin >= d.begin && p.begin - d.begin < d.size))
                 valid = false;

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Read pinned Git objects into /tmp; build and run Cortex-M4 ThreadX."""
 import hashlib, os, pathlib, subprocess, sys, tempfile
 here=pathlib.Path(__file__).resolve().parent

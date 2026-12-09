@@ -1,21 +1,36 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+/**
+ * @file page.hpp
+ * @brief Bitmap allocation of numeric physical page ranges.
+ * @details Physical addresses are not CPU pointers. Page size/alignment are powers of two; range
+ * arithmetic must fit uint64_t. Bitmap and record spans are disjoint and outlive the allocator.
+ * Reserved pages cannot be released as allocation handles. Handles bind owner, extent and
+ * generation.
+ * @see docs/physical-ownership.md
+ */
 #pragma once
 #include "core.hpp"
 
 namespace mnemosyne
 {
+/** @brief Page record; follows the ownership and failure contract of this module. */
 struct page_record
 {
     std::size_t count{};
     std::uint64_t generation{};
 };
+/** @brief Page allocator; follows the ownership and failure contract of this module. */
 class page_allocator;
+/** @brief Page allocation; follows the ownership and failure contract of this module. */
 struct page_allocation
 {
     std::uint64_t address{};
     std::size_t count{};
     std::uint64_t generation{};
-    const page_allocator *owner{};
+    const page_allocator* owner{};
 };
+/** @brief Page allocator; follows the ownership and failure contract of this module. */
 class page_allocator
 {
     std::uint64_t base_{};
@@ -35,10 +50,16 @@ class page_allocator
             bits_[i / 64] &= ~mask;
     }
 
-  public:
+public:
     page_allocator() = default;
-    page_allocator(const page_allocator &) = delete;
-    page_allocator &operator=(const page_allocator &) = delete;
+    page_allocator(const page_allocator&) = delete;
+    page_allocator& operator=(const page_allocator&) = delete;
+    /**
+     * @brief Validate and bind the supplied storage/configuration; inspect the returned status
+     * before use.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error initialize(std::uint64_t base, std::size_t page_size, std::size_t count,
                      std::span<std::uint64_t> bitmap, std::span<page_record> records) noexcept
     {
@@ -68,12 +89,17 @@ class page_allocator
         count_ = free_ = count;
         bits_ = bitmap.first(count / 64 + (count % 64 != 0));
         records_ = records.first(count);
-        for (auto &b : bits_)
+        for (auto& b : bits_)
             b = 0;
-        for (auto &r : records_)
+        for (auto& r : records_)
             r = {};
         return error::none;
     }
+    /**
+     * @brief Exclude an address range from subsequent physical allocation.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error reserve(std::uint64_t address, std::size_t count) noexcept
     {
         if (!count_ || !count || address < base_ || (address - base_) % page_size_)
@@ -92,6 +118,12 @@ class page_allocator
         free_ -= count;
         return error::none;
     }
+    /**
+     * @brief Request storage with the supplied size and alignment; inspect failure before accessing
+     * the value.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     result<page_allocation> allocate(std::size_t count, std::size_t alignment_pages = 1) noexcept
     {
         if (!count_ || !count || !power_of_two(alignment_pages))
@@ -115,7 +147,7 @@ class page_allocator
             }
             for (j = 0; j < count; ++j)
                 mark(i + j, true);
-            auto &r = records_[i];
+            auto& r = records_[i];
             r.count = count;
             ++r.generation;
             free_ -= count;
@@ -133,7 +165,7 @@ class page_allocator
         if (i64 >= count_)
             return error::invalid_pointer;
         const auto i = static_cast<std::size_t>(i64);
-        const auto &r = records_[i];
+        const auto& r = records_[i];
         if (!r.count || r.count != a.count || r.generation != a.generation)
             return error::stale_handle;
         if (r.count > count_ - i)
@@ -143,13 +175,19 @@ class page_allocator
                 return error::corrupt;
         return verify();
     }
+    /**
+     * @brief Return the exact owned allocation or identity; a refusal must be handled by the
+     * caller.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error release(page_allocation a) noexcept
     {
         auto status = validate(a);
         if (status != error::none)
             return status;
         auto i = static_cast<std::size_t>((a.address - base_) / page_size_);
-        auto &r = records_[i];
+        auto& r = records_[i];
         for (std::size_t j = 0; j < r.count; ++j)
             mark(i + j, false);
         free_ += r.count;
@@ -157,6 +195,12 @@ class page_allocator
         --live_;
         return error::none;
     }
+    /**
+     * @brief Check documented metadata invariants without establishing a memory-protection
+     * boundary.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     error verify() const noexcept
     {
         if (!count_)
@@ -168,7 +212,7 @@ class page_allocator
         {
             if (!occupied(i))
                 ++free;
-            const auto &r = records_[i];
+            const auto& r = records_[i];
             if (!r.count)
                 continue;
             if (i < last_end || r.count > count_ - i || !r.generation)
@@ -181,15 +225,65 @@ class page_allocator
         }
         return free == free_ && live == live_ ? error::none : error::corrupt;
     }
-    std::uint64_t begin_address() const noexcept { return base_; }
+    /**
+     * @brief Return the numeric physical start address; do not dereference it as a CPU pointer.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::uint64_t begin_address() const noexcept
+    {
+        return base_;
+    }
+    /**
+     * @brief Return the numeric exclusive physical end address.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     std::uint64_t end_address() const noexcept
     {
         return base_ + count_ * static_cast<std::uint64_t>(page_size_);
     }
-    std::size_t page_size() const noexcept { return page_size_; }
-    std::size_t capacity_pages() const noexcept { return count_; }
-    std::size_t free_pages() const noexcept { return free_; }
-    std::size_t live_allocations() const noexcept { return live_; }
+    /**
+     * @brief Return configured bytes per physical page.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t page_size() const noexcept
+    {
+        return page_size_;
+    }
+    /**
+     * @brief Return configured physical capacity in pages.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t capacity_pages() const noexcept
+    {
+        return count_;
+    }
+    /**
+     * @brief Return the current number of available physical pages.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t free_pages() const noexcept
+    {
+        return free_;
+    }
+    /**
+     * @brief Return the current count of live allocation records.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
+    std::size_t live_allocations() const noexcept
+    {
+        return live_;
+    }
+    /**
+     * @brief Return metadata storage bytes, excluding separately managed payload storage.
+     * @note Storage, lifetime and synchronization preconditions are specified in this file
+     * contract.
+     */
     std::size_t metadata_bytes() const noexcept
     {
         return bits_.size_bytes() + records_.size_bytes();

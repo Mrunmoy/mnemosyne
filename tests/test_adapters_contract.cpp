@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+#include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
 #include <array>
 #include <cassert>
 #include <csignal>
@@ -5,13 +11,13 @@
 #include <map>
 #include <mnemosyne/adapters.hpp>
 #include <mnemosyne/heap.hpp>
-#include <sys/resource.h>
-#include <sys/wait.h>
-#include <unistd.h>
 #include <vector>
 namespace
 {
-mnemosyne::error refuse(void *, void *) noexcept { return mnemosyne::error::busy; }
+mnemosyne::error refuse(void*, void*) noexcept
+{
+    return mnemosyne::error::busy;
+}
 void rejected_release(bool pmr)
 {
     mnemosyne::resource refusing{nullptr, nullptr, refuse};

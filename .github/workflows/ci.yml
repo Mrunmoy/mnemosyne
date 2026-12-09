@@ -22,14 +22,16 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: scripts/test.sh '${{ matrix.mode }}' -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
+      - run: MNEMOSYNE_MODE='${{ matrix.mode }}' tools/build.sh debug -DCMAKE_BUILD_TYPE='${{ matrix.mode }}' -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
         env:
           CXX: ${{ matrix.compiler }}
           MNEMOSYNE_JOBS: 2
-      - run: scripts/test.sh Release -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON -DMNEMOSYNE_GLOBAL_C=ON
+      - run: tools/build.sh debug -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON -DMNEMOSYNE_GLOBAL_C=ON
         env:
           MNEMOSYNE_BUILD_DIR: build/noexcept
           CXX: ${{ matrix.compiler }}
+      - run: tools/build.sh examples
+      - run: python3 tests/test_release_gate.py
       - run: tools/check_core.sh
         env:
           CXX: ${{ matrix.compiler }}
@@ -40,7 +42,7 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y clang-format-18 clang-tidy-18 shellcheck
-      - run: scripts/format.sh --check
+      - run: tools/build.sh format
         env:
           CLANG_FORMAT: clang-format-18
       - run: scripts/analyze.sh
@@ -54,8 +56,8 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: scripts/test.sh Debug -DMNEMOSYNE_SANITIZE=ON
-      - run: tools/check_tsan.sh
+      - run: tools/build.sh sanitizers
+      - run: tools/build.sh tsan
       - run: scripts/fuzz.sh heap 30 && scripts/fuzz.sh tlsf_bounded 30 && scripts/fuzz.sh compact_heap 30 && scripts/fuzz.sh recovery 30
         env:
           MNEMOSYNE_BUILD_DIR: build/fuzz
@@ -66,12 +68,12 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib qemu-system-arm
-      - run: tools/check_core.sh -mcpu=cortex-m4 -mthumb
+      - run: tools/build.sh arm
         env:
-          CXX: arm-none-eabi-g++
+          ARM_CXX: arm-none-eabi-g++
           NM: arm-none-eabi-nm
           SIZE: arm-none-eabi-size
-      - run: examples/arm/build.sh && examples/arm/build_noexcept.sh && examples/ownership_arm/build.sh
+      - run: tools/build.sh emulate
         env:
           ARM_CXX: arm-none-eabi-g++
           QEMU_ARM: qemu-system-arm
@@ -82,7 +84,7 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y g++-aarch64-linux-gnu qemu-user
-      - run: tools/check_aarch64.sh
+      - run: tools/build.sh arm64
         env:
           AARCH64_CXX: aarch64-linux-gnu-g++
           QEMU_AARCH64: qemu-aarch64
@@ -95,7 +97,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: scripts/package.sh --revision "$GITHUB_SHA" --output dist
+      - run: tools/release.sh package v0.1.0 --revision "$GITHUB_SHA" --output dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: validated-package-${{ github.sha }}

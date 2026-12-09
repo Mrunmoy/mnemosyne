@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
+PROJECT_NAME = Mnemosyne
+PROJECT_NUMBER = 0.1.0
+OUTPUT_DIRECTORY = build/api
+INPUT = include/mnemosyne docs/contracts.md docs/runtime.md docs/recovery.md
+RECURSIVE = YES
+FILE_PATTERNS = *.hpp *.md
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = NO
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
+QUIET = YES

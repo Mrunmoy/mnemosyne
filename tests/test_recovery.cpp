@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/recovery.hpp>
@@ -8,40 +10,40 @@ struct simulation
     unsigned releases{}, maps{}, unmaps{}, prepares{}, finishes{};
     std::uint64_t address{0x10000};
 };
-resource owner(simulation &s)
+resource owner(simulation& s)
 {
-    return {&s, nullptr, [](void *p, void *) noexcept
+    return {&s, nullptr, [](void* p, void*) noexcept
             {
-                auto &s = *static_cast<simulation *>(p);
+                auto& s = *static_cast<simulation*>(p);
                 if (s.refuse)
                     return error::busy;
                 ++s.releases;
                 return error::none;
             }};
 }
-dma_hooks hooks(simulation &s)
+dma_hooks hooks(simulation& s)
 {
     return {&s,
-            [](void *p, allocation, dma_direction) noexcept -> result<std::uint64_t>
+            [](void* p, allocation, dma_direction) noexcept -> result<std::uint64_t>
             {
-                auto &s = *static_cast<simulation *>(p);
+                auto& s = *static_cast<simulation*>(p);
                 ++s.maps;
                 return {s.address};
             },
-            [](void *p, allocation, dma_direction) noexcept
+            [](void* p, allocation, dma_direction) noexcept
             {
-                ++static_cast<simulation *>(p)->prepares;
+                ++static_cast<simulation*>(p)->prepares;
                 return error::none;
             },
-            [](void *p) noexcept { return static_cast<simulation *>(p)->done; },
-            [](void *p, allocation, dma_direction) noexcept
+            [](void* p) noexcept { return static_cast<simulation*>(p)->done; },
+            [](void* p, allocation, dma_direction) noexcept
             {
-                auto &s = *static_cast<simulation *>(p);
+                auto& s = *static_cast<simulation*>(p);
                 ++s.finishes;
                 return s.finish_fail ? error::busy : error::none;
             },
-            [](void *p, std::uint64_t, std::size_t) noexcept
-            { ++static_cast<simulation *>(p)->unmaps; }};
+            [](void* p, std::uint64_t, std::size_t) noexcept
+            { ++static_cast<simulation*>(p)->unmaps; }};
 }
 int main()
 {

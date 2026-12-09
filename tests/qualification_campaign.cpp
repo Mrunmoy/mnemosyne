@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <algorithm>
 #include <array>
 #include <cerrno>
@@ -27,7 +29,7 @@ struct configuration
 };
 struct item
 {
-    std::byte *data{};
+    std::byte* data{};
     std::size_t size{}, alignment{};
     std::uint64_t tag{};
 };
@@ -58,34 +60,34 @@ struct counts
     latency allocation_time{}, release_time{}, reallocation_time{};
     double worst_fragmentation{};
 };
-[[noreturn]] void fail(const char *reason, std::uint64_t decision)
+[[noreturn]] void fail(const char* reason, std::uint64_t decision)
 {
     std::fprintf(stderr, "{\"unexpected_failure\":\"%s\",\"decision\":%llu}\n", reason,
                  static_cast<unsigned long long>(decision));
     std::abort();
 }
-void require(bool b, const char *reason, std::uint64_t decision)
+void require(bool b, const char* reason, std::uint64_t decision)
 {
     if (!b)
         fail(reason, decision);
 }
-unsigned char pattern(const item &a, std::size_t i)
+unsigned char pattern(const item& a, std::size_t i)
 {
     return static_cast<unsigned char>((a.tag ^ (i * 131u) ^ (i >> 8)) & 255u);
 }
-void check(const item &a, std::uint64_t step)
+void check(const item& a, std::uint64_t step)
 {
     if (a.data)
         for (std::size_t i = 0; i < a.size; ++i)
             require(std::to_integer<unsigned char>(a.data[i]) == pattern(a, i), "payload_integrity",
                     step);
 }
-void fill(const item &a)
+void fill(const item& a)
 {
     for (std::size_t i = 0; i < a.size; ++i)
         a.data[i] = std::byte{pattern(a, i)};
 }
-void print_latency(const char *name, const latency &l)
+void print_latency(const char* name, const latency& l)
 {
     std::printf(",\"%s\":{\"samples\":%llu,\"max_ns\":%llu,\"total_ns\":%llu,\"log2_ns_buckets\":[",
                 name, static_cast<unsigned long long>(l.samples),
@@ -96,7 +98,7 @@ void print_latency(const char *name, const latency &l)
     std::printf("]}");
 }
 template <class Heap>
-void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
+void campaign(Heap& heap, std::span<std::byte> memory, const configuration& cfg)
 {
     counts c;
     std::vector<item> live(cfg.slots);
@@ -114,7 +116,7 @@ void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
     auto audit = [&]
     {
         std::size_t requested = 0, n = 0;
-        for (const auto &a : live)
+        for (const auto& a : live)
             if (a.data)
             {
                 check(a, c.decisions);
@@ -130,14 +132,14 @@ void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
             c.worst_fragmentation = std::max(
                 c.worst_fragmentation, 1. - double(s.largest_free_block) / double(s.free_bytes));
     };
-    auto interval = [&](const item &a)
+    auto interval = [&](const item& a)
     {
         const auto p = reinterpret_cast<std::uintptr_t>(a.data),
                    base = reinterpret_cast<std::uintptr_t>(memory.data());
         require(p >= base && p - base <= memory.size() && a.size <= memory.size() - (p - base),
                 "region_bounds", c.decisions);
         require(p % a.alignment == 0, "alignment", c.decisions);
-        for (const auto &other : live)
+        for (const auto& other : live)
             if (&other != &a && other.data)
             {
                 const auto q = reinterpret_cast<std::uintptr_t>(other.data);
@@ -203,7 +205,7 @@ void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
         auto index = static_cast<std::size_t>(next() % cfg.slots);
         if (index < retained && live[index].data)
             index = retained + static_cast<std::size_t>(next() % (cfg.slots - retained));
-        auto &a = live[index];
+        auto& a = live[index];
         auto size = std::size_t{1} + next() % 2048;
         if (cfg.distribution == "boundary")
         {
@@ -297,7 +299,7 @@ void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
         }
     }
     audit();
-    for (auto &a : live)
+    for (auto& a : live)
         if (a.data)
         {
             check(a, c.decisions);
@@ -312,27 +314,27 @@ void campaign(Heap &heap, std::span<std::byte> memory, const configuration &cfg)
     report(true);
 }
 } // namespace
-std::uint64_t number(const std::string &value)
+std::uint64_t number(const std::string& value)
 {
     if (value.empty() || value.front() < '0' || value.front() > '9')
         std::exit(2);
-    char *end = nullptr;
+    char* end = nullptr;
     errno = 0;
     auto n = std::strtoull(value.c_str(), &end, 10);
     if (errno || !end || *end)
         std::exit(2);
     return n;
 }
-double real_number(const std::string &value)
+double real_number(const std::string& value)
 {
-    char *end = nullptr;
+    char* end = nullptr;
     errno = 0;
     auto n = std::strtod(value.c_str(), &end);
     if (errno || !end || end == value.c_str() || *end || !std::isfinite(n))
         std::exit(2);
     return n;
 }
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     configuration cfg;
     for (int i = 1; i < argc; i += 2)
@@ -373,7 +375,7 @@ int main(int argc, char **argv)
     std::vector<std::byte> backing(cfg.bytes + 4096);
     auto address = reinterpret_cast<std::uintptr_t>(backing.data());
     auto aligned = (address + 4095) & ~std::uintptr_t{4095};
-    std::span<std::byte> memory{reinterpret_cast<std::byte *>(aligned), cfg.bytes};
+    std::span<std::byte> memory{reinterpret_cast<std::byte*>(aligned), cfg.bytes};
     if (cfg.allocator == "external")
     {
         auto run = [&]<std::size_t N>()

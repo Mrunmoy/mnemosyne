@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Compile-time rejection checks for unsupported TLSF configurations."""
 import argparse,pathlib,subprocess,tempfile
 p=argparse.ArgumentParser();p.add_argument('--compiler',default='g++');a=p.parse_args()

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <barrier>
 #include <cassert>
@@ -46,7 +48,7 @@ int main()
                     rendezvous.arrive_and_wait();
                 }
             });
-    for (auto &thread : threads)
+    for (auto& thread : threads)
         thread.join();
     auto stats = heap.stats();
     assert(stats.allocations == workers * per_worker * rounds &&

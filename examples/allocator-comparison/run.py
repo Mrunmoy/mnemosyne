@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 """Build real pinned native RTOS allocators and run identical bounded traces."""
 import hashlib, os, pathlib, subprocess, sys, tempfile
 if len(sys.argv)!=3: raise SystemExit('usage: run.py /path/to/threadx-git /path/to/freertos-kernel-git')

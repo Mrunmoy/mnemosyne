@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstring>
@@ -12,9 +14,9 @@ struct backend
     unsigned released{};
     resource resource_view() noexcept
     {
-        return {this, nullptr, [](void *p, void *) noexcept
+        return {this, nullptr, [](void* p, void*) noexcept
                 {
-                    auto &self = *static_cast<backend *>(p);
+                    auto& self = *static_cast<backend*>(p);
                     if (self.refuse)
                         return error::busy;
                     ++self.released;
@@ -30,22 +32,22 @@ struct device
     dma_hooks hooks() noexcept
     {
         return {this,
-                [](void *p, allocation, dma_direction) noexcept -> result<std::uint64_t>
+                [](void* p, allocation, dma_direction) noexcept -> result<std::uint64_t>
                 {
-                    auto &d = *static_cast<device *>(p);
+                    auto& d = *static_cast<device*>(p);
                     ++d.mapped;
                     return {d.address};
                 },
-                [](void *, allocation, dma_direction) noexcept { return error::none; },
-                [](void *p) noexcept { return static_cast<device *>(p)->idle; },
-                [](void *p, allocation, dma_direction) noexcept
+                [](void*, allocation, dma_direction) noexcept { return error::none; },
+                [](void* p) noexcept { return static_cast<device*>(p)->idle; },
+                [](void* p, allocation, dma_direction) noexcept
                 {
-                    auto &d = *static_cast<device *>(p);
+                    auto& d = *static_cast<device*>(p);
                     ++d.finished;
                     return d.finish_refused ? error::busy : error::none;
                 },
-                [](void *p, std::uint64_t, std::size_t) noexcept
-                { ++static_cast<device *>(p)->unmapped; }};
+                [](void* p, std::uint64_t, std::size_t) noexcept
+                { ++static_cast<device*>(p)->unmapped; }};
     }
 };
 } // namespace
@@ -62,7 +64,7 @@ int main()
            error::invalid_argument);
     assert(registry
                .adopt(owner.resource_view(),
-                      {reinterpret_cast<std::byte *>(records.data()), sizeof(records)})
+                      {reinterpret_cast<std::byte*>(records.data()), sizeof(records)})
                .status == error::invalid_argument);
     dma_constraints constraints;
     constraints.cache_line = 64;

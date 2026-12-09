@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstdlib>
@@ -18,7 +20,7 @@ void fatal(mnemosyne::runtime::failure_info info) noexcept
         std::_Exit(73);
     std::_Exit(74);
 }
-void *reservation;
+void* reservation;
 unsigned handler_calls;
 void recovery_handler()
 {
@@ -32,7 +34,7 @@ struct alignas(256) item
     unsigned value = 42;
 };
 } // namespace
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     alignas(256) static std::array<std::byte, 65536> bytes{};
     static mnemosyne::first_fit_heap<256> heap(bytes);
@@ -43,15 +45,15 @@ int main(int argc, char **argv)
         runtime::set_failure_handler([](runtime::failure_info) noexcept {});
     if (argc > 1)
     {
-        auto *p = ::operator new(1000000);
-        *static_cast<volatile unsigned char *>(p) = 1;
+        auto* p = ::operator new(1000000);
+        *static_cast<volatile unsigned char*>(p) = 1;
         return 99;
     }
     {
-        auto *a = new item[3];
+        auto* a = new item[3];
         assert(reinterpret_cast<std::uintptr_t>(a) % 256 == 0 && a[2].value == 42);
         delete[] a;
-        auto *p = ::operator new(0);
+        auto* p = ::operator new(0);
         assert(p);
         ::operator delete(p);
         assert(::operator new(1000000, std::nothrow) == nullptr);
@@ -74,7 +76,7 @@ int main(int argc, char **argv)
     assert(heap.stats().live_allocations == 0);
     reservation = ::operator new(50000);
     std::set_new_handler(recovery_handler);
-    auto *retried = ::operator new(50000);
+    auto* retried = ::operator new(50000);
     assert(retried && handler_calls == 1 && reservation == nullptr);
     ::operator delete(retried);
     assert(heap.verify() == error::none && heap.stats().free_bytes == bytes.size());

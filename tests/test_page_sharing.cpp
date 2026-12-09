@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <mnemosyne/page_sharing.hpp>
@@ -18,7 +20,7 @@ int main()
     assert(first);
     assert(shared.adopt(pages, a.value).status == error::busy);
     owners[0].source =
-        reinterpret_cast<page_allocator *>(reinterpret_cast<std::uintptr_t>(&pages) + 1);
+        reinterpret_cast<page_allocator*>(reinterpret_cast<std::uintptr_t>(&pages) + 1);
     assert(shared.verify() == error::corrupt);
     assert(shared.release(first.value) == error::corrupt);
     owners[0].source = &pages;

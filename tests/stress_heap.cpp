@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <chrono>
@@ -7,11 +9,11 @@
 #include <mnemosyne/heap.hpp>
 struct live
 {
-    std::byte *pointer{};
+    std::byte* pointer{};
     std::size_t size{};
     unsigned char pattern{};
 };
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     const auto operations = argc > 1 ? std::strtoull(argv[1], nullptr, 10) : 100000;
     std::uint64_t rng = argc > 2 ? std::strtoull(argv[2], nullptr, 10) : 1984;
@@ -27,7 +29,7 @@ int main(int argc, char **argv)
     mnemosyne::first_fit_heap<256> heap(storage);
     std::array<live, 96> slots{};
     std::size_t allocations = 0, releases = 0, reallocations = 0, failures = 0, peak = 0;
-    auto verify = [&](const live &item)
+    auto verify = [&](const live& item)
     {
         if (!item.pointer)
             return;
@@ -40,7 +42,7 @@ int main(int argc, char **argv)
     auto start = std::chrono::steady_clock::now();
     for (std::uint64_t step = 0; step < operations; ++step)
     {
-        auto &slot = slots[random() % slots.size()];
+        auto& slot = slots[random() % slots.size()];
         if (slot.pointer)
         {
             verify(slot);
@@ -87,20 +89,20 @@ int main(int argc, char **argv)
         }
         // Independent live interval oracle, including after reallocation.
         if (slot.pointer)
-            for (const auto &other : slots)
+            for (const auto& other : slots)
                 if (&other != &slot && other.pointer)
                     assert(slot.pointer + slot.size <= other.pointer ||
                            other.pointer + other.size <= slot.pointer);
         assert(heap.verify() == mnemosyne::error::none);
         if (step % 1024 == 0)
-            for (const auto &s : slots)
+            for (const auto& s : slots)
                 verify(s);
         auto stats = heap.stats();
         assert(stats.free_bytes + stats.allocated_bytes == storage.size());
         if (stats.allocated_bytes > peak)
             peak = stats.allocated_bytes;
     }
-    for (auto &slot : slots)
+    for (auto& slot : slots)
         if (slot.pointer)
         {
             verify(slot);

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #pragma once
 #include <algorithm>
 #include <array>
@@ -8,8 +10,14 @@
 #include <cstring>
 #include <pthread.h>
 inline constexpr std::size_t budget = 65536;
-inline constexpr std::size_t aligned(std::size_t n) { return (n + 15) & ~std::size_t(15); }
-inline auto now() { return std::chrono::steady_clock::now(); }
+inline constexpr std::size_t aligned(std::size_t n)
+{
+    return (n + 15) & ~std::size_t(15);
+}
+inline auto now()
+{
+    return std::chrono::steady_clock::now();
+}
 struct samples
 {
     std::array<std::uint64_t, 100000> values{};
@@ -18,7 +26,7 @@ struct samples
     {
         values[n++] = std::chrono::duration_cast<std::chrono::nanoseconds>(now() - start).count();
     }
-    void print(const char *label)
+    void print(const char* label)
     {
         std::sort(values.begin(), values.begin() + n);
         std::printf(",%s_count=%zu,%s_p50=%llu,%s_p95=%llu,%s_p99=%llu,%s_max=%llu", label, n,
@@ -30,7 +38,7 @@ struct samples
 };
 struct slot
 {
-    void *p{};
+    void* p{};
     std::size_t size{};
     unsigned char value{};
     bool scheduled{};
@@ -41,7 +49,7 @@ inline void environment()
     sched_param param{};
     assert(pthread_getschedparam(pthread_self(), &policy, &param) == 0);
     std::printf("host_thread_policy=%d priority=%d sizeof(void*)=%zu\n", policy,
-                param.sched_priority, sizeof(void *));
+                param.sched_priority, sizeof(void*));
     static samples clock;
     for (unsigned i = 0; i < 10000; ++i)
     {
@@ -53,8 +61,9 @@ inline void environment()
 }
 static samples success, failure, releases;
 static std::array<slot, 256> slots;
-static std::array<void *, 4096> probe;
-template <class H> std::size_t capacity(H &h)
+static std::array<void*, 4096> probe;
+template <class H>
+std::size_t capacity(H& h)
 {
     std::size_t n = 0;
     while (n < probe.size())
@@ -69,7 +78,8 @@ template <class H> std::size_t capacity(H &h)
         h.release(probe[i - 1]);
     return n;
 }
-template <class H> std::size_t largest(H &h)
+template <class H>
+std::size_t largest(H& h)
 {
     std::size_t lo = 0, hi = budget;
     while (lo < hi)
@@ -86,14 +96,14 @@ template <class H> std::size_t largest(H &h)
     }
     return lo;
 }
-inline void validate(const slot &s)
+inline void validate(const slot& s)
 {
     if (s.p)
         for (std::size_t j = 0; j < s.size; ++j)
-            assert(static_cast<unsigned char *>(s.p)[j] == s.value);
+            assert(static_cast<unsigned char*>(s.p)[j] == s.value);
 }
 template <class H>
-void benchmark(H &h, const char *name, std::size_t control, const char *workload, bool mixed)
+void benchmark(H& h, const char* name, std::size_t control, const char* workload, bool mixed)
 {
     success.n = failure.n = releases.n = 0;
     slots = {};
@@ -107,7 +117,7 @@ void benchmark(H &h, const char *name, std::size_t control, const char *workload
         rng ^= rng << 13;
         rng ^= rng >> 17;
         rng ^= rng << 5;
-        auto &s = slots[rng % slots.size()];
+        auto& s = slots[rng % slots.size()];
         if (s.scheduled)
         {
             validate(s);
@@ -137,7 +147,7 @@ void benchmark(H &h, const char *name, std::size_t control, const char *workload
             }
         }
     }
-    for (auto &s : slots)
+    for (auto& s : slots)
     {
         validate(s);
         if (s.p)

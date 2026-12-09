@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cstdlib>
 #include <cstring>
@@ -16,18 +18,21 @@ extern "C" void _init() {}
 extern "C" void _fini() {}
 extern "C"
 {
-    void *__dso_handle = nullptr;
+    void* __dso_handle = nullptr;
 }
 namespace
 {
-int semihost(unsigned operation, const void *argument)
+int semihost(unsigned operation, const void* argument)
 {
     register unsigned r0 asm("r0") = operation;
-    register const void *r1 asm("r1") = argument;
+    register const void* r1 asm("r1") = argument;
     asm volatile("bkpt 0xab" : "+r"(r0) : "r"(r1) : "memory");
     return static_cast<int>(r0);
 }
-void print(const char *message) { (void)semihost(4, message); }
+void print(const char* message)
+{
+    (void)semihost(4, message);
+}
 [[noreturn]] void finish(unsigned code)
 {
     unsigned args[]{0x20026, code};
@@ -36,10 +41,10 @@ void print(const char *message) { (void)semihost(4, message); }
     {
     }
 }
-void number(const char *label, std::size_t n)
+void number(const char* label, std::size_t n)
 {
     char buffer[24];
-    auto *p = buffer + sizeof(buffer);
+    auto* p = buffer + sizeof(buffer);
     *--p = '\0';
     *--p = '\n';
     do
@@ -64,9 +69,9 @@ void require(bool condition, unsigned line)
 #endif
 using heap_type = mnemosyne::first_fit_heap<MNEMOSYNE_ACCEPTANCE_DESCRIPTORS>;
 alignas(heap_type) std::byte heap_object[sizeof(heap_type)];
-heap_type *heap;
+heap_type* heap;
 std::size_t heap_size;
-bool in_heap(void *p)
+bool in_heap(void* p)
 {
     const auto address = reinterpret_cast<std::uintptr_t>(p);
     return address >= reinterpret_cast<std::uintptr_t>(_heap_start) &&
@@ -77,7 +82,7 @@ struct example_object
     unsigned value = 0x1234abcd;
 };
 // Exercises allocation during static initialization after explicit early registration.
-example_object *startup_object = new example_object;
+example_object* startup_object = new example_object;
 struct alignas(256) aligned_object
 {
     unsigned value = 19;
@@ -91,21 +96,24 @@ bool expected_fatal = false;
     finish(0);
 }
 bool dma_done = false;
-mnemosyne::result<std::uint64_t> map(void *, mnemosyne::allocation,
+mnemosyne::result<std::uint64_t> map(void*, mnemosyne::allocation,
                                      mnemosyne::dma_direction) noexcept
 {
     return {UINT64_C(0x40000000)};
 }
-mnemosyne::error prepare(void *, mnemosyne::allocation, mnemosyne::dma_direction) noexcept
+mnemosyne::error prepare(void*, mnemosyne::allocation, mnemosyne::dma_direction) noexcept
 {
     return mnemosyne::error::none;
 }
-bool quiescent(void *) noexcept { return dma_done; }
-mnemosyne::error complete(void *, mnemosyne::allocation, mnemosyne::dma_direction) noexcept
+bool quiescent(void*) noexcept
+{
+    return dma_done;
+}
+mnemosyne::error complete(void*, mnemosyne::allocation, mnemosyne::dma_direction) noexcept
 {
     return mnemosyne::error::none;
 }
-void unmap(void *, std::uint64_t, std::size_t) noexcept {}
+void unmap(void*, std::uint64_t, std::size_t) noexcept {}
 } // namespace
 extern "C" void firmware_early_init()
 {
@@ -136,25 +144,25 @@ extern "C" [[noreturn]] void firmware_main()
     startup_object = nullptr;
     const auto baseline = heap->stats();
     {
-        auto *raw = std::malloc(1024);
+        auto* raw = std::malloc(1024);
         CHECK(raw && in_heap(raw));
         std::memset(raw, 0x5a, 1024);
-        auto *grown = std::realloc(raw, 2048);
+        auto* grown = std::realloc(raw, 2048);
         CHECK(grown && in_heap(grown));
         for (unsigned i = 0; i < 1024; ++i)
-            CHECK(static_cast<unsigned char *>(grown)[i] == 0x5a);
+            CHECK(static_cast<unsigned char*>(grown)[i] == 0x5a);
         CHECK(!std::realloc(grown, heap_size + 1));
-        CHECK(static_cast<unsigned char *>(grown)[0] == 0x5a);
+        CHECK(static_cast<unsigned char*>(grown)[0] == 0x5a);
         std::free(grown);
-        auto *zero = std::calloc(32, 4);
+        auto* zero = std::calloc(32, 4);
         CHECK(zero && in_heap(zero));
         for (unsigned i = 0; i < 128; ++i)
-            CHECK(static_cast<unsigned char *>(zero)[i] == 0);
+            CHECK(static_cast<unsigned char*>(zero)[i] == 0);
         std::free(zero);
-        auto *object = new example_object;
+        auto* object = new example_object;
         CHECK(in_heap(object));
         delete object;
-        auto *aligned = new aligned_object[2];
+        auto* aligned = new aligned_object[2];
         CHECK(in_heap(aligned) && reinterpret_cast<std::uintptr_t>(aligned) % 256 == 0);
         delete[] aligned;
         std::vector<int> samples;
@@ -215,7 +223,7 @@ extern "C" [[noreturn]] void firmware_main()
     number("peak allocated bytes=", stats.peak_allocated_bytes);
     auto painted = reinterpret_cast<std::uintptr_t>(_stack_bottom);
     const auto stack_end = reinterpret_cast<std::uintptr_t>(_stack_top);
-    while (painted < stack_end && *reinterpret_cast<const std::byte *>(painted) == std::byte{0xa5})
+    while (painted < stack_end && *reinterpret_cast<const std::byte*>(painted) == std::byte{0xa5})
         ++painted;
     number("painted stack high-water bytes=", stack_end - painted);
 #ifdef MNEMOSYNE_NOEXCEPT_PMR
@@ -225,15 +233,18 @@ extern "C" [[noreturn]] void firmware_main()
           "simulated DMA\n");
 #endif
     expected_fatal = true;
-    auto *impossible = ::operator new(heap_size + 1);
-    *static_cast<volatile unsigned char *>(impossible) = 1;
+    auto* impossible = ::operator new(heap_size + 1);
+    *static_cast<volatile unsigned char*>(impossible) = 1;
     print("FAIL ordinary new returned from exhaustion\n");
     finish(4);
 }
 
-extern "C" void *_sbrk(std::ptrdiff_t)
+extern "C" void* _sbrk(std::ptrdiff_t)
 {
     print("FAIL external libc heap requested\n");
     finish(3);
 }
-extern "C" [[noreturn]] void _exit(int code) { finish(static_cast<unsigned>(code)); }
+extern "C" [[noreturn]] void _exit(int code)
+{
+    finish(static_cast<unsigned>(code));
+}

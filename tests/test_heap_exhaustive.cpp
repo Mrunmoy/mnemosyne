@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -19,7 +21,7 @@ struct counters
 } totals;
 std::array<unsigned, depth_limit> path{};
 std::size_t current_depth{};
-[[noreturn]] void failure(const char *expression, int line)
+[[noreturn]] void failure(const char* expression, int line)
 {
     std::fprintf(stderr, "heap model failure line %d: %s; operation sequence:", line, expression);
     for (std::size_t i = 0; i < current_depth; ++i)

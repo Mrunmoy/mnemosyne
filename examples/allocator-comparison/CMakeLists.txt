@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 cmake_minimum_required(VERSION 3.20)
 project(mnemosyne_allocator_comparison LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)

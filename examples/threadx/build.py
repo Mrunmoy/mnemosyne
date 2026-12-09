@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 import os, pathlib, subprocess, sys
 here=pathlib.Path(__file__).resolve().parent
 source=pathlib.Path(sys.argv[1]).resolve(); build=pathlib.Path(sys.argv[2]).resolve(); build.mkdir(parents=True,exist_ok=True)

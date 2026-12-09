@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Mrunmoy <mrunmoy@gmail.com>
 #include <array>
 #include <cassert>
 #include <cstring>
@@ -33,7 +35,7 @@ int main()
     assert(!stack.allocate(std::numeric_limits<std::size_t>::max()));
     assert(stack.stats().free_bytes == memory.size());
     std::array<allocation, 8> allocations{};
-    for (auto &x : allocations)
+    for (auto& x : allocations)
     {
         auto r = stack.allocate(1, 1);
         assert(r);
