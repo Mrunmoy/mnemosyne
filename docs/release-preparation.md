@@ -8,7 +8,7 @@ The feature-frozen candidate is `1160a57ebc2ce8bcec35d523e82881fe863afa27`. Allo
 
 `tools/release.sh package v0.1.0 --revision <sha> --output <empty-directory>` packages an exact committed snapshot and validates extracted consumers. `next-version` starts at v0.1.0 or increments the largest stable local tag's patch version. `list` reads local release tags; `list --remote` is an explicit read-only GitHub query. `check <directory>` verifies checksums, provenance, source ZIP identity and the installed file inventory. `clean` preserves `dist/`, including recovery bundles.
 
-`trigger --dry-run` describes the prepared dispatch without contacting GitHub. Actual dispatch refuses unless `MNEMOSYNE_ALLOW_RELEASE_DISPATCH=1` is explicitly set after owner authorization. The command takes an exact 40-character current main SHA and stable version. The server-side workflow independently requires `MNEMOSYNE_RELEASES_ENABLED=true` and the protected `release` environment. No dispatch, push, tag or publication was executed during preparation.
+`trigger --dry-run` describes the prepared dispatch without contacting GitHub. Actual dispatch refuses unless `MNEMOSYNE_ALLOW_RELEASE_DISPATCH=1` is explicitly set after owner authorization. The command takes an exact 40-character current main SHA and stable version. The server-side workflow independently requires `MNEMOSYNE_RELEASES_ENABLED=true` and the `release` environment. No dispatch, push, tag or publication was executed during preparation.
 
 ## Eligibility
 
@@ -20,4 +20,6 @@ Preparation checks out the selected SHA, creates consistent v0.1.0 package metad
 
 The complete proposed publication history is local main. Original author/committer identities and commit bodies were audited; no unsolicited signature or redundant self co-author trailer required removal, so no history was rewritten. A complete `git bundle --all` recovery bundle was verified before edits. Historical commit IDs, campaign manifests, logs, footprint and benchmark evidence remain unchanged. Raw technical evidence may retain historical paths; public prose no longer includes transient task coordination.
 
-Delivery includes the final full Git log with subject/body/author/committer/trailers, recovery bundle and verification report, source archive, checksums, validation report, example coverage matrix and package inventory. Hosted release execution and attestation remain unexecuted until explicit owner approval.
+Delivery includes the final full Git log with subject/body/author/committer/trailers, recovery bundle and verification report, source archive, checksums, validation report, example coverage matrix and package inventory. Hosted release execution and attestation remain unexecuted until explicit owner approval. Before enabling publication, the owner must configure required-reviewer protection on the `release` environment; this local preparation does not claim to have inspected or changed remote environment settings.
+
+The completed local checks, precise execution classes, package policies and remaining limitations are consolidated in the [v0.1.0 validation report](../reports/release/validation.md). The [example matrix](../examples/README.md) and [canonical command results](../reports/release/canonical-commands.json) accompany it.

@@ -1,0 +1,57 @@
+Usage: tools/build.sh COMMAND [CMake options or command arguments]
+  all          Host debug, sanitizers, size release, examples and ARM audit
+  debug        GCC/native Debug build and tests
+  release      MinSizeRel build and tests
+  sanitizers   ASan + UBSan build and tests (no global allocator interposition)
+  tsan         Native/runtime/ownership ThreadSanitizer checks
+  clang        Clang build/tests; MNEMOSYNE_MODE=Debug|Release
+  arm          Cortex-M4 freestanding dependency and footprint audit
+  arm64        AArch64 cross-build and QEMU execution
+  examples     Install package, independently build/run focused examples
+  format       Check clang-format and include hygiene
+  format-fix   Apply the repository clang-format policy
+  clean        Remove repository build/ only; preserve delivery/recovery artifacts
+  emulate      Cortex-M4/M0 runtime, heap and ownership QEMU applications
+  consume      Extracted host package consumers; --arm runs installed ARM consumers
+  benchmark    Existing allocator benchmark
+  soak         Commit-pinned workload runner (arguments forwarded; never implicit)
+  validate     Full host matrix plus configured cross/RTOS stages
+  help         Show this help
+Environment: CXX, CLANGXX, CLANG_FORMAT, ARM_CXX, QEMU_ARM, AARCH64_CXX,
+QEMU_AARCH64, MNEMOSYNE_BUILD_DIR, MNEMOSYNE_JOBS (default 2).
+Each configuration has an isolated build directory. Nix is optional.
+usage: run_campaign.py [-h] [--revision REVISION]
+                       [--allocator {external,compact,tlsf,tlsf_checked,tlsf_configured}]
+                       [--seconds SECONDS] [--operations OPERATIONS]
+                       [--bytes BYTES] [--slots SLOTS]
+                       [--descriptors DESCRIPTORS] [--seed SEED]
+                       [--distribution {mixed,boundary,bimodal}]
+                       [--verify-period VERIFY_PERIOD]
+                       [--report-seconds REPORT_SECONDS]
+                       [--nice {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}]
+                       [--cpu-count CPU_COUNT] [--output OUTPUT]
+
+options:
+  -h, --help            show this help message and exit
+  --revision REVISION
+  --allocator {external,compact,tlsf,tlsf_checked,tlsf_configured}
+  --seconds SECONDS
+  --operations OPERATIONS
+  --bytes BYTES
+  --slots SLOTS
+  --descriptors DESCRIPTORS
+  --seed SEED
+  --distribution {mixed,boundary,bimodal}
+  --verify-period VERIFY_PERIOD
+  --report-seconds REPORT_SECONDS
+  --nice {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  --cpu-count CPU_COUNT
+  --output OUTPUT
+Usage: tools/release.sh package [VERSION] [--revision SHA --output DIR]
+       tools/release.sh next-version | list [--remote] | check [DIR]
+       tools/release.sh trigger --dry-run
+       tools/release.sh trigger EXACT_MAIN_SHA [VERSION] (disabled by default)
+Package/check are local. Trigger requires explicit owner authorization; no command pushes or tags locally.
+v0.1.0
+Disabled until owner authorization and MNEMOSYNE_RELEASES_ENABLED=true.
+Prepared dispatch: gh workflow run release.yml --ref main -f revision=<exact-main-sha> -f version=v0.1.0

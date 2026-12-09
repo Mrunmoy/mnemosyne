@@ -86,4 +86,4 @@ Five completed eight-hour campaigns and their exact source revisions are preserv
 ./tools/release.sh help
 ```
 
-Package preparation is local. Publication remains disabled until explicitly authorized; manual and automatic release paths require successful CI for the exact current main commit. Automatic eligibility additionally requires that commit to be the merged pull request's actual merge commit. See [release preparation](docs/release-preparation.md).
+Package preparation is local. Publication remains disabled until explicitly authorized; manual and automatic release paths require successful CI for the exact current main commit. Automatic eligibility additionally requires that commit to be the merged pull request's actual merge commit. See [release preparation](docs/release-preparation.md) and the [v0.1.0 validation report](reports/release/validation.md).

@@ -1,0 +1,17 @@
+{
+  "source_commit": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+  "consumers_passed": [
+    "pool",
+    "heap",
+    "pmr",
+    "runtime"
+  ],
+  "focused_example_packages_passed": [
+    "throwing",
+    "noexcept",
+    "arm-extracted-noexcept"
+  ],
+  "extracted_package": "/tmp/mnemosyne-package-rrszpu_z/extracted/mnemosyne-0.1.0-linux-x86_64",
+  "pool_selective_linking": "passed",
+  "package_work_directory": "/tmp/mnemosyne-package-rrszpu_z"
+}

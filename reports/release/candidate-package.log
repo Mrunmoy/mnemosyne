@@ -1,0 +1,707 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/build
+[1/113] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/113] Linking CXX static library src/libfailure_policy.a
+[3/113] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.o
+[4/113] Building CXX object src/CMakeFiles/global_new.dir/global_new.cpp.o
+[5/113] Building CXX object tests/CMakeFiles/test_page_zones.dir/test_page_zones.cpp.o
+[6/113] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[7/113] Linking CXX executable test_page_zones
+[8/113] Building CXX object tests/CMakeFiles/test_page_sharing.dir/test_page_sharing.cpp.o
+[9/113] Linking CXX static library src/libruntime.a
+[10/113] Linking CXX executable test_page_sharing
+[11/113] Linking CXX static library src/libglobal_new.a
+[12/113] Linking CXX static library src/libglobal_c.a
+[13/113] Building CXX object tests/CMakeFiles/test_static.dir/test_static.cpp.o
+[14/113] Building CXX object tests/CMakeFiles/test_page_models.dir/test_page_models.cpp.o
+[15/113] Linking CXX executable test_page_models
+[16/113] Building CXX object tests/CMakeFiles/test_recovery_limits.dir/test_recovery_limits.cpp.o
+[17/113] Linking CXX executable test_recovery_limits
+[18/113] Building CXX object tests/CMakeFiles/test_recovery.dir/test_recovery.cpp.o
+[19/113] Linking CXX executable test_recovery
+[20/113] Building CXX object tests/CMakeFiles/test_recovery_constraints.dir/test_recovery_constraints.cpp.o
+[21/113] Linking CXX executable test_recovery_constraints
+[22/113] Building CXX object tests/CMakeFiles/test_recovery_scatter.dir/test_recovery_scatter.cpp.o
+[23/113] Linking CXX executable test_recovery_scatter
+[24/113] Building CXX object tests/CMakeFiles/test_recovery_model.dir/test_recovery_model.cpp.o
+[25/113] Linking CXX executable test_recovery_model
+[26/113] Building CXX object tests/CMakeFiles/test_ownership_failure.dir/test_ownership_failure.cpp.o
+[27/113] Linking CXX executable test_ownership_failure
+[28/113] Building CXX object tests/CMakeFiles/test_recovery_review.dir/test_recovery_review.cpp.o
+[29/113] Linking CXX executable test_recovery_review
+[30/113] Building CXX object tests/CMakeFiles/test_compact_heap.dir/test_compact_heap.cpp.o
+[31/113] Linking CXX executable test_compact_heap
+[32/113] Building CXX object tests/CMakeFiles/test_recovery_concurrency.dir/test_recovery_concurrency.cpp.o
+[33/113] Linking CXX executable test_recovery_concurrency
+[34/113] Building CXX object tests/CMakeFiles/test_runtime_reentrancy.dir/test_runtime_reentrancy.cpp.o
+[35/113] Building CXX object tests/CMakeFiles/test_compact_exhaustive.dir/test_compact_exhaustive.cpp.o
+[36/113] Building CXX object tests/CMakeFiles/test_adapters_contract.dir/test_adapters_contract.cpp.o
+[37/113] Linking CXX executable test_runtime_reentrancy
+[38/113] Linking CXX executable test_compact_exhaustive
+[39/113] Linking CXX executable test_adapters_contract
+[40/113] Building CXX object tests/CMakeFiles/test_tlsf_geometry.dir/test_tlsf_geometry.cpp.o
+[41/113] Linking CXX executable test_tlsf_geometry
+[42/113] Building CXX object tests/CMakeFiles/test_page_review.dir/test_page_review.cpp.o
+[43/113] Building CXX object tests/CMakeFiles/test_allocator_corruption.dir/test_allocator_corruption.cpp.o
+[44/113] Linking CXX executable test_page_review
+[45/113] Linking CXX executable test_allocator_corruption
+[46/113] Building CXX object tests/CMakeFiles/test_heap.dir/test_heap.cpp.o
+[47/113] Linking CXX executable test_heap
+[48/113] Building CXX object tests/CMakeFiles/test_hardened.dir/test_hardened.cpp.o
+[49/113] Linking CXX executable test_hardened
+[50/113] Building CXX object tests/CMakeFiles/test_heap_exhaustive.dir/test_heap_exhaustive.cpp.o
+[51/113] Linking CXX executable test_heap_exhaustive
+[52/113] Linking CXX executable test_static
+[53/113] Building CXX object tests/CMakeFiles/test_stack.dir/test_stack.cpp.o
+[54/113] Linking CXX executable test_stack
+[55/113] Building CXX object tests/CMakeFiles/test_physical.dir/test_physical.cpp.o
+[56/113] Linking CXX executable test_physical
+[57/113] Building CXX object tests/CMakeFiles/test_tlsf.dir/test_tlsf.cpp.o
+[58/113] Building CXX object tests/CMakeFiles/test_slab.dir/test_slab.cpp.o
+[59/113] Linking CXX executable test_tlsf
+[60/113] Linking CXX executable test_slab
+[61/113] Building CXX object tests/CMakeFiles/test_tlsf_review.dir/test_tlsf_review.cpp.o
+[62/113] Building CXX object tests/CMakeFiles/test_tlsf_bounded.dir/test_tlsf_bounded.cpp.o
+[63/113] Building CXX object tests/CMakeFiles/test_allocator_configurations.dir/test_allocator_configurations.cpp.o
+[64/113] Linking CXX executable test_tlsf_review
+[65/113] Building CXX object tests/CMakeFiles/test_buddy.dir/test_buddy.cpp.o
+[66/113] Linking CXX executable test_tlsf_bounded
+[67/113] Linking CXX executable test_allocator_configurations
+[68/113] Linking CXX executable test_buddy
+[69/113] Building CXX object tests/CMakeFiles/test_hardened_review.dir/test_hardened_review.cpp.o
+[70/113] Linking CXX executable test_hardened_review
+[71/113] Building CXX object tests/CMakeFiles/test_static_review.dir/test_static_review.cpp.o
+[72/113] Linking CXX executable test_static_review
+[73/113] Building CXX object tests/CMakeFiles/test_adapters.dir/test_adapters.cpp.o
+[74/113] Building CXX object tests/CMakeFiles/test_review.dir/test_review.cpp.o
+[75/113] Linking CXX executable test_adapters
+[76/113] Linking CXX executable test_review
+[77/113] Building CXX object tests/CMakeFiles/model_static_allocators.dir/static_fuzz_replay.cpp.o
+[78/113] Building CXX object tests/CMakeFiles/test_concurrency.dir/test_concurrency.cpp.o
+[79/113] Linking CXX executable test_concurrency
+[80/113] Building CXX object tests/CMakeFiles/model_frames.dir/fuzz_frames.cpp.o
+[81/113] Building CXX object tests/CMakeFiles/model_frames.dir/static_fuzz_replay.cpp.o
+[82/113] Linking CXX executable model_frames
+[83/113] Building CXX object tests/CMakeFiles/model_regions.dir/static_fuzz_replay.cpp.o
+[84/113] Building CXX object tests/CMakeFiles/test_runtime_concurrency.dir/test_runtime_concurrency.cpp.o
+[85/113] Building CXX object tests/CMakeFiles/model_regions.dir/fuzz_regions.cpp.o
+[86/113] Linking CXX executable model_regions
+[87/113] Linking CXX executable test_runtime_concurrency
+[88/113] Building CXX object tests/CMakeFiles/model_static_allocators.dir/fuzz_static_allocators.cpp.o
+[89/113] Linking CXX executable model_static_allocators
+[90/113] Building CXX object tests/CMakeFiles/stress_heap.dir/stress_heap.cpp.o
+[91/113] Linking CXX executable stress_heap
+[92/113] Building CXX object tests/CMakeFiles/test_global_c_contract.dir/test_global_c_contract.cpp.o
+[93/113] Linking CXX executable test_global_c_contract
+[94/113] Building CXX object tests/CMakeFiles/test_global_c.dir/test_global_c.cpp.o
+[95/113] Building CXX object tests/CMakeFiles/benchmark_heaps.dir/benchmark_heaps.cpp.o
+[96/113] Linking CXX executable test_global_c
+[97/113] Linking CXX executable benchmark_heaps
+[98/113] Building CXX object tests/CMakeFiles/benchmark_compact.dir/benchmark_compact.cpp.o
+[99/113] Linking CXX executable benchmark_compact
+[100/113] Building CXX object tests/CMakeFiles/test_new_handler.dir/test_new_handler.cpp.o
+[101/113] Building CXX object tests/CMakeFiles/test_runtime_lifetime.dir/runtime_lifetime/client_a.cpp.o
+[102/113] Building CXX object tests/CMakeFiles/test_runtime_lifetime.dir/runtime_lifetime/provider.cpp.o
+[103/113] Linking CXX executable test_new_handler
+[104/113] Building CXX object tests/CMakeFiles/test_runtime_lifetime.dir/runtime_lifetime/client_b.cpp.o
+[105/113] Linking CXX executable test_runtime_lifetime
+[106/113] Building CXX object tests/CMakeFiles/test_global_new.dir/test_global_new.cpp.o
+[107/113] Linking CXX executable test_global_new
+[108/113] Building CXX object tests/CMakeFiles/test_global_concurrency.dir/test_runtime_concurrency.cpp.o
+[109/113] Linking CXX executable test_global_concurrency
+[110/113] Building CXX object tests/CMakeFiles/test_tlsf_runtime.dir/test_tlsf_runtime.cpp.o
+[111/113] Linking CXX executable test_tlsf_runtime
+[112/113] Building CXX object tests/CMakeFiles/qualification_campaign.dir/qualification_campaign.cpp.o
+[113/113] Linking CXX executable qualification_campaign
+Internal ctest changing into directory: /tmp/mnemosyne-package-rrszpu_z/build
+Test project /tmp/mnemosyne-package-rrszpu_z/build
+      Start  1: release_eligibility
+ 1/49 Test  #1: release_eligibility ..............   Passed    0.05 sec
+      Start  2: page_sharing
+ 2/49 Test  #2: page_sharing .....................   Passed    0.00 sec
+      Start  3: page_zones
+ 3/49 Test  #3: page_zones .......................   Passed    0.00 sec
+      Start  4: page_models
+ 4/49 Test  #4: page_models ......................   Passed    0.62 sec
+      Start  5: recovery
+ 5/49 Test  #5: recovery .........................   Passed    0.00 sec
+      Start  6: recovery_limits
+ 6/49 Test  #6: recovery_limits ..................   Passed    0.00 sec
+      Start  7: recovery_constraints
+ 7/49 Test  #7: recovery_constraints .............   Passed    0.00 sec
+      Start  8: recovery_scatter
+ 8/49 Test  #8: recovery_scatter .................   Passed    0.00 sec
+      Start  9: recovery_model
+ 9/49 Test  #9: recovery_model ...................   Passed    0.10 sec
+      Start 10: recovery_concurrency
+10/49 Test #10: recovery_concurrency .............   Passed    0.15 sec
+      Start 11: ownership_failure
+11/49 Test #11: ownership_failure ................   Passed    0.21 sec
+      Start 12: recovery_review
+12/49 Test #12: recovery_review ..................   Passed    0.00 sec
+      Start 13: adapters_contract
+13/49 Test #13: adapters_contract ................   Passed    0.24 sec
+      Start 14: runtime_reentrancy
+14/49 Test #14: runtime_reentrancy ...............   Passed    0.01 sec
+      Start 15: compact_heap
+15/49 Test #15: compact_heap .....................   Passed    0.00 sec
+      Start 16: compact_exhaustive
+16/49 Test #16: compact_exhaustive ...............   Passed    2.09 sec
+      Start 17: tlsf_geometry
+17/49 Test #17: tlsf_geometry ....................   Passed    0.00 sec
+      Start 18: allocator_configurations
+18/49 Test #18: allocator_configurations .........   Passed    3.23 sec
+      Start 19: allocator_corruption
+19/49 Test #19: allocator_corruption .............   Passed    0.00 sec
+      Start 20: page_review
+20/49 Test #20: page_review ......................   Passed    0.00 sec
+      Start 21: heap
+21/49 Test #21: heap .............................   Passed    0.00 sec
+      Start 22: heap_exhaustive
+22/49 Test #22: heap_exhaustive ..................   Passed    1.92 sec
+      Start 23: hardened
+23/49 Test #23: hardened .........................   Passed    0.00 sec
+      Start 24: slab
+24/49 Test #24: slab .............................   Passed    0.00 sec
+      Start 25: stack
+25/49 Test #25: stack ............................   Passed    0.01 sec
+      Start 26: static
+26/49 Test #26: static ...........................   Passed    0.00 sec
+      Start 27: physical
+27/49 Test #27: physical .........................   Passed    0.09 sec
+      Start 28: tlsf
+28/49 Test #28: tlsf .............................   Passed    0.08 sec
+      Start 29: tlsf_bounded
+29/49 Test #29: tlsf_bounded .....................   Passed    1.32 sec
+      Start 30: tlsf_review
+30/49 Test #30: tlsf_review ......................   Passed    0.23 sec
+      Start 31: buddy
+31/49 Test #31: buddy ............................   Passed    0.08 sec
+      Start 32: adapters
+32/49 Test #32: adapters .........................   Passed    0.00 sec
+      Start 33: review
+33/49 Test #33: review ...........................   Passed    0.00 sec
+      Start 34: hardened_review
+34/49 Test #34: hardened_review ..................   Passed    0.00 sec
+      Start 35: static_review
+35/49 Test #35: static_review ....................   Passed    0.00 sec
+      Start 36: concurrency
+36/49 Test #36: concurrency ......................   Passed    0.03 sec
+      Start 37: runtime_concurrency
+37/49 Test #37: runtime_concurrency ..............   Passed    0.07 sec
+      Start 38: model_static_allocators
+38/49 Test #38: model_static_allocators ..........   Passed    0.61 sec
+      Start 39: model_frames
+39/49 Test #39: model_frames .....................   Passed    0.42 sec
+      Start 40: model_regions
+40/49 Test #40: model_regions ....................   Passed    0.01 sec
+      Start 41: campaign_smoke
+41/49 Test #41: campaign_smoke ...................   Passed    0.03 sec
+      Start 42: stress
+42/49 Test #42: stress ...........................   Passed    0.21 sec
+      Start 43: global_c_contract
+43/49 Test #43: global_c_contract ................   Passed    0.21 sec
+      Start 44: global_c
+44/49 Test #44: global_c .........................   Passed    0.00 sec
+      Start 45: new_handler
+45/49 Test #45: new_handler ......................   Passed    0.00 sec
+      Start 46: runtime_lifetime
+46/49 Test #46: runtime_lifetime .................   Passed    0.00 sec
+      Start 47: global_new
+47/49 Test #47: global_new .......................   Passed    0.00 sec
+      Start 48: global_concurrency
+48/49 Test #48: global_concurrency ...............   Passed    0.09 sec
+      Start 49: tlsf_runtime
+49/49 Test #49: tlsf_runtime .....................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 49
+
+Total Test time (real) =  12.17 sec
+-- Install configuration: "MinSizeRel"
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/libfailure_policy.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/libruntime.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/libglobal_new.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/libglobal_c.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/LICENSE
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/THIRD_PARTY.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/README.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/assets
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/assets/README.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/assets/banner.png
+-- Up-to-date: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/references.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/contracts.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/capability-matrix.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/recovery.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/static.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/status.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/embedded.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/tlsf-geometry.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/tlsf.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/buddy.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/heap.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/qualification-report.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/concurrency.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/physical.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/fuzz.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/security.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/threadx-zephyr.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/rtos.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/elysium-inventory.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/exhaustive.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/stack.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/slab.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/compact-heap.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/CODING_STANDARD.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/requalification.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/release-preparation.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/allocator-comparison.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/embedded-footprint.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/physical-ownership.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/runtime-qualification.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/tlsf-bounded.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/runtime.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/performance.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/development.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/campaigns.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/share/doc/mnemosyne/static-model-fuzzing.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/page_zones.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/synchronized.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/dma.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/recovery.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/heap.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/buddy.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/slab.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/hardened.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/adapters_noexcept.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/tlsf.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/failure_policy.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/core.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/pool.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/compact_heap.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/page.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/runtime.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/lease.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/ownership_failure.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/stack.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/adapters.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/page_sharing.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/arena.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/tlsf_bounded.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/include/mnemosyne/region.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/cmake/mnemosyne/mnemosyneTargets.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/cmake/mnemosyne/mnemosyneTargets-minsizerel.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/cmake/mnemosyne/mnemosyneConfig.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64/lib/cmake/mnemosyne/mnemosyneConfigVersion.cmake
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/consumer-pool
+[1/2] Building CXX object CMakeFiles/consumer.dir/pool.cpp.o
+[2/2] Linking CXX executable consumer
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/consumer-heap
+[1/2] Building CXX object CMakeFiles/consumer.dir/main.cpp.o
+[2/2] Linking CXX executable consumer
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/consumer-pmr
+[1/2] Building CXX object CMakeFiles/consumer.dir/pmr.cpp.o
+[2/2] Linking CXX executable consumer
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/consumer-runtime
+[1/2] Building CXX object CMakeFiles/consumer.dir/runtime.cpp.o
+[2/2] Linking CXX executable consumer
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/examples-throwing
+[1/30] Building CXX object CMakeFiles/example_pools.dir/pools.cpp.o
+[2/30] Linking CXX executable example_pools
+[3/30] Building CXX object CMakeFiles/example_slabs.dir/slabs.cpp.o
+[4/30] Linking CXX executable example_slabs
+[5/30] Building CXX object CMakeFiles/example_arena_stack.dir/arena_stack.cpp.o
+[6/30] Linking CXX executable example_arena_stack
+[7/30] Building CXX object CMakeFiles/example_external_heap.dir/heaps.cpp.o
+[8/30] Linking CXX executable example_external_heap
+[9/30] Building CXX object CMakeFiles/example_compact_heap.dir/heaps.cpp.o
+[10/30] Linking CXX executable example_compact_heap
+[11/30] Building CXX object CMakeFiles/example_configured_tlsf.dir/heaps.cpp.o
+[12/30] Linking CXX executable example_configured_tlsf
+[13/30] Building CXX object CMakeFiles/example_memory_budgets.dir/memory_budgets.cpp.o
+[14/30] Linking CXX executable example_memory_budgets
+[15/30] Building CXX object CMakeFiles/example_regions.dir/regions.cpp.o
+[16/30] Linking CXX executable example_regions
+[17/30] Building CXX object CMakeFiles/example_physical_pages.dir/physical_pages.cpp.o
+[18/30] Linking CXX executable example_physical_pages
+[19/30] Building CXX object CMakeFiles/example_shared_pages.dir/shared_pages.cpp.o
+[20/30] Linking CXX executable example_shared_pages
+[21/30] Building CXX object CMakeFiles/example_leases_dma.dir/leases_dma.cpp.o
+[22/30] Linking CXX executable example_leases_dma
+[23/30] Building CXX object CMakeFiles/example_standard_adapters.dir/standard_adapters.cpp.o
+[24/30] Linking CXX executable example_standard_adapters
+[25/30] Building CXX object CMakeFiles/example_standard_c.dir/standard_c.cpp.o
+[26/30] Linking CXX executable example_standard_c
+[27/30] Building CXX object CMakeFiles/example_standard_cpp.dir/standard_cpp.cpp.o
+[28/30] Building CXX object CMakeFiles/example_thread_safe.dir/thread_safe.cpp.o
+[29/30] Linking CXX executable example_standard_cpp
+[30/30] Linking CXX executable example_thread_safe
+Internal ctest changing into directory: /tmp/mnemosyne-package-rrszpu_z/examples-throwing
+Test project /tmp/mnemosyne-package-rrszpu_z/examples-throwing
+      Start  1: example_pools
+ 1/15 Test  #1: example_pools ....................   Passed    0.00 sec
+      Start  2: example_slabs
+ 2/15 Test  #2: example_slabs ....................   Passed    0.00 sec
+      Start  3: example_arena_stack
+ 3/15 Test  #3: example_arena_stack ..............   Passed    0.00 sec
+      Start  4: example_external_heap
+ 4/15 Test  #4: example_external_heap ............   Passed    0.00 sec
+      Start  5: example_compact_heap
+ 5/15 Test  #5: example_compact_heap .............   Passed    0.00 sec
+      Start  6: example_configured_tlsf
+ 6/15 Test  #6: example_configured_tlsf ..........   Passed    0.00 sec
+      Start  7: example_memory_budgets
+ 7/15 Test  #7: example_memory_budgets ...........   Passed    0.00 sec
+      Start  8: example_regions
+ 8/15 Test  #8: example_regions ..................   Passed    0.00 sec
+      Start  9: example_physical_pages
+ 9/15 Test  #9: example_physical_pages ...........   Passed    0.00 sec
+      Start 10: example_shared_pages
+10/15 Test #10: example_shared_pages .............   Passed    0.00 sec
+      Start 11: example_leases_dma
+11/15 Test #11: example_leases_dma ...............   Passed    0.00 sec
+      Start 12: example_standard_adapters
+12/15 Test #12: example_standard_adapters ........   Passed    0.00 sec
+      Start 13: example_thread_safe
+13/15 Test #13: example_thread_safe ..............   Passed    0.00 sec
+      Start 14: example_standard_c
+14/15 Test #14: example_standard_c ...............   Passed    0.00 sec
+      Start 15: example_standard_cpp
+15/15 Test #15: example_standard_cpp .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =   0.04 sec
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/build-noexcept
+[1/8] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/8] Linking CXX static library src/libfailure_policy.a
+[3/8] Building CXX object src/CMakeFiles/global_new_noexcept.dir/global_new_noexcept.cpp.o
+[4/8] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.o
+[5/8] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[6/8] Linking CXX static library src/libruntime.a
+[7/8] Linking CXX static library src/libglobal_new_noexcept.a
+[8/8] Linking CXX static library src/libglobal_c.a
+-- Install configuration: "MinSizeRel"
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/libfailure_policy.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/libruntime.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/libglobal_new_noexcept.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/libglobal_c.a
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/LICENSE
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/THIRD_PARTY.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/README.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/assets
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/assets/README.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/assets/banner.png
+-- Up-to-date: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/references.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/contracts.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/capability-matrix.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/recovery.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/static.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/status.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/embedded.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/tlsf-geometry.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/tlsf.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/buddy.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/heap.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/qualification-report.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/concurrency.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/physical.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/fuzz.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/security.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/threadx-zephyr.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/rtos.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/elysium-inventory.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/exhaustive.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/stack.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/slab.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/compact-heap.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/CODING_STANDARD.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/requalification.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/release-preparation.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/allocator-comparison.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/embedded-footprint.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/physical-ownership.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/runtime-qualification.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/tlsf-bounded.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/runtime.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/performance.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/development.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/campaigns.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/share/doc/mnemosyne/static-model-fuzzing.md
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/page_zones.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/synchronized.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/dma.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/recovery.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/heap.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/buddy.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/slab.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/hardened.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/adapters_noexcept.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/tlsf.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/failure_policy.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/core.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/pool.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/compact_heap.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/page.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/runtime.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/lease.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/ownership_failure.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/stack.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/adapters.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/page_sharing.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/arena.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/tlsf_bounded.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/include/mnemosyne/region.hpp
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/cmake/mnemosyne/mnemosyneTargets.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/cmake/mnemosyne/mnemosyneTargets-minsizerel.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/cmake/mnemosyne/mnemosyneConfig.cmake
+-- Installing: /tmp/mnemosyne-package-rrszpu_z/mnemosyne-0.1.0-linux-x86_64-noexcept/lib/cmake/mnemosyne/mnemosyneConfigVersion.cmake
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/examples-noexcept
+[1/30] Building CXX object CMakeFiles/example_pools.dir/pools.cpp.o
+[2/30] Linking CXX executable example_pools
+[3/30] Building CXX object CMakeFiles/example_slabs.dir/slabs.cpp.o
+[4/30] Linking CXX executable example_slabs
+[5/30] Building CXX object CMakeFiles/example_arena_stack.dir/arena_stack.cpp.o
+[6/30] Linking CXX executable example_arena_stack
+[7/30] Building CXX object CMakeFiles/example_external_heap.dir/heaps.cpp.o
+[8/30] Linking CXX executable example_external_heap
+[9/30] Building CXX object CMakeFiles/example_compact_heap.dir/heaps.cpp.o
+[10/30] Linking CXX executable example_compact_heap
+[11/30] Building CXX object CMakeFiles/example_configured_tlsf.dir/heaps.cpp.o
+[12/30] Building CXX object CMakeFiles/example_memory_budgets.dir/memory_budgets.cpp.o
+[13/30] Linking CXX executable example_configured_tlsf
+[14/30] Linking CXX executable example_memory_budgets
+[15/30] Building CXX object CMakeFiles/example_regions.dir/regions.cpp.o
+[16/30] Linking CXX executable example_regions
+[17/30] Building CXX object CMakeFiles/example_physical_pages.dir/physical_pages.cpp.o
+[18/30] Linking CXX executable example_physical_pages
+[19/30] Building CXX object CMakeFiles/example_shared_pages.dir/shared_pages.cpp.o
+[20/30] Linking CXX executable example_shared_pages
+[21/30] Building CXX object CMakeFiles/example_leases_dma.dir/leases_dma.cpp.o
+[22/30] Linking CXX executable example_leases_dma
+[23/30] Building CXX object CMakeFiles/example_standard_adapters.dir/standard_adapters.cpp.o
+[24/30] Linking CXX executable example_standard_adapters
+[25/30] Building CXX object CMakeFiles/example_standard_c.dir/standard_c.cpp.o
+[26/30] Linking CXX executable example_standard_c
+[27/30] Building CXX object CMakeFiles/example_thread_safe.dir/thread_safe.cpp.o
+[28/30] Building CXX object CMakeFiles/example_noexcept_cpp.dir/noexcept_cpp.cpp.o
+[29/30] Linking CXX executable example_thread_safe
+[30/30] Linking CXX executable example_noexcept_cpp
+Internal ctest changing into directory: /tmp/mnemosyne-package-rrszpu_z/examples-noexcept
+Test project /tmp/mnemosyne-package-rrszpu_z/examples-noexcept
+      Start  1: example_pools
+ 1/15 Test  #1: example_pools ....................   Passed    0.00 sec
+      Start  2: example_slabs
+ 2/15 Test  #2: example_slabs ....................   Passed    0.00 sec
+      Start  3: example_arena_stack
+ 3/15 Test  #3: example_arena_stack ..............   Passed    0.00 sec
+      Start  4: example_external_heap
+ 4/15 Test  #4: example_external_heap ............   Passed    0.00 sec
+      Start  5: example_compact_heap
+ 5/15 Test  #5: example_compact_heap .............   Passed    0.00 sec
+      Start  6: example_configured_tlsf
+ 6/15 Test  #6: example_configured_tlsf ..........   Passed    0.00 sec
+      Start  7: example_memory_budgets
+ 7/15 Test  #7: example_memory_budgets ...........   Passed    0.00 sec
+      Start  8: example_regions
+ 8/15 Test  #8: example_regions ..................   Passed    0.00 sec
+      Start  9: example_physical_pages
+ 9/15 Test  #9: example_physical_pages ...........   Passed    0.00 sec
+      Start 10: example_shared_pages
+10/15 Test #10: example_shared_pages .............   Passed    0.00 sec
+      Start 11: example_leases_dma
+11/15 Test #11: example_leases_dma ...............   Passed    0.00 sec
+      Start 12: example_standard_adapters
+12/15 Test #12: example_standard_adapters ........   Passed    0.00 sec
+      Start 13: example_thread_safe
+13/15 Test #13: example_thread_safe ..............   Passed    0.00 sec
+      Start 14: example_standard_c
+14/15 Test #14: example_standard_c ...............   Passed    0.00 sec
+      Start 15: example_noexcept_cpp
+15/15 Test #15: example_noexcept_cpp .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =   0.03 sec
+-- The CXX compiler identification is GNU 14.3.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/arm-package/package-build
+[ 12%] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.obj
+[ 25%] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.obj
+[ 37%] Linking CXX static library libfailure_policy.a
+[ 37%] Built target failure_policy
+[ 50%] Linking CXX static library libruntime.a
+[ 50%] Built target runtime
+[ 62%] Building CXX object src/CMakeFiles/global_new_noexcept.dir/global_new_noexcept.cpp.obj
+[ 75%] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.obj
+[ 87%] Linking CXX static library libglobal_new_noexcept.a
+[ 87%] Built target global_new_noexcept
+[100%] Linking CXX static library libglobal_c.a
+[100%] Built target global_c
+-- The CXX compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/arm-package/consumer-build
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+   text	   data	    bss	    dec	    hex	filename
+   6217	     80	 310704	 317001	  4d649	/tmp/mnemosyne-package-rrszpu_z/arm-package/consumer-build/acceptance.elf
+Mnemosyne Cortex-M4 exception-disabled runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=262144
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1272
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+PASS installed ARM consumer: mps2-an386 (/tmp/mnemosyne-package-rrszpu_z/arm-package)
+-- The CXX compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-package-rrszpu_z/arm-extracted-consumer/consumer-build
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+   text	   data	    bss	    dec	    hex	filename
+   6217	     80	 310704	 317001	  4d649	/tmp/mnemosyne-package-rrszpu_z/arm-extracted-consumer/consumer-build/acceptance.elf
+Mnemosyne Cortex-M4 exception-disabled runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=262144
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1272
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+PASS installed ARM consumer: mps2-an386 (/tmp/mnemosyne-package-rrszpu_z/arm-extracted-consumer)
+{
+  "source_commit": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+  "consumers_passed": [
+    "pool",
+    "heap",
+    "pmr",
+    "runtime"
+  ],
+  "focused_example_packages_passed": [
+    "throwing",
+    "noexcept",
+    "arm-extracted-noexcept"
+  ],
+  "extracted_package": "/tmp/mnemosyne-package-rrszpu_z/extracted/mnemosyne-0.1.0-linux-x86_64",
+  "pool_selective_linking": "passed",
+  "package_work_directory": "/tmp/mnemosyne-package-rrszpu_z"
+}

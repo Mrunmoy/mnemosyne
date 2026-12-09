@@ -1,0 +1,139 @@
+[
+  {
+    "name": "gcc-debug",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "debug",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 44.59310805296991,
+    "log_sha256": "588d39f615a1f4a70482b0285cd97fd65c46eb801485c9c2ce7f395740b11788"
+  },
+  {
+    "name": "gcc-release",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "debug",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 26.653959711024072,
+    "log_sha256": "c35549042bc4ad206f6b77916ab29f467c4adf80638832dfb7b345e194a008ae"
+  },
+  {
+    "name": "gcc-size",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "release",
+        "-DCMAKE_BUILD_TYPE=MinSizeRel",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 23.722723220998887,
+    "log_sha256": "8e00d8b3aa2ac948382d79d9170f73c996aee6275f1a896494ccebf151b3d84d"
+  },
+  {
+    "name": "clang-debug",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "clang",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF",
+        "-DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11",
+        "-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 42.593460553034674,
+    "log_sha256": "ab6c5ca5429b3f0ebd81153a10012b2ee375e02304528e8fb2744e14092f5093"
+  },
+  {
+    "name": "clang-release",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "clang",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=OFF",
+        "-DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11",
+        "-DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 21.288453447050415,
+    "log_sha256": "4bc9d672eb03d74abea604ab3203bd9ef4df8d736173296ff36985f752848fa3"
+  },
+  {
+    "name": "sanitizers",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "sanitizers",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DMNEMOSYNE_GLOBAL_C=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF",
+        "-DMNEMOSYNE_SANITIZE=ON"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 88.88004338997416,
+    "log_sha256": "db74f17c6450eccc71ea0b5cbe7175fca632045d4d486860a13ac533483f0fdd"
+  },
+  {
+    "name": "noexcept",
+    "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+    "commands": [
+      [
+        "bash",
+        "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh",
+        "debug",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DMNEMOSYNE_GLOBAL_C=ON",
+        "-DMNEMOSYNE_GLOBAL_NEW=OFF",
+        "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON",
+        "-DMNEMOSYNE_SANITIZE=OFF"
+      ]
+    ],
+    "returncode": 0,
+    "seconds": 22.20761165500153,
+    "log_sha256": "f0edf8d0c7147339c41103e77b52557b645721892cc29e021da8c97b359032ea"
+  }
+]

@@ -1,0 +1,199 @@
+["bash", "/home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh", "sanitizers", "-DCMAKE_BUILD_TYPE=Debug", "-DMNEMOSYNE_GLOBAL_C=OFF", "-DMNEMOSYNE_GLOBAL_NEW=OFF", "-DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF", "-DMNEMOSYNE_SANITIZE=ON"]
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/validation/builds/sanitizers
+[1/93] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/93] Linking CXX static library src/libfailure_policy.a
+[3/93] Building CXX object tests/CMakeFiles/test_page_zones.dir/test_page_zones.cpp.o
+[4/93] Linking CXX executable test_page_zones
+[5/93] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[6/93] Building CXX object tests/CMakeFiles/test_page_sharing.dir/test_page_sharing.cpp.o
+[7/93] Linking CXX static library src/libruntime.a
+[8/93] Linking CXX executable test_page_sharing
+[9/93] Building CXX object tests/CMakeFiles/test_page_models.dir/test_page_models.cpp.o
+[10/93] Linking CXX executable test_page_models
+[11/93] Building CXX object tests/CMakeFiles/test_recovery_limits.dir/test_recovery_limits.cpp.o
+[12/93] Building CXX object tests/CMakeFiles/test_recovery_constraints.dir/test_recovery_constraints.cpp.o
+[13/93] Building CXX object tests/CMakeFiles/test_recovery.dir/test_recovery.cpp.o
+[14/93] Linking CXX executable test_recovery_limits
+[15/93] Linking CXX executable test_recovery_constraints
+[16/93] Linking CXX executable test_recovery
+[17/93] Building CXX object tests/CMakeFiles/test_recovery_scatter.dir/test_recovery_scatter.cpp.o
+[18/93] Linking CXX executable test_recovery_scatter
+[19/93] Building CXX object tests/CMakeFiles/test_ownership_failure.dir/test_ownership_failure.cpp.o
+[20/93] Linking CXX executable test_ownership_failure
+[21/93] Building CXX object tests/CMakeFiles/test_recovery_model.dir/test_recovery_model.cpp.o
+[22/93] Linking CXX executable test_recovery_model
+[23/93] Building CXX object tests/CMakeFiles/test_recovery_review.dir/test_recovery_review.cpp.o
+[24/93] Linking CXX executable test_recovery_review
+[25/93] Building CXX object tests/CMakeFiles/test_compact_heap.dir/test_compact_heap.cpp.o
+[26/93] Linking CXX executable test_compact_heap
+[27/93] Building CXX object tests/CMakeFiles/test_recovery_concurrency.dir/test_recovery_concurrency.cpp.o
+[28/93] Building CXX object tests/CMakeFiles/test_compact_exhaustive.dir/test_compact_exhaustive.cpp.o
+[29/93] Linking CXX executable test_recovery_concurrency
+[30/93] Building CXX object tests/CMakeFiles/test_runtime_reentrancy.dir/test_runtime_reentrancy.cpp.o
+[31/93] Linking CXX executable test_compact_exhaustive
+[32/93] Linking CXX executable test_runtime_reentrancy
+[33/93] Building CXX object tests/CMakeFiles/test_adapters_contract.dir/test_adapters_contract.cpp.o
+[34/93] Linking CXX executable test_adapters_contract
+[35/93] Building CXX object tests/CMakeFiles/test_allocator_corruption.dir/test_allocator_corruption.cpp.o
+[36/93] Building CXX object tests/CMakeFiles/test_tlsf_geometry.dir/test_tlsf_geometry.cpp.o
+[37/93] Linking CXX executable test_allocator_corruption
+[38/93] Linking CXX executable test_tlsf_geometry
+[39/93] Building CXX object tests/CMakeFiles/test_page_review.dir/test_page_review.cpp.o
+[40/93] Linking CXX executable test_page_review
+[41/93] Building CXX object tests/CMakeFiles/test_heap.dir/test_heap.cpp.o
+[42/93] Building CXX object tests/CMakeFiles/test_heap_exhaustive.dir/test_heap_exhaustive.cpp.o
+[43/93] Linking CXX executable test_heap
+[44/93] Linking CXX executable test_heap_exhaustive
+[45/93] Building CXX object tests/CMakeFiles/test_hardened.dir/test_hardened.cpp.o
+[46/93] Linking CXX executable test_hardened
+[47/93] Building CXX object tests/CMakeFiles/test_stack.dir/test_stack.cpp.o
+[48/93] Linking CXX executable test_stack
+[49/93] Building CXX object tests/CMakeFiles/test_slab.dir/test_slab.cpp.o
+[50/93] Building CXX object tests/CMakeFiles/test_physical.dir/test_physical.cpp.o
+[51/93] Linking CXX executable test_slab
+[52/93] Building CXX object tests/CMakeFiles/test_static.dir/test_static.cpp.o
+[53/93] Linking CXX executable test_physical
+[54/93] Linking CXX executable test_static
+[55/93] Building CXX object tests/CMakeFiles/test_allocator_configurations.dir/test_allocator_configurations.cpp.o
+[56/93] Building CXX object tests/CMakeFiles/test_tlsf.dir/test_tlsf.cpp.o
+[57/93] Linking CXX executable test_allocator_configurations
+[58/93] Linking CXX executable test_tlsf
+[59/93] Building CXX object tests/CMakeFiles/test_tlsf_review.dir/test_tlsf_review.cpp.o
+[60/93] Building CXX object tests/CMakeFiles/test_tlsf_bounded.dir/test_tlsf_bounded.cpp.o
+[61/93] Linking CXX executable test_tlsf_review
+[62/93] Linking CXX executable test_tlsf_bounded
+[63/93] Building CXX object tests/CMakeFiles/test_buddy.dir/test_buddy.cpp.o
+[64/93] Linking CXX executable test_buddy
+[65/93] Building CXX object tests/CMakeFiles/test_hardened_review.dir/test_hardened_review.cpp.o
+[66/93] Linking CXX executable test_hardened_review
+[67/93] Building CXX object tests/CMakeFiles/test_adapters.dir/test_adapters.cpp.o
+[68/93] Linking CXX executable test_adapters
+[69/93] Building CXX object tests/CMakeFiles/test_static_review.dir/test_static_review.cpp.o
+[70/93] Building CXX object tests/CMakeFiles/test_review.dir/test_review.cpp.o
+[71/93] Linking CXX executable test_static_review
+[72/93] Linking CXX executable test_review
+[73/93] Building CXX object tests/CMakeFiles/model_static_allocators.dir/static_fuzz_replay.cpp.o
+[74/93] Building CXX object tests/CMakeFiles/test_concurrency.dir/test_concurrency.cpp.o
+[75/93] Linking CXX executable test_concurrency
+[76/93] Building CXX object tests/CMakeFiles/model_frames.dir/static_fuzz_replay.cpp.o
+[77/93] Building CXX object tests/CMakeFiles/model_frames.dir/fuzz_frames.cpp.o
+[78/93] Linking CXX executable model_frames
+[79/93] Building CXX object tests/CMakeFiles/test_runtime_concurrency.dir/test_runtime_concurrency.cpp.o
+[80/93] Building CXX object tests/CMakeFiles/model_regions.dir/static_fuzz_replay.cpp.o
+[81/93] Linking CXX executable test_runtime_concurrency
+[82/93] Building CXX object tests/CMakeFiles/model_regions.dir/fuzz_regions.cpp.o
+[83/93] Linking CXX executable model_regions
+[84/93] Building CXX object tests/CMakeFiles/model_static_allocators.dir/fuzz_static_allocators.cpp.o
+[85/93] Linking CXX executable model_static_allocators
+[86/93] Building CXX object tests/CMakeFiles/stress_heap.dir/stress_heap.cpp.o
+[87/93] Linking CXX executable stress_heap
+[88/93] Building CXX object tests/CMakeFiles/benchmark_compact.dir/benchmark_compact.cpp.o
+[89/93] Linking CXX executable benchmark_compact
+[90/93] Building CXX object tests/CMakeFiles/benchmark_heaps.dir/benchmark_heaps.cpp.o
+[91/93] Linking CXX executable benchmark_heaps
+[92/93] Building CXX object tests/CMakeFiles/qualification_campaign.dir/qualification_campaign.cpp.o
+[93/93] Linking CXX executable qualification_campaign
+Internal ctest changing into directory: /home/mrumoy/sandbox/cpp/mnemosyne/build/validation/builds/sanitizers
+Test project /home/mrumoy/sandbox/cpp/mnemosyne/build/validation/builds/sanitizers
+      Start  1: release_eligibility
+ 1/42 Test  #1: release_eligibility ..............   Passed    0.05 sec
+      Start  2: page_sharing
+ 2/42 Test  #2: page_sharing .....................   Passed    0.00 sec
+      Start  3: page_zones
+ 3/42 Test  #3: page_zones .......................   Passed    0.00 sec
+      Start  4: page_models
+ 4/42 Test  #4: page_models ......................   Passed    9.41 sec
+      Start  5: recovery
+ 5/42 Test  #5: recovery .........................   Passed    0.00 sec
+      Start  6: recovery_limits
+ 6/42 Test  #6: recovery_limits ..................   Passed    0.00 sec
+      Start  7: recovery_constraints
+ 7/42 Test  #7: recovery_constraints .............   Passed    0.00 sec
+      Start  8: recovery_scatter
+ 8/42 Test  #8: recovery_scatter .................   Passed    0.00 sec
+      Start  9: recovery_model
+ 9/42 Test  #9: recovery_model ...................   Passed    0.59 sec
+      Start 10: recovery_concurrency
+10/42 Test #10: recovery_concurrency .............   Passed    0.98 sec
+      Start 11: ownership_failure
+11/42 Test #11: ownership_failure ................   Passed    0.23 sec
+      Start 12: recovery_review
+12/42 Test #12: recovery_review ..................   Passed    0.00 sec
+      Start 13: adapters_contract
+13/42 Test #13: adapters_contract ................   Passed    0.18 sec
+      Start 14: runtime_reentrancy
+14/42 Test #14: runtime_reentrancy ...............   Passed    0.02 sec
+      Start 15: compact_heap
+15/42 Test #15: compact_heap .....................   Passed    0.00 sec
+      Start 16: compact_exhaustive
+16/42 Test #16: compact_exhaustive ...............   Passed   14.51 sec
+      Start 17: tlsf_geometry
+17/42 Test #17: tlsf_geometry ....................   Passed    0.00 sec
+      Start 18: allocator_configurations
+18/42 Test #18: allocator_configurations .........   Passed   15.27 sec
+      Start 19: allocator_corruption
+19/42 Test #19: allocator_corruption .............   Passed    0.00 sec
+      Start 20: page_review
+20/42 Test #20: page_review ......................   Passed    0.00 sec
+      Start 21: heap
+21/42 Test #21: heap .............................   Passed    0.00 sec
+      Start 22: heap_exhaustive
+22/42 Test #22: heap_exhaustive ..................   Passed   13.33 sec
+      Start 23: hardened
+23/42 Test #23: hardened .........................   Passed    0.00 sec
+      Start 24: slab
+24/42 Test #24: slab .............................   Passed    0.02 sec
+      Start 25: stack
+25/42 Test #25: stack ............................   Passed    0.25 sec
+      Start 26: static
+26/42 Test #26: static ...........................   Passed    0.00 sec
+      Start 27: physical
+27/42 Test #27: physical .........................   Passed    0.43 sec
+      Start 28: tlsf
+28/42 Test #28: tlsf .............................   Passed    0.46 sec
+      Start 29: tlsf_bounded
+29/42 Test #29: tlsf_bounded .....................   Passed    6.40 sec
+      Start 30: tlsf_review
+30/42 Test #30: tlsf_review ......................   Passed    2.65 sec
+      Start 31: buddy
+31/42 Test #31: buddy ............................   Passed    0.76 sec
+      Start 32: adapters
+32/42 Test #32: adapters .........................   Passed    0.00 sec
+      Start 33: review
+33/42 Test #33: review ...........................   Passed    0.01 sec
+      Start 34: hardened_review
+34/42 Test #34: hardened_review ..................   Passed    0.00 sec
+      Start 35: static_review
+35/42 Test #35: static_review ....................   Passed    0.00 sec
+      Start 36: concurrency
+36/42 Test #36: concurrency ......................   Passed    0.20 sec
+      Start 37: runtime_concurrency
+37/42 Test #37: runtime_concurrency ..............   Passed    0.42 sec
+      Start 38: model_static_allocators
+38/42 Test #38: model_static_allocators ..........   Passed    4.07 sec
+      Start 39: model_frames
+39/42 Test #39: model_frames .....................   Passed    3.84 sec
+      Start 40: model_regions
+40/42 Test #40: model_regions ....................   Passed    0.12 sec
+      Start 41: campaign_smoke
+41/42 Test #41: campaign_smoke ...................   Passed    0.21 sec
+      Start 42: stress
+42/42 Test #42: stress ...........................   Passed    1.49 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) =  75.96 sec

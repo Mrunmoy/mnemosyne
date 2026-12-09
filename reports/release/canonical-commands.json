@@ -1,0 +1,142 @@
+[
+  {
+    "command": "tools/build.sh format-fix",
+    "result": "PASS",
+    "notes": "Applied Charon-derived clang-format 18 policy before preparation commit"
+  },
+  {
+    "command": "tools/build.sh format",
+    "result": "PASS",
+    "notes": "Format, production freeze and include checks"
+  },
+  {
+    "command": "tools/build.sh clean",
+    "result": "PASS",
+    "notes": "Removed build/; recovery and delivery artifacts retained"
+  },
+  {
+    "command": "tools/build.sh help",
+    "result": "PASS",
+    "notes": "Documented canonical surface"
+  },
+  {
+    "command": "tools/build.sh soak --help",
+    "result": "PASS",
+    "notes": "Interface only; no new endurance campaign"
+  },
+  {
+    "command": "tools/build.sh benchmark",
+    "result": "PASS",
+    "notes": "Observed host regression workload, shared-host timing"
+  },
+  {
+    "command": "tools/release.sh help",
+    "result": "PASS",
+    "notes": "Documented release interface"
+  },
+  {
+    "command": "tools/release.sh next-version",
+    "result": "PASS",
+    "notes": "v0.1.0; no local release tags"
+  },
+  {
+    "command": "tools/release.sh list",
+    "result": "PASS",
+    "notes": "Local read-only tag listing"
+  },
+  {
+    "command": "tools/release.sh trigger --dry-run",
+    "result": "PASS",
+    "notes": "No dispatch or network action"
+  },
+  {
+    "command": "tools/release.sh package v0.1.0 --revision 52098e1 --arm --output dist/release-candidate",
+    "result": "PASS",
+    "notes": "49 package tests, four extracted consumers, 15 examples per host policy, extracted ARM QEMU"
+  },
+  {
+    "command": "tools/release.sh check dist/release-candidate",
+    "result": "PASS",
+    "notes": "Checksums, source ZIP revision/CRC and installed inventory"
+  },
+  {
+    "command": "tools/build.sh all",
+    "result": "NOT REPEATED",
+    "notes": "Composite constituent checks run through validate; avoids duplicate testing"
+  },
+  {
+    "command": "tools/build.sh consume [host]",
+    "result": "NOT REPEATED",
+    "notes": "Delegates to release package, executed directly above"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh debug -DCMAKE_BUILD_TYPE=Debug -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=OFF",
+    "result": "PASS",
+    "notes": "gcc-debug"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh debug -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=OFF",
+    "result": "PASS",
+    "notes": "gcc-release"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh release -DCMAKE_BUILD_TYPE=MinSizeRel -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=OFF",
+    "result": "PASS",
+    "notes": "gcc-size"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh clang -DCMAKE_BUILD_TYPE=Debug -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=OFF -DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11",
+    "result": "PASS",
+    "notes": "clang-debug"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh clang -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=OFF -DCMAKE_CXX_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -DCMAKE_EXE_LINKER_FLAGS=-L/usr/lib/gcc/x86_64-linux-gnu/11",
+    "result": "PASS",
+    "notes": "clang-release"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh sanitizers -DCMAKE_BUILD_TYPE=Debug -DMNEMOSYNE_GLOBAL_C=OFF -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=OFF -DMNEMOSYNE_SANITIZE=ON",
+    "result": "PASS",
+    "notes": "sanitizers"
+  },
+  {
+    "command": "bash /home/mrumoy/sandbox/cpp/mnemosyne/tools/build.sh debug -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_C=ON -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON -DMNEMOSYNE_SANITIZE=OFF",
+    "result": "PASS",
+    "notes": "noexcept"
+  },
+  {
+    "command": "tools/build.sh examples",
+    "result": "PASS",
+    "notes": "15 tests per runtime policy; installed exported targets"
+  },
+  {
+    "command": "tools/build.sh validate",
+    "result": "PASS",
+    "notes": "Complete configured matrix returned exit 0"
+  },
+  {
+    "command": "tools/build.sh tsan",
+    "result": "PASS",
+    "notes": "4/4 checks"
+  },
+  {
+    "command": "tools/build.sh arm",
+    "result": "PASS",
+    "notes": "Freestanding dependency audit and measured footprint"
+  },
+  {
+    "command": "tools/build.sh emulate",
+    "result": "PASS",
+    "notes": "M4 throwing, allocator variants, M4/M0 no-exception, recoverable ownership"
+  },
+  {
+    "command": "tools/build.sh consume --arm",
+    "result": "PASS",
+    "notes": "Installed Cortex-M4 archives and public exported targets"
+  },
+  {
+    "command": "tools/build.sh arm64",
+    "result": "PASS",
+    "notes": "36/36 execution checks"
+  }
+]

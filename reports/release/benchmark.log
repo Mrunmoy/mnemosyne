@@ -1,0 +1,117 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/benchmark
+[1/93] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/93] Linking CXX static library src/libfailure_policy.a
+[3/93] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[4/93] Linking CXX static library src/libruntime.a
+[5/93] Building CXX object tests/CMakeFiles/test_page_sharing.dir/test_page_sharing.cpp.o
+[6/93] Linking CXX executable test_page_sharing
+[7/93] Building CXX object tests/CMakeFiles/test_page_zones.dir/test_page_zones.cpp.o
+[8/93] Linking CXX executable test_page_zones
+[9/93] Building CXX object tests/CMakeFiles/test_recovery.dir/test_recovery.cpp.o
+[10/93] Linking CXX executable test_recovery
+[11/93] Building CXX object tests/CMakeFiles/test_page_models.dir/test_page_models.cpp.o
+[12/93] Linking CXX executable test_page_models
+[13/93] Building CXX object tests/CMakeFiles/test_recovery_limits.dir/test_recovery_limits.cpp.o
+[14/93] Linking CXX executable test_recovery_limits
+[15/93] Building CXX object tests/CMakeFiles/test_recovery_constraints.dir/test_recovery_constraints.cpp.o
+[16/93] Linking CXX executable test_recovery_constraints
+[17/93] Building CXX object tests/CMakeFiles/test_recovery_scatter.dir/test_recovery_scatter.cpp.o
+[18/93] Linking CXX executable test_recovery_scatter
+[19/93] Building CXX object tests/CMakeFiles/test_recovery_model.dir/test_recovery_model.cpp.o
+[20/93] Linking CXX executable test_recovery_model
+[21/93] Building CXX object tests/CMakeFiles/test_ownership_failure.dir/test_ownership_failure.cpp.o
+[22/93] Linking CXX executable test_ownership_failure
+[23/93] Building CXX object tests/CMakeFiles/test_recovery_review.dir/test_recovery_review.cpp.o
+[24/93] Linking CXX executable test_recovery_review
+[25/93] Building CXX object tests/CMakeFiles/test_recovery_concurrency.dir/test_recovery_concurrency.cpp.o
+[26/93] Linking CXX executable test_recovery_concurrency
+[27/93] Building CXX object tests/CMakeFiles/test_runtime_reentrancy.dir/test_runtime_reentrancy.cpp.o
+[28/93] Linking CXX executable test_runtime_reentrancy
+[29/93] Building CXX object tests/CMakeFiles/test_adapters_contract.dir/test_adapters_contract.cpp.o
+[30/93] Linking CXX executable test_adapters_contract
+[31/93] Building CXX object tests/CMakeFiles/test_compact_heap.dir/test_compact_heap.cpp.o
+[32/93] Linking CXX executable test_compact_heap
+[33/93] Building CXX object tests/CMakeFiles/test_compact_exhaustive.dir/test_compact_exhaustive.cpp.o
+[34/93] Linking CXX executable test_compact_exhaustive
+[35/93] Building CXX object tests/CMakeFiles/test_tlsf_geometry.dir/test_tlsf_geometry.cpp.o
+[36/93] Linking CXX executable test_tlsf_geometry
+[37/93] Building CXX object tests/CMakeFiles/test_allocator_corruption.dir/test_allocator_corruption.cpp.o
+[38/93] Linking CXX executable test_allocator_corruption
+[39/93] Building CXX object tests/CMakeFiles/test_page_review.dir/test_page_review.cpp.o
+[40/93] Linking CXX executable test_page_review
+[41/93] Building CXX object tests/CMakeFiles/test_heap.dir/test_heap.cpp.o
+[42/93] Linking CXX executable test_heap
+[43/93] Building CXX object tests/CMakeFiles/test_heap_exhaustive.dir/test_heap_exhaustive.cpp.o
+[44/93] Linking CXX executable test_heap_exhaustive
+[45/93] Building CXX object tests/CMakeFiles/test_hardened.dir/test_hardened.cpp.o
+[46/93] Linking CXX executable test_hardened
+[47/93] Building CXX object tests/CMakeFiles/test_allocator_configurations.dir/test_allocator_configurations.cpp.o
+[48/93] Linking CXX executable test_allocator_configurations
+[49/93] Building CXX object tests/CMakeFiles/test_slab.dir/test_slab.cpp.o
+[50/93] Linking CXX executable test_slab
+[51/93] Building CXX object tests/CMakeFiles/test_stack.dir/test_stack.cpp.o
+[52/93] Linking CXX executable test_stack
+[53/93] Building CXX object tests/CMakeFiles/test_static.dir/test_static.cpp.o
+[54/93] Linking CXX executable test_static
+[55/93] Building CXX object tests/CMakeFiles/test_physical.dir/test_physical.cpp.o
+[56/93] Linking CXX executable test_physical
+[57/93] Building CXX object tests/CMakeFiles/test_tlsf.dir/test_tlsf.cpp.o
+[58/93] Linking CXX executable test_tlsf
+[59/93] Building CXX object tests/CMakeFiles/test_tlsf_bounded.dir/test_tlsf_bounded.cpp.o
+[60/93] Linking CXX executable test_tlsf_bounded
+[61/93] Building CXX object tests/CMakeFiles/test_tlsf_review.dir/test_tlsf_review.cpp.o
+[62/93] Linking CXX executable test_tlsf_review
+[63/93] Building CXX object tests/CMakeFiles/test_buddy.dir/test_buddy.cpp.o
+[64/93] Linking CXX executable test_buddy
+[65/93] Building CXX object tests/CMakeFiles/test_adapters.dir/test_adapters.cpp.o
+[66/93] Linking CXX executable test_adapters
+[67/93] Building CXX object tests/CMakeFiles/test_hardened_review.dir/test_hardened_review.cpp.o
+[68/93] Linking CXX executable test_hardened_review
+[69/93] Building CXX object tests/CMakeFiles/test_review.dir/test_review.cpp.o
+[70/93] Linking CXX executable test_review
+[71/93] Building CXX object tests/CMakeFiles/test_static_review.dir/test_static_review.cpp.o
+[72/93] Linking CXX executable test_static_review
+[73/93] Building CXX object tests/CMakeFiles/test_concurrency.dir/test_concurrency.cpp.o
+[74/93] Linking CXX executable test_concurrency
+[75/93] Building CXX object tests/CMakeFiles/test_runtime_concurrency.dir/test_runtime_concurrency.cpp.o
+[76/93] Linking CXX executable test_runtime_concurrency
+[77/93] Building CXX object tests/CMakeFiles/model_static_allocators.dir/static_fuzz_replay.cpp.o
+[78/93] Building CXX object tests/CMakeFiles/model_static_allocators.dir/fuzz_static_allocators.cpp.o
+[79/93] Linking CXX executable model_static_allocators
+[80/93] Building CXX object tests/CMakeFiles/model_frames.dir/static_fuzz_replay.cpp.o
+[81/93] Building CXX object tests/CMakeFiles/model_regions.dir/fuzz_regions.cpp.o
+[82/93] Building CXX object tests/CMakeFiles/model_frames.dir/fuzz_frames.cpp.o
+[83/93] Linking CXX executable model_frames
+[84/93] Building CXX object tests/CMakeFiles/model_regions.dir/static_fuzz_replay.cpp.o
+[85/93] Linking CXX executable model_regions
+[86/93] Building CXX object tests/CMakeFiles/benchmark_compact.dir/benchmark_compact.cpp.o
+[87/93] Linking CXX executable benchmark_compact
+[88/93] Building CXX object tests/CMakeFiles/stress_heap.dir/stress_heap.cpp.o
+[89/93] Linking CXX executable stress_heap
+[90/93] Building CXX object tests/CMakeFiles/benchmark_heaps.dir/benchmark_heaps.cpp.o
+[91/93] Linking CXX executable benchmark_heaps
+[92/93] Building CXX object tests/CMakeFiles/qualification_campaign.dir/qualification_campaign.cpp.o
+[93/93] Linking CXX executable qualification_campaign
+first_fit total_budget=65536 object_bytes=14440 backing_bytes=51088 successful_allocations=15345 releases_including_cleanup=15345 expected_failures=4655 peak_block_bytes=47317 worst_sampled_external_fragmentation=0.907840 recovered_bytes=51088
+  allocate samples=20000 min_ns=31 p50_ns=264 p95_ns=429 p99_ns=509 max_ns=61759
+  release samples=15296 min_ns=40 p50_ns=292 p95_ns=546 p99_ns=693 max_ns=24619
+experimental_segregated total_budget=65536 object_bytes=2224 backing_bytes=63312 successful_allocations=16996 releases_including_cleanup=16996 expected_failures=3004 peak_block_bytes=59984 worst_sampled_external_fragmentation=0.897436 recovered_bytes=63312
+  allocate samples=20000 min_ns=664 p50_ns=2290 p95_ns=3315 p99_ns=3766 max_ns=352577
+  release samples=16941 min_ns=561 p50_ns=2306 p95_ns=3216 p99_ns=3685 max_ns=107241
+tlsf_bounded_unchecked total_budget=65536 object_bytes=8432 backing_bytes=57104 successful_allocations=16064 releases_including_cleanup=16064 expected_failures=3936 peak_block_bytes=54896 worst_sampled_external_fragmentation=0.905941 recovered_bytes=57104
+  allocate samples=20000 min_ns=31 p50_ns=76 p95_ns=119 p99_ns=149 max_ns=61648
+  release samples=16012 min_ns=31 p50_ns=56 p95_ns=103 p99_ns=136 max_ns=29617

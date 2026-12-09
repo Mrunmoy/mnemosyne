@@ -1,0 +1,1035 @@
+gcc-debug PASS
+gcc-release PASS
+gcc-size PASS
+clang-debug PASS
+clang-release PASS
+sanitizers PASS
+noexcept PASS
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/package
+[1/8] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/8] Linking CXX static library src/libfailure_policy.a
+[3/8] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.o
+[4/8] Building CXX object src/CMakeFiles/global_new.dir/global_new.cpp.o
+[5/8] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[6/8] Linking CXX static library src/libruntime.a
+[7/8] Linking CXX static library src/libglobal_new.a
+[8/8] Linking CXX static library src/libglobal_c.a
+-- Install configuration: "Release"
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/libfailure_policy.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/libruntime.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/libglobal_new.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/libglobal_c.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/LICENSE
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/THIRD_PARTY.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/README.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/assets
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/assets/README.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/assets/banner.png
+-- Up-to-date: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/references.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/contracts.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/capability-matrix.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/recovery.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/static.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/status.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/embedded.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/tlsf-geometry.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/tlsf.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/buddy.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/heap.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/qualification-report.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/concurrency.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/physical.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/fuzz.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/security.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/threadx-zephyr.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/rtos.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/elysium-inventory.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/exhaustive.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/stack.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/slab.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/compact-heap.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/CODING_STANDARD.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/requalification.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/release-preparation.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/allocator-comparison.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/embedded-footprint.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/physical-ownership.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/runtime-qualification.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/tlsf-bounded.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/runtime.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/performance.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/development.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/campaigns.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/share/doc/mnemosyne/static-model-fuzzing.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/page_zones.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/synchronized.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/dma.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/recovery.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/heap.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/buddy.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/slab.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/hardened.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/adapters_noexcept.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/tlsf.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/failure_policy.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/core.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/pool.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/compact_heap.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/page.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/runtime.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/lease.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/ownership_failure.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/stack.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/adapters.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/page_sharing.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/arena.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/tlsf_bounded.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/include/mnemosyne/region.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/cmake/mnemosyne/mnemosyneTargets.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/cmake/mnemosyne/mnemosyneTargets-release.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/cmake/mnemosyne/mnemosyneConfig.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/install/lib/cmake/mnemosyne/mnemosyneConfigVersion.cmake
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/consumer
+[1/30] Building CXX object CMakeFiles/example_arena_stack.dir/arena_stack.cpp.o
+[2/30] Linking CXX executable example_arena_stack
+[3/30] Building CXX object CMakeFiles/example_external_heap.dir/heaps.cpp.o
+[4/30] Linking CXX executable example_external_heap
+[5/30] Building CXX object CMakeFiles/example_compact_heap.dir/heaps.cpp.o
+[6/30] Linking CXX executable example_compact_heap
+[7/30] Building CXX object CMakeFiles/example_pools.dir/pools.cpp.o
+[8/30] Linking CXX executable example_pools
+[9/30] Building CXX object CMakeFiles/example_slabs.dir/slabs.cpp.o
+[10/30] Building CXX object CMakeFiles/example_configured_tlsf.dir/heaps.cpp.o
+[11/30] Linking CXX executable example_slabs
+[12/30] Linking CXX executable example_configured_tlsf
+[13/30] Building CXX object CMakeFiles/example_memory_budgets.dir/memory_budgets.cpp.o
+[14/30] Linking CXX executable example_memory_budgets
+[15/30] Building CXX object CMakeFiles/example_regions.dir/regions.cpp.o
+[16/30] Linking CXX executable example_regions
+[17/30] Building CXX object CMakeFiles/example_physical_pages.dir/physical_pages.cpp.o
+[18/30] Linking CXX executable example_physical_pages
+[19/30] Building CXX object CMakeFiles/example_shared_pages.dir/shared_pages.cpp.o
+[20/30] Linking CXX executable example_shared_pages
+[21/30] Building CXX object CMakeFiles/example_standard_c.dir/standard_c.cpp.o
+[22/30] Linking CXX executable example_standard_c
+[23/30] Building CXX object CMakeFiles/example_leases_dma.dir/leases_dma.cpp.o
+[24/30] Building CXX object CMakeFiles/example_standard_adapters.dir/standard_adapters.cpp.o
+[25/30] Linking CXX executable example_leases_dma
+[26/30] Linking CXX executable example_standard_adapters
+[27/30] Building CXX object CMakeFiles/example_standard_cpp.dir/standard_cpp.cpp.o
+[28/30] Linking CXX executable example_standard_cpp
+[29/30] Building CXX object CMakeFiles/example_thread_safe.dir/thread_safe.cpp.o
+[30/30] Linking CXX executable example_thread_safe
+Internal ctest changing into directory: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/consumer
+Test project /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/throwing/consumer
+      Start  1: example_pools
+ 1/15 Test  #1: example_pools ....................   Passed    0.00 sec
+      Start  2: example_slabs
+ 2/15 Test  #2: example_slabs ....................   Passed    0.00 sec
+      Start  3: example_arena_stack
+ 3/15 Test  #3: example_arena_stack ..............   Passed    0.00 sec
+      Start  4: example_external_heap
+ 4/15 Test  #4: example_external_heap ............   Passed    0.00 sec
+      Start  5: example_compact_heap
+ 5/15 Test  #5: example_compact_heap .............   Passed    0.00 sec
+      Start  6: example_configured_tlsf
+ 6/15 Test  #6: example_configured_tlsf ..........   Passed    0.00 sec
+      Start  7: example_memory_budgets
+ 7/15 Test  #7: example_memory_budgets ...........   Passed    0.00 sec
+      Start  8: example_regions
+ 8/15 Test  #8: example_regions ..................   Passed    0.00 sec
+      Start  9: example_physical_pages
+ 9/15 Test  #9: example_physical_pages ...........   Passed    0.00 sec
+      Start 10: example_shared_pages
+10/15 Test #10: example_shared_pages .............   Passed    0.00 sec
+      Start 11: example_leases_dma
+11/15 Test #11: example_leases_dma ...............   Passed    0.00 sec
+      Start 12: example_standard_adapters
+12/15 Test #12: example_standard_adapters ........   Passed    0.00 sec
+      Start 13: example_thread_safe
+13/15 Test #13: example_thread_safe ..............   Passed    0.00 sec
+      Start 14: example_standard_c
+14/15 Test #14: example_standard_c ...............   Passed    0.00 sec
+      Start 15: example_standard_cpp
+15/15 Test #15: example_standard_cpp .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =   0.02 sec
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/package
+[1/8] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.o
+[2/8] Linking CXX static library src/libfailure_policy.a
+[3/8] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.o
+[4/8] Building CXX object src/CMakeFiles/global_new_noexcept.dir/global_new_noexcept.cpp.o
+[5/8] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.o
+[6/8] Linking CXX static library src/libruntime.a
+[7/8] Linking CXX static library src/libglobal_c.a
+[8/8] Linking CXX static library src/libglobal_new_noexcept.a
+-- Install configuration: "Release"
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/libfailure_policy.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/libruntime.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/libglobal_new_noexcept.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/libglobal_c.a
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/LICENSE
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/THIRD_PARTY.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/README.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/assets
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/assets/README.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/assets/banner.png
+-- Up-to-date: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/references.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/contracts.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/capability-matrix.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/recovery.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/static.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/status.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/embedded.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/tlsf-geometry.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/tlsf.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/buddy.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/heap.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/qualification-report.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/concurrency.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/physical.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/fuzz.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/security.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/threadx-zephyr.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/rtos.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/elysium-inventory.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/exhaustive.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/stack.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/slab.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/compact-heap.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/CODING_STANDARD.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/requalification.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/release-preparation.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/allocator-comparison.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/embedded-footprint.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/physical-ownership.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/runtime-qualification.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/tlsf-bounded.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/runtime.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/performance.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/development.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/campaigns.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/share/doc/mnemosyne/static-model-fuzzing.md
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/page_zones.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/synchronized.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/dma.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/recovery.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/heap.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/buddy.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/slab.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/hardened.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/adapters_noexcept.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/tlsf.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/failure_policy.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/core.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/pool.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/compact_heap.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/page.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/runtime.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/lease.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/ownership_failure.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/stack.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/adapters.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/page_sharing.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/arena.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/tlsf_bounded.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/include/mnemosyne/region.hpp
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/cmake/mnemosyne/mnemosyneTargets.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/cmake/mnemosyne/mnemosyneTargets-release.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/cmake/mnemosyne/mnemosyneConfig.cmake
+-- Installing: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/install/lib/cmake/mnemosyne/mnemosyneConfigVersion.cmake
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/consumer
+[1/30] Building CXX object CMakeFiles/example_arena_stack.dir/arena_stack.cpp.o
+[2/30] Building CXX object CMakeFiles/example_external_heap.dir/heaps.cpp.o
+[3/30] Linking CXX executable example_arena_stack
+[4/30] Linking CXX executable example_external_heap
+[5/30] Building CXX object CMakeFiles/example_compact_heap.dir/heaps.cpp.o
+[6/30] Linking CXX executable example_compact_heap
+[7/30] Building CXX object CMakeFiles/example_pools.dir/pools.cpp.o
+[8/30] Linking CXX executable example_pools
+[9/30] Building CXX object CMakeFiles/example_slabs.dir/slabs.cpp.o
+[10/30] Building CXX object CMakeFiles/example_configured_tlsf.dir/heaps.cpp.o
+[11/30] Linking CXX executable example_slabs
+[12/30] Linking CXX executable example_configured_tlsf
+[13/30] Building CXX object CMakeFiles/example_memory_budgets.dir/memory_budgets.cpp.o
+[14/30] Linking CXX executable example_memory_budgets
+[15/30] Building CXX object CMakeFiles/example_regions.dir/regions.cpp.o
+[16/30] Linking CXX executable example_regions
+[17/30] Building CXX object CMakeFiles/example_physical_pages.dir/physical_pages.cpp.o
+[18/30] Linking CXX executable example_physical_pages
+[19/30] Building CXX object CMakeFiles/example_shared_pages.dir/shared_pages.cpp.o
+[20/30] Linking CXX executable example_shared_pages
+[21/30] Building CXX object CMakeFiles/example_standard_c.dir/standard_c.cpp.o
+[22/30] Linking CXX executable example_standard_c
+[23/30] Building CXX object CMakeFiles/example_standard_adapters.dir/standard_adapters.cpp.o
+[24/30] Building CXX object CMakeFiles/example_leases_dma.dir/leases_dma.cpp.o
+[25/30] Linking CXX executable example_standard_adapters
+[26/30] Linking CXX executable example_leases_dma
+[27/30] Building CXX object CMakeFiles/example_noexcept_cpp.dir/noexcept_cpp.cpp.o
+[28/30] Linking CXX executable example_noexcept_cpp
+[29/30] Building CXX object CMakeFiles/example_thread_safe.dir/thread_safe.cpp.o
+[30/30] Linking CXX executable example_thread_safe
+Internal ctest changing into directory: /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/consumer
+Test project /home/mrumoy/sandbox/cpp/mnemosyne/build/examples/noexcept/consumer
+      Start  1: example_pools
+ 1/15 Test  #1: example_pools ....................   Passed    0.00 sec
+      Start  2: example_slabs
+ 2/15 Test  #2: example_slabs ....................   Passed    0.00 sec
+      Start  3: example_arena_stack
+ 3/15 Test  #3: example_arena_stack ..............   Passed    0.00 sec
+      Start  4: example_external_heap
+ 4/15 Test  #4: example_external_heap ............   Passed    0.00 sec
+      Start  5: example_compact_heap
+ 5/15 Test  #5: example_compact_heap .............   Passed    0.00 sec
+      Start  6: example_configured_tlsf
+ 6/15 Test  #6: example_configured_tlsf ..........   Passed    0.00 sec
+      Start  7: example_memory_budgets
+ 7/15 Test  #7: example_memory_budgets ...........   Passed    0.00 sec
+      Start  8: example_regions
+ 8/15 Test  #8: example_regions ..................   Passed    0.00 sec
+      Start  9: example_physical_pages
+ 9/15 Test  #9: example_physical_pages ...........   Passed    0.00 sec
+      Start 10: example_shared_pages
+10/15 Test #10: example_shared_pages .............   Passed    0.00 sec
+      Start 11: example_leases_dma
+11/15 Test #11: example_leases_dma ...............   Passed    0.00 sec
+      Start 12: example_standard_adapters
+12/15 Test #12: example_standard_adapters ........   Passed    0.00 sec
+      Start 13: example_thread_safe
+13/15 Test #13: example_thread_safe ..............   Passed    0.00 sec
+      Start 14: example_standard_c
+14/15 Test #14: example_standard_c ...............   Passed    0.00 sec
+      Start 15: example_noexcept_cpp
+15/15 Test #15: example_noexcept_cpp .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =   0.02 sec
+   text	   data	    bss	    dec	    hex	filename
+  41851	      0	      0	  41851	   a37b	/tmp/mnemosyne-core.mQLbJ1/core_probe.o
+PASS: instantiated core dependency audit; artifacts: /tmp/mnemosyne-core.mQLbJ1
+Stack usage records are in core_probe.su; these are per-function static estimates, not call-chain maxima.
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+concurrency: 32000 verified allocations and cross-thread releases; full recovery
+PASS TSan concurrency (non-PIE executable, process ASLR disabled)
+PASS TSan runtime_concurrency (non-PIE executable, process ASLR disabled)
+PASS TSan runtime_reentrancy (non-PIE executable, process ASLR disabled)
+recovery concurrent allocations=40000 cross_thread_releases=40000 transfers=40000 payload_errors=0 full_recovery=1
+PASS TSan recovery_concurrency (non-PIE executable, process ASLR disabled)
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_pages(mnemosyne::page_allocator&, std::span<long long unsigned int>, std::span<mnemosyne::page_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:50:29: note: parameter passing for argument of type 'std::span<long long unsigned int>' changed in GCC 7.1
+   50 | extern "C" mnemosyne::error probe_pages(mnemosyne::page_allocator& p,
+      |                             ^~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:50:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_regions(mnemosyne::region_manager&, std::span<const mnemosyne::region_descriptor>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:66:1: note: parameter passing for argument of type 'std::span<const mnemosyne::region_descriptor>' changed in GCC 7.1
+   66 | probe_regions(mnemosyne::region_manager& manager,
+      | ^~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_buddy(mnemosyne::buddy_allocator&, std::span<mnemosyne::buddy_node>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:144:29: note: parameter passing for argument of type 'std::span<mnemosyne::buddy_node>' changed in GCC 7.1
+  144 | extern "C" mnemosyne::error probe_buddy(mnemosyne::buddy_allocator& buddy,
+      |                             ^~~~~~~~~~~
+In file included from /home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:189:
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp: In function 'mnemosyne::result<unsigned int> probe_scatter_recovery(mnemosyne::buffer_registry&, std::span<const mnemosyne::dma_transfer_token>, std::span<mnemosyne::dma_segment>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp:51:1: note: parameter passing for argument of type 'std::span<const mnemosyne::dma_transfer_token>' changed in GCC 7.1
+   51 | probe_scatter_recovery(mnemosyne::buffer_registry& registry,
+      | ^~~~~~~~~~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/recovery_probe.cpp:51:1: note: parameter passing for argument of type 'std::span<mnemosyne::dma_segment>' changed in GCC 7.1
+In file included from /home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:192:
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp: In member function 'mnemosyne::error mnemosyne::page_reference_pool::initialize(std::span<mnemosyne::page_owner_record>, std::span<mnemosyne::page_reference_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp:76:11: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+   76 |     error initialize(std::span<page_owner_record> owners,
+      |           ^~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/page_sharing.hpp:76:11: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp: In function 'mnemosyne::error probe_page_sharing(mnemosyne::page_reference_pool&, mnemosyne::page_allocator&, mnemosyne::page_allocation, std::span<mnemosyne::page_owner_record>, std::span<mnemosyne::page_reference_record>)':
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:210:1: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+  210 | probe_page_sharing(mnemosyne::page_reference_pool& pool, mnemosyne::page_allocator& source,
+      | ^~~~~~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:210:1: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:215:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_owner_record>' changed in GCC 7.1
+  215 |     auto e = pool.initialize(owners, refs);
+      |              ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:215:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+/home/mrumoy/sandbox/cpp/mnemosyne/tests/core_probe.cpp:215:29: note: parameter passing for argument of type 'std::span<mnemosyne::page_reference_record>' changed in GCC 7.1
+         U __aeabi_uldivmod
+         U __ctzdi2
+         U memcpy
+         U memset
+   text	   data	    bss	    dec	    hex	filename
+  22448	      0	      0	  22448	   57b0	/tmp/mnemosyne-core.3Rkmyc/core_probe.o
+PASS: instantiated core dependency audit; artifacts: /tmp/mnemosyne-core.3Rkmyc
+Stack usage records are in core_probe.su; these are per-function static estimates, not call-chain maxima.
+{
+  "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+  "compiler": "arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+  "command": [
+    "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+    "-std=c++20",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-Os",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-I/home/mrumoy/sandbox/cpp/mnemosyne/include",
+    "-c",
+    "/home/mrumoy/sandbox/cpp/mnemosyne/tests/allocator_footprint.cpp",
+    "-o",
+    "/tmp/mnemosyne-footprint-j75fguoq/sizes.o"
+  ],
+  "object_sha256": "25400e9d317f62256fe9b1fd72593f4afa1495583e71ff0ea09c5e2a9cff8317",
+  "rows": [
+    {
+      "capacity": 4096,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 304,
+      "tlsf_S16_control": 928,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 8192,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 320,
+      "tlsf_S16_control": 992,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 16384,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 336,
+      "tlsf_S16_control": 1056,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 32768,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 352,
+      "tlsf_S16_control": 1120,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 65536,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 376,
+      "tlsf_S16_control": 1192,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 131072,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 392,
+      "tlsf_S16_control": 1256,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 262144,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 408,
+      "tlsf_S16_control": 1320,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 524288,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 424,
+      "tlsf_S16_control": 1384,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 1048576,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 448,
+      "tlsf_S16_control": 1456,
+      "tlsf_header": 32
+    }
+  ]
+}
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): in function `_fstat_r':
+(.text._fstat_r+0x12): warning: _fstat is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): in function `_isatty_r':
+(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0x12): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x14): warning: _lseek is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x14): warning: _read is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x14): warning: _write is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): in function `_getentropy_r':
+(.text._getentropy_r+0x12): warning: _getentropy is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): note: the message above does not take linker garbage collection into account
+Firmware: /tmp/mnemosyne-arm-acceptance/acceptance.elf
+Mnemosyne Cortex-M4 runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=261052
+runtime baseline live=1
+allocations=13
+releases=12
+expected failures=3
+peak allocated bytes=4164
+painted stack high-water bytes=1912
+PASS malloc/new/vector/PMR startup failure recovery pools arena simulated DMA
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): in function `_fstat_r':
+(.text._fstat_r+0x12): warning: _fstat is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): in function `_isatty_r':
+(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0x12): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x14): warning: _lseek is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x14): warning: _read is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x14): warning: _write is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): in function `_getentropy_r':
+(.text._getentropy_r+0x12): warning: _getentropy is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): note: the message above does not take linker garbage collection into account
+VARIANT external_256
+Mnemosyne Cortex-M4 runtime acceptance
+heap capacity=65536
+heap control bytes=7220
+verified final free bytes=64444
+runtime baseline live=1
+allocations=13
+releases=12
+expected failures=3
+peak allocated bytes=4164
+painted stack high-water bytes=1912
+PASS malloc/new/vector/PMR startup failure recovery pools arena simulated DMA
+   text	   data	    bss	    dec	    hex	filename
+  87964	   1744	 114992	 204700	  31f9c	/tmp/mnemosyne-allocator-firmware-z94skk2r/external_256/acceptance.elf
+{"variant": "external_256", "compiler": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++", "qemu": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm", "flags": ["-std=c++20", "-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft", "-Os", "-g", "-ffunction-sections", "-fdata-sections", "-fno-rtti", "-fno-threadsafe-statics", "-fno-builtin", "-fstack-usage", "-I/home/mrumoy/sandbox/cpp/mnemosyne/include"], "elf_sha256": "9d0beca0085cd5e5dcf8f2cfc34e83bd38aca20d2bb5689c954de7c3826f3a2e", "input_sha256": {"/home/mrumoy/sandbox/cpp/mnemosyne/src/runtime.cpp": "ff09518084a9a856c1bf3a6c898c069ffff3675c64d76d5fadf1d5e26ee2ec70", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_new.cpp": "4fce54ec50e5a1da50fc0fd3a645b20e4c6815e9cd7c626187c6998abba92cdb", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_c.cpp": "195e22fb14e14bd6c3333c3747714a663a345fe99ddac2e2483f7966de761dff", "/tmp/mnemosyne-allocator-firmware-z94skk2r/external_256/acceptance.cpp": "6bf20dad1d3b52cf5b798c505904ce70eaf01ee7186333f82f0ed36ec1b6618c", "/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/heap.hpp": "86f6247de586c01e7ff0161db0a5e35c254474b38a1fc45656953f2ca050d3c9", "/tmp/mnemosyne-allocator-firmware-z94skk2r/external_256/mps2.ld": "7a8783f6625e68794e0d6fcbeb758f25ab409266695c213303b5997dec9e7557"}}
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): in function `_fstat_r':
+(.text._fstat_r+0x12): warning: _fstat is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): in function `_isatty_r':
+(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0x12): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x14): warning: _lseek is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x14): warning: _read is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x14): warning: _write is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): in function `_getentropy_r':
+(.text._getentropy_r+0x12): warning: _getentropy is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): note: the message above does not take linker garbage collection into account
+VARIANT compact
+Mnemosyne Cortex-M4 runtime acceptance
+heap capacity=65536
+heap control bytes=52
+verified final free bytes=64432
+runtime baseline live=1
+allocations=13
+releases=12
+expected failures=3
+peak allocated bytes=4208
+painted stack high-water bytes=1912
+PASS malloc/new/vector/PMR startup failure recovery pools arena simulated DMA
+   text	   data	    bss	    dec	    hex	filename
+  87556	   1744	 107824	 197124	  30204	/tmp/mnemosyne-allocator-firmware-z94skk2r/compact/acceptance.elf
+{"variant": "compact", "compiler": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++", "qemu": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm", "flags": ["-std=c++20", "-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft", "-Os", "-g", "-ffunction-sections", "-fdata-sections", "-fno-rtti", "-fno-threadsafe-statics", "-fno-builtin", "-fstack-usage", "-I/home/mrumoy/sandbox/cpp/mnemosyne/include"], "elf_sha256": "11aaacfd8040d4d77520dd6b01c39331b6171f14aaf1e52f27ff5a3abe318b6c", "input_sha256": {"/home/mrumoy/sandbox/cpp/mnemosyne/src/runtime.cpp": "ff09518084a9a856c1bf3a6c898c069ffff3675c64d76d5fadf1d5e26ee2ec70", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_new.cpp": "4fce54ec50e5a1da50fc0fd3a645b20e4c6815e9cd7c626187c6998abba92cdb", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_c.cpp": "195e22fb14e14bd6c3333c3747714a663a345fe99ddac2e2483f7966de761dff", "/tmp/mnemosyne-allocator-firmware-z94skk2r/compact/acceptance.cpp": "fdd5cca97e4746a83632bfb4626bf45fe073e7929cf1b0ed4eeec4657c9758fa", "/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/compact_heap.hpp": "97aa52a132a9dc41eec97d62856284537179c3db7e2ab233f1699cfc6e2add9d", "/tmp/mnemosyne-allocator-firmware-z94skk2r/compact/mps2.ld": "7a8783f6625e68794e0d6fcbeb758f25ab409266695c213303b5997dec9e7557"}}
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): in function `_fstat_r':
+(.text._fstat_r+0x12): warning: _fstat is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-fstatr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): in function `_isatty_r':
+(.text._isatty_r+0xc): warning: _isatty is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-isattyr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0x12): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x14): warning: _lseek is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x14): warning: _read is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x14): warning: _write is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): in function `_getentropy_r':
+(.text._getentropy_r+0x12): warning: _getentropy is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(libc_a-getentropyr.o): note: the message above does not take linker garbage collection into account
+VARIANT tlsf_64k_S4
+Mnemosyne Cortex-M4 runtime acceptance
+heap capacity=65536
+heap control bytes=376
+verified final free bytes=64256
+runtime baseline live=1
+allocations=13
+releases=12
+expected failures=3
+peak allocated bytes=5120
+painted stack high-water bytes=1912
+PASS malloc/new/vector/PMR startup failure recovery pools arena simulated DMA
+   text	   data	    bss	    dec	    hex	filename
+  88460	   1744	 108080	 198284	  3068c	/tmp/mnemosyne-allocator-firmware-z94skk2r/tlsf_64k_S4/acceptance.elf
+{"variant": "tlsf_64k_S4", "compiler": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++", "qemu": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm", "flags": ["-std=c++20", "-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=soft", "-Os", "-g", "-ffunction-sections", "-fdata-sections", "-fno-rtti", "-fno-threadsafe-statics", "-fno-builtin", "-fstack-usage", "-I/home/mrumoy/sandbox/cpp/mnemosyne/include"], "elf_sha256": "b22ec45baaf6e0454fd1f7bc075104381a1ad047e725a56d32d592a598efb3e4", "input_sha256": {"/home/mrumoy/sandbox/cpp/mnemosyne/src/runtime.cpp": "ff09518084a9a856c1bf3a6c898c069ffff3675c64d76d5fadf1d5e26ee2ec70", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_new.cpp": "4fce54ec50e5a1da50fc0fd3a645b20e4c6815e9cd7c626187c6998abba92cdb", "/home/mrumoy/sandbox/cpp/mnemosyne/src/global_c.cpp": "195e22fb14e14bd6c3333c3747714a663a345fe99ddac2e2483f7966de761dff", "/tmp/mnemosyne-allocator-firmware-z94skk2r/tlsf_64k_S4/acceptance.cpp": "e0a3e881df5558cb10b52e2adc7e10355c5c0c26e720ffc4a960df1ea4e2c6b9", "/home/mrumoy/sandbox/cpp/mnemosyne/include/mnemosyne/tlsf_bounded.hpp": "da200ce032eb99be94aa611f834758f0e5f2216d9df749288c212cd7b1e1fd5f", "/tmp/mnemosyne-allocator-firmware-z94skk2r/tlsf_64k_S4/mps2.ld": "7a8783f6625e68794e0d6fcbeb758f25ab409266695c213303b5997dec9e7557"}}
+PASS all allocator variants; artifacts: /tmp/mnemosyne-allocator-firmware-z94skk2r
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+   text	   data	    bss	    dec	    hex	filename
+   6217	     80	 310704	 317001	  4d649	/tmp/mnemosyne-arm-noexcept/acceptance.elf
+PASS exception-disabled symbol policy: /tmp/mnemosyne-arm-noexcept/acceptance.elf
+Mnemosyne Cortex-M4 exception-disabled runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=262144
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1272
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x2): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc_nano.a(libc_a-signalr.o): note: the message above does not take linker garbage collection into account
+   text	   data	    bss	    dec	    hex	filename
+   6549	     80	   8112	  14741	   3995	/tmp/mnemosyne-canonical-m0/acceptance.elf
+PASS exception-disabled symbol policy: /tmp/mnemosyne-canonical-m0/acceptance.elf
+Mnemosyne Cortex-M0 exception-disabled runtime acceptance
+heap capacity=4096
+heap control bytes=948
+verified final free bytes=4096
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1312
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+Firmware: /tmp/mnemosyne-ownership-arm/acceptance.elf
+record bytes=152
+registry bytes=48
+recovered pool bytes=256
+PASS recovery leases uncertain DMA quarantine retry full recovery; no general heap
+-- The CXX compiler identification is GNU 14.3.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-installed-arm.gBcF1K/package-build
+[ 25%] Building CXX object src/CMakeFiles/failure_policy.dir/failure_policy.cpp.obj
+[ 25%] Building CXX object src/CMakeFiles/runtime.dir/runtime.cpp.obj
+[ 37%] Linking CXX static library libfailure_policy.a
+[ 37%] Built target failure_policy
+[ 50%] Linking CXX static library libruntime.a
+[ 50%] Built target runtime
+[ 75%] Building CXX object src/CMakeFiles/global_c.dir/global_c.cpp.obj
+[ 75%] Building CXX object src/CMakeFiles/global_new_noexcept.dir/global_new_noexcept.cpp.obj
+[ 87%] Linking CXX static library libglobal_c.a
+[100%] Linking CXX static library libglobal_new_noexcept.a
+[100%] Built target global_c
+[100%] Built target global_new_noexcept
+-- The CXX compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-installed-arm.gBcF1K/consumer-build
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_getpid_r':
+(.text._getpid_r+0x0): warning: _getpid is not implemented and will always fail
+/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: /opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a(libc_a-signalr.o): in function `_kill_r':
+(.text._kill_r+0xe): warning: _kill is not implemented and will always fail
+   text	   data	    bss	    dec	    hex	filename
+   6217	     80	 310704	 317001	  4d649	/tmp/mnemosyne-installed-arm.gBcF1K/consumer-build/acceptance.elf
+Mnemosyne Cortex-M4 exception-disabled runtime acceptance
+heap capacity=262144
+heap control bytes=7220
+verified final free bytes=262144
+runtime baseline live=0
+allocations=8
+releases=8
+expected failures=3
+peak allocated bytes=3072
+painted stack high-water bytes=1272
+PASS malloc/new/vector/dedicated-allocator startup failure recovery pools arena simulated DMA
+PASS ordinary allocation exhaustion reached configured nonreturning policy
+PASS installed ARM consumer: mps2-an386 (/tmp/mnemosyne-installed-arm.gBcF1K)
+aarch64-unknown-linux-gnu-g++ (GCC) 13.2.0
+qemu-aarch64 version 8.2.7
+PASS AArch64 page_sharing
+PASS AArch64 page_zones
+page sharing model: sequences=597871 adoptions=840150 shares=437586 releases=1277736 full_recovery=1
+PASS AArch64 page_models
+PASS AArch64 page_review
+PASS AArch64 recovery
+PASS AArch64 recovery_limits
+PASS AArch64 recovery_constraints
+PASS AArch64 recovery_scatter
+recovery model sequences=271453 decisions=1332588 adoptions=95451 releases=95451 transfers=13186 completed=13186 expected_refusals=2256 payload_errors=0 full_recovery=1
+PASS AArch64 recovery_model
+recovery concurrent allocations=40000 cross_thread_releases=40000 transfers=40000 payload_errors=0 full_recovery=1
+PASS AArch64 recovery_concurrency
+PASS AArch64 recovery_review
+PASS AArch64 compact_heap
+compact heap exhaustive: sequences=1508598 decisions=7448703 allocations=1234406 releases=1234406 reallocations=174123 zero_reallocations=140264 expected_failures=1060289
+PASS AArch64 compact_exhaustive
+PASS AArch64 tlsf_geometry
+compact bytes=4096 object=104 selections=100000 allocations=17648 releases=17648 reallocations=851 expected_failures=63868 recovery=4096
+compact bytes=65536 object=104 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S1 bytes=4096 object=248 selections=100000 allocations=11984 releases=11984 reallocations=391 expected_failures=75651 recovery=4096
+tlsf-S2 bytes=8192 object=368 selections=100000 allocations=20578 releases=20578 reallocations=1157 expected_failures=57707 recovery=8192
+tlsf-S4 bytes=16384 object=624 selections=100000 allocations=31757 releases=31757 reallocations=3314 expected_failures=33200 recovery=16384
+tlsf-fast-S4 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S8-min32 bytes=32768 object=1168 selections=100000 allocations=41818 releases=41818 reallocations=10195 expected_failures=6203 recovery=32768
+tlsf-S16-min64-align64 bytes=65536 object=2328 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+tlsf-S4-align8 bytes=65536 object=696 selections=100000 allocations=42936 releases=42936 reallocations=14170 expected_failures=0 recovery=65536
+PASS AArch64 allocator_configurations
+PASS AArch64 allocator_corruption
+PASS AArch64 heap
+heap exhaustive: sequences=1508598 decisions=7448703 allocations=1596191 releases=1424419 reallocations=283428 zero_reallocations=171772 expected_failures=643890
+PASS AArch64 heap_exhaustive
+static allocators: 256 pool occupancy transitions and ownership regressions passed
+PASS AArch64 static
+independent static review regressions passed
+PASS AArch64 static_review
+physical model: 26402 allocations, 26402 releases; regions, DMA and lease tests passed
+PASS AArch64 physical
+buddy: 271453 exhaustive sequences, 351183 allocations, 351183 releases
+PASS AArch64 buddy
+segregated operations=20000 successful_allocations=11964 releases=11964 object_bytes=2224
+PASS AArch64 tlsf
+PASS AArch64 slab
+PASS AArch64 stack
+PASS AArch64 hardened
+concurrency: 32000 verified allocations and cross-thread releases; full recovery
+PASS AArch64 concurrency
+tlsf checked=0 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+tlsf checked=1 selections=100000 allocations=57032 releases=57032 exhaustion=143 object=8432
+PASS AArch64 tlsf_bounded
+tlsf independent boundary review: successes=10064 exhaustion=10416 cases=20480
+PASS AArch64 tlsf_review
+PASS AArch64 runtime_reentrancy
+PASS AArch64 adapters
+PASS AArch64 review
+hardened runtime review: failed realloc preserves original payload and ownership
+PASS AArch64 hardened_review
+PASS AArch64 runtime_concurrency
+PASS AArch64 global_new
+PASS AArch64 global_c
+AArch64 execution complete; binaries: /tmp/mnemosyne-aarch64
+Pinned source snapshot: /tmp/mnemosyne-freertos-j9q3u1ad/source
+Manifest SHA256: 14fa8025e43c310e1e549836fa5c2928bb56551113829210b9ba532dee16d216
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-freertos-j9q3u1ad/build
+[1/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-j9q3u1ad/source/list.c.o
+[2/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-j9q3u1ad/source/portable/ThirdParty/GCC/Posix/utils/wait_for_event.c.o
+[3/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-j9q3u1ad/source/portable/ThirdParty/GCC/Posix/port.c.o
+[4/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-j9q3u1ad/source/queue.c.o
+[5/8] Building C object CMakeFiles/kernel.dir/tmp/mnemosyne-freertos-j9q3u1ad/source/tasks.c.o
+[6/8] Linking C static library libkernel.a
+[7/8] Building CXX object CMakeFiles/test_freertos.dir/test_freertos.cpp.o
+[8/8] Linking CXX executable test_freertos
+Internal ctest changing into directory: /tmp/mnemosyne-freertos-j9q3u1ad/build
+UpdateCTestConfiguration  from :/tmp/mnemosyne-freertos-j9q3u1ad/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/mnemosyne-freertos-j9q3u1ad/build/DartConfiguration.tcl
+Test project /tmp/mnemosyne-freertos-j9q3u1ad/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: real_freertos_priority
+
+1: Test command: /tmp/mnemosyne-freertos-j9q3u1ad/build/test_freertos
+1: Test timeout computed to be: 20
+1: FreeRTOS V11.3.3: priority inheritance 1->4->1, two priority-ordered waiters, 1 exhaustion, 1 verified cross-task transfer, 5 allocations/releases, full pool recovery
+1/1 Test #1: real_freertos_priority ...........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+ThreadX commit: 4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae archive SHA256: e028da810f5d63227a4778130f15670a77ee65828b60a812f814bf2c2270ef57
+ELF SHA256: 15890f58b085813b69a31e01f8983a4561932705a62610d90a49508cdd8d663e
+MNEMOSYNE THREADX PASS: priority inheritance and restoration; 60000 allocator cycles
+Retained snapshot/build: /tmp/mnemosyne-threadx-9j4cuicj
+Zephyr commit: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88 archive SHA256: a06713ffa1acaeca1635f6e80e831f7e0c389ec55d9c7ba7116cf9850be75ba6
+Loading Zephyr default modules (Zephyr base).
+-- Application: /home/mrumoy/sandbox/cpp/mnemosyne/examples/zephyr
+-- CMake version: 3.22.1
+-- Found Python3: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.10") found components: Interpreter 
+-- Cache files will be written to: /tmp/mnemosyne-zephyr-di6q7qil/source/.cache
+-- Zephyr version: 4.3.99 (/tmp/mnemosyne-zephyr-di6q7qil/source), build: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: native_sim, qualifiers: native/64
+-- Found toolchain: host (gcc/ld)
+-- Could NOT find Dtc (missing: DTC) (Required is at least version "1.4.6")
+-- Found BOARD.dts: /tmp/mnemosyne-zephyr-di6q7qil/source/boards/native/native_sim/native_sim_64.dts
+-- Generated zephyr.dts: /tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/zephyr.dts
+-- Generated pickled edt: /tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/include/generated/zephyr/devicetree_generated.h
+Parsing /tmp/mnemosyne-zephyr-di6q7qil/source/Kconfig
+Loaded configuration '/tmp/mnemosyne-zephyr-di6q7qil/source/boards/native/native_sim/native_sim_64_defconfig'
+Merged configuration '/home/mrumoy/sandbox/cpp/mnemosyne/examples/zephyr/prj.conf'
+Configuration saved to '/tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/.config'
+Kconfig header saved to '/tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/include/generated/zephyr/autoconf.h'
+-- Found GnuLd: /usr/bin/ld.bfd (found version "2.38") 
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/gcc
+-- Found gen_kobject_list: /tmp/mnemosyne-zephyr-di6q7qil/source/scripts/build/gen_kobject_list.py
+CMake Warning at /tmp/mnemosyne-zephyr-di6q7qil/source/CMakeLists.txt:2336 (message):
+  __ASSERT() statements are globally ENABLED
+
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/mnemosyne-zephyr-di6q7qil/build
+[1/96] Preparing syscall dependency handling
+
+[2/96] Generating include/generated/zephyr/version.h
+-- Zephyr version: 4.3.99 (/tmp/mnemosyne-zephyr-di6q7qil/source), build: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88
+[3/96] Generating misc/generated/syscalls_subdirs.trigger
+[4/96] Generating misc/generated/syscalls.json, misc/generated/struct_tags.json
+[5/96] Generating include/generated/device-api-sections.ld, include/generated/device-api-sections.cmake
+[6/96] Generating include/generated/zephyr/syscall_dispatch.c, include/generated/zephyr/syscall_exports_llext.c, syscall_weakdefs_llext.c, include/generated/zephyr/syscall_list.h
+[7/96] Generating include/generated/zephyr/kobj-types-enum.h, include/generated/zephyr/otype-to-str.h, include/generated/zephyr/otype-to-size.h
+[8/96] Generating include/generated/zephyr/driver-validation.h
+[9/96] Building C object zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj
+[10/96] Generating include/generated/zephyr/offsets.h
+[11/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/cpp/abi/cpp_dtors.c.obj
+[12/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/libc/validate_libc.c.obj
+[13/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/heap/heap.c.obj
+[14/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_packaged.c.obj
+[15/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/clock.c.obj
+[16/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/sem.c.obj
+[17/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/thread_entry.c.obj
+[18/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/printk.c.obj
+[19/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf.c.obj
+[20/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/assert.c.obj
+[21/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/dec.c.obj
+[22/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/hex.c.obj
+[23/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/os/cbprintf_complete.c.obj
+[24/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/timeutil.c.obj
+[25/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/bitmask.c.obj
+[26/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/rb.c.obj
+[27/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/getopt/getopt.c.obj
+[28/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/getopt/getopt_common.c.obj
+[29/96] Building C object zephyr/CMakeFiles/zephyr.dir/misc/generated/configs.c.obj
+[30/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/bitarray.c.obj
+[31/96] Building C object zephyr/CMakeFiles/zephyr.dir/subsys/tracing/tracing_none.c.obj
+[32/96] Building C object zephyr/CMakeFiles/zephyr.dir/lib/utils/ring_buffer.c.obj
+[33/96] Building C object zephyr/arch/common/CMakeFiles/arch__common.dir/init.c.obj
+[34/96] Building CXX object CMakeFiles/app.dir/main.cpp.obj
+[35/96] Linking C static library zephyr/libzephyr.a
+[36/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/fatal.c.obj
+[37/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/posix_core_nsi.c.obj
+[38/96] Linking CXX static library app/libapp.a
+[39/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/cpuhalt.c.obj
+[40/96] Linking C static library zephyr/arch/common/libarch__common.a
+[41/96] Generating linker_zephyr_pre0.cmd
+[42/96] Building C object zephyr/CMakeFiles/zephyr_pre0.dir/misc/empty_file.c.obj
+[43/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/swap.c.obj
+[44/96] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/native_remap.c.obj
+[45/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/thread.c.obj
+[46/96] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/native_tasks.c.obj
+[47/96] Building C object zephyr/soc/soc/native/CMakeFiles/soc__native__inf_clock.dir/soc.c.obj
+[48/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/cmdline.c.obj
+[49/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/cpu_wait.c.obj
+[50/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/nsi_if.c.obj
+[51/96] Linking C static library zephyr/soc/soc/native/libsoc__native__inf_clock.a
+[52/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/misc.c.obj
+[53/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/posix_arch_if.c.obj
+[54/96] Building C object zephyr/arch/arch/posix/core/CMakeFiles/arch__posix__core.dir/irq.c.obj
+[55/96] Building C object zephyr/boards/native/native_sim/CMakeFiles/boards__native__native_sim.dir/irq_handler.c.obj
+[56/96] Linking C static library zephyr/arch/arch/posix/core/libarch__posix__core.a
+[57/96] Building C object zephyr/drivers/console/CMakeFiles/drivers__console.dir/posix_arch_console.c.obj
+[58/96] Linking C static library zephyr/boards/native/native_sim/libboards__native__native_sim.a
+[59/96] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/sys_clock_init.c.obj
+[60/96] Linking C static library zephyr/drivers/console/libdrivers__console.a
+[61/96] Building C object zephyr/drivers/timer/CMakeFiles/drivers__timer.dir/native_sim_timer.c.obj
+[62/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/main_weak.c.obj
+[63/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/banner.c.obj
+[64/96] Linking C static library zephyr/drivers/timer/libdrivers__timer.a
+[65/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/busy_wait.c.obj
+[66/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/errno.c.obj
+[67/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/device.c.obj
+[68/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/fatal.c.obj
+[69/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/init.c.obj
+[70/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/version.c.obj
+[71/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mem_slab.c.obj
+[72/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/kheap.c.obj
+[73/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/float.c.obj
+[74/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/idle.c.obj
+[75/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mailbox.c.obj
+[76/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mutex.c.obj
+[77/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/msg_q.c.obj
+[78/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/queue.c.obj
+[79/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/system_work_q.c.obj
+[80/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/stack.c.obj
+[81/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sem.c.obj
+[82/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/condvar.c.obj
+[83/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/thread.c.obj
+[84/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeslicing.c.obj
+[85/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/pipe.c.obj
+[86/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/work.c.obj
+[87/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/spinlock_validate.c.obj
+[88/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/mempool.c.obj
+[89/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timeout.c.obj
+[90/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/sched.c.obj
+[91/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/timer.c.obj
+[92/96] Building C object zephyr/kernel/CMakeFiles/kernel.dir/dynamic_disabled.c.obj
+[93/96] Linking C static library zephyr/kernel/libkernel.a
+[94/96] Linking CXX executable zephyr/zephyr.elf
+Generating files from /tmp/mnemosyne-zephyr-di6q7qil/build/zephyr/zephyr.elf for board: native_sim/native/64
+[95/96] Building native simulator runner, and linking final executable
+[96/96] Running utility command for native_runner_executable
+Executable SHA256: 1c8e7a1a954cf6e69654b1963ad9be5c576051c338b0244cae07fe4297e444f6
+*** Booting Zephyr OS build ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88 ***
+MNEMOSYNE ZEPHYR PASS: priority inheritance/restoration, cross-thread release, slab exhaustion; 60000 allocator cycles, 20000 native slab cycles
+Retained snapshot/build: /tmp/mnemosyne-zephyr-di6q7qil

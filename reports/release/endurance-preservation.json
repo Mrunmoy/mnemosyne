@@ -1,0 +1,27 @@
+[
+  {
+    "campaign": "1d6a39a-compact",
+    "commit": "1d6a39a78b0f067459f73ffcf892318e1adf01d9",
+    "all_preserved_hashes_verified": true
+  },
+  {
+    "campaign": "1d6a39a-configured",
+    "commit": "1d6a39a78b0f067459f73ffcf892318e1adf01d9",
+    "all_preserved_hashes_verified": true
+  },
+  {
+    "campaign": "4d6ddfd",
+    "commit": "4d6ddfd17b4a6cac71c70ec1b7c7e56559a93950",
+    "all_preserved_hashes_verified": true
+  },
+  {
+    "campaign": "7ac6d2e-compact",
+    "commit": "7ac6d2e5e331268d1a9a4be09e1117a0898e1cc5",
+    "all_preserved_hashes_verified": true
+  },
+  {
+    "campaign": "ba6d4bb-tlsf",
+    "commit": "ba6d4bbcb17059303b90ac51dc55fe5870a7c893",
+    "all_preserved_hashes_verified": true
+  }
+]

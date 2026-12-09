@@ -1,0 +1,102 @@
+{
+  "revision": "52098e1718becfb776db5df43ad3e166e34dcc8a",
+  "compiler": "arm-none-eabi-g++ (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+  "command": [
+    "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-g++",
+    "-std=c++20",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-Os",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-I/home/mrumoy/sandbox/cpp/mnemosyne/include",
+    "-c",
+    "/home/mrumoy/sandbox/cpp/mnemosyne/tests/allocator_footprint.cpp",
+    "-o",
+    "/tmp/mnemosyne-footprint-j75fguoq/sizes.o"
+  ],
+  "object_sha256": "25400e9d317f62256fe9b1fd72593f4afa1495583e71ff0ea09c5e2a9cff8317",
+  "rows": [
+    {
+      "capacity": 4096,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 304,
+      "tlsf_S16_control": 928,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 8192,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 320,
+      "tlsf_S16_control": 992,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 16384,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 336,
+      "tlsf_S16_control": 1056,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 32768,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 352,
+      "tlsf_S16_control": 1120,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 65536,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 376,
+      "tlsf_S16_control": 1192,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 131072,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 392,
+      "tlsf_S16_control": 1256,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 262144,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 408,
+      "tlsf_S16_control": 1320,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 524288,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 424,
+      "tlsf_S16_control": 1384,
+      "tlsf_header": 32
+    },
+    {
+      "capacity": 1048576,
+      "external_first_fit_control": 7220,
+      "compact_control": 52,
+      "compact_header": 16,
+      "tlsf_S4_control": 448,
+      "tlsf_S16_control": 1456,
+      "tlsf_header": 32
+    }
+  ]
+}
