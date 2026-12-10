@@ -12,8 +12,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
 
-# Mnemosyne
-
 Portable C++20 memory management for embedded applications, using caller-owned or linker-provisioned storage, explicit memory budgets and independently selectable components. Native pools, arenas and ownership mechanisms work without a general heap. Applications can also select bounded first-fit or TLSF heaps and opt into actual standard C/C++ allocation.
 
 The native core has no hidden external allocator, exceptions, RTTI or mandatory operating-system dependency. Runtime replacement libraries are explicit opt-ins; exception-enabled and exception-disabled global-new policies are separate targets. Memory protection, cache maintenance and device operations remain injected platform responsibilities.
