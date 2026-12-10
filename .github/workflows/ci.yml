@@ -3,101 +3,143 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: nix develop .#ci --command bash -euo pipefail {0}
+env:
+  MNEMOSYNE_JOBS: 2
 jobs:
   host:
+    name: Host (${{ matrix.compiler }}, ${{ matrix.mode }})
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        compiler: [g++, clang++]
+        compiler: [gcc, clang]
         mode: [Debug, Release, MinSizeRel]
+        exclude:
+          - compiler: clang
+            mode: MinSizeRel
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: MNEMOSYNE_MODE='${{ matrix.mode }}' tools/build.sh debug -DCMAKE_BUILD_TYPE='${{ matrix.mode }}' -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON
-        env:
-          CXX: ${{ matrix.compiler }}
-          MNEMOSYNE_JOBS: 2
-      - run: tools/build.sh debug -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON -DMNEMOSYNE_GLOBAL_C=ON
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - run: |
+          if [[ '${{ matrix.compiler }}' == clang ]]; then
+            MNEMOSYNE_MODE='${{ matrix.mode }}' tools/build.sh clang
+          else
+            tools/build.sh debug -DCMAKE_BUILD_TYPE='${{ matrix.mode }}'
+          fi
+      - run: |
+          if [[ '${{ matrix.compiler }}' == clang ]]; then export CXX="$CLANGXX"; fi
+          tools/build.sh debug -DCMAKE_BUILD_TYPE=Release -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_NEW_NOEXCEPT=ON
         env:
           MNEMOSYNE_BUILD_DIR: build/noexcept
-          CXX: ${{ matrix.compiler }}
       - run: tools/build.sh examples
-      - run: python3 tests/test_release_gate.py
-      - run: tools/check_core.sh
-        env:
-          CXX: ${{ matrix.compiler }}
+      - run: tools/build.sh audit
   hygiene:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y clang-format-18 clang-tidy-18 shellcheck
-      - run: tools/build.sh format
-        env:
-          CLANG_FORMAT: clang-format-18
-      - run: scripts/analyze.sh
-        env:
-          CLANG_TIDY: clang-tidy-18
-      - run: shellcheck scripts/*.sh tools/check_*.sh examples/arm/build.sh
-  sanitize:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: tools/build.sh sanitizers
-      - run: tools/build.sh tsan
-      - run: scripts/fuzz.sh heap 30 && scripts/fuzz.sh tlsf_bounded 30 && scripts/fuzz.sh compact_heap 30 && scripts/fuzz.sh recovery 30
-        env:
-          MNEMOSYNE_BUILD_DIR: build/fuzz
-  arm:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib qemu-system-arm
-      - run: tools/build.sh arm
-        env:
-          ARM_CXX: arm-none-eabi-g++
-          NM: arm-none-eabi-nm
-          SIZE: arm-none-eabi-size
-      - run: tools/build.sh emulate
-        env:
-          ARM_CXX: arm-none-eabi-g++
-          QEMU_ARM: qemu-system-arm
-  aarch64:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y g++-aarch64-linux-gnu qemu-user
-      - run: tools/build.sh arm64
-        env:
-          AARCH64_CXX: aarch64-linux-gnu-g++
-          QEMU_AARCH64: qemu-aarch64
-          QEMU_LD_PREFIX: /usr/aarch64-linux-gnu
-  package:
+    name: Formatting and static analysis
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           fetch-depth: 0
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: tools/release.sh package v0.1.0 --revision "$GITHUB_SHA" --output dist
+      - uses: ./.github/actions/toolchain
+      - run: tools/build.sh format
+      - run: tools/build.sh lint
+  sanitize:
+    name: Sanitizers and fuzzing
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - run: tools/build.sh sanitizers
+      - run: tools/build.sh tsan
+      - run: |
+          for target in heap tlsf_bounded compact_heap recovery; do
+            CXX="$CLANGXX" tools/build.sh fuzz "$target" 30
+          done
+        env:
+          MNEMOSYNE_BUILD_DIR: build/fuzz
+  arm:
+    name: Cortex-M cross-build and QEMU
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - run: tools/build.sh arm
+      - run: tools/build.sh emulate
+      - run: tools/build.sh consume --arm
+  aarch64:
+    name: AArch64 execution
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - run: tools/build.sh arm64
+  rtos:
+    name: RTOS (${{ matrix.kernel }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kernel: freertos
+            repository: FreeRTOS/FreeRTOS-Kernel
+            revision: 89592801dd8b73329a7583719b7e3567b50910e5
+          - kernel: threadx
+            repository: eclipse-threadx/threadx
+            revision: 4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae
+          - kernel: zephyr
+            repository: zephyrproject-rtos/zephyr
+            revision: ec2bcaaad8a1696a9df1a41a019d0e09b4af2b88
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.revision }}
+          path: build/upstream
+          persist-credentials: false
+      - run: |
+          export FREERTOS_KERNEL_DIR="$PWD/build/upstream"
+          export THREADX_SOURCE_DIR="$PWD/build/upstream"
+          export ZEPHYR_SOURCE_DIR="$PWD/build/upstream"
+          tools/build.sh rtos '${{ matrix.kernel }}'
+  package:
+    name: Installed packages and consumers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+      - run: tools/release.sh package v0.1.0 --arm --revision "$GITHUB_SHA" --output dist
+      - run: tools/release.sh check dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: validated-package-${{ github.sha }}

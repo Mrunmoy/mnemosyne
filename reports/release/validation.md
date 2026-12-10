@@ -66,7 +66,7 @@ The source ZIP/TAR contain committed sources, documentation, examples and histor
 
 ## Recovery and release controls
 
-`recovery-1160a57.bundle` is the complete pre-preparation recovery bundle. Its SHA-256 is `ccb3799d77c0e5cf5017b1888a018fda546cd0c933a049c5b23302805110d5aa`. `git bundle verify`, restoration into a bare repository and `git fsck --full` succeeded. The fsck report lists one preserved dangling checkpoint tree, not corruption. Restored main is the exact accepted candidate. This is a recovery artifact, not part of the source ZIP. See [bundle verification](recovery-verification.txt) and [restore verification](recovery-restore.txt).
+The complete pre-preparation history was preserved and verified privately, including a bare-repository restore and full integrity check. Internal recovery refs and temporary coordination records are excluded from public packages. Original tested commit IDs and technical campaign evidence remain preserved.
 
 Nine release eligibility cases passed. Successful push CI must match the exact selected current main commit and repository; automatic release additionally requires the PR's actual merge_commit_sha, merged state and main base. Private overnight execution requires an explicitly enabled manual dispatch on main. Pull requests use hosted runners. Release publication requires an independently enabled variable and release environment; actual hosted execution/attestation has not been exercised or authorized locally. Required-reviewer protection must be configured by the owner before enabling that environment; remote settings were not inspected or modified.
 
@@ -77,5 +77,5 @@ Nine release eligibility cases passed. Successful push CI must match the exact s
 - Sanitizer results are host-specific. ASan leak detection is disabled in this ptraced environment; TSan requires non-PIE executables with process ASLR disabled. These conditions are recorded rather than generalized to every deployment.
 - The 15-example no-exception package suite includes native examples and exception-enabled adapter examples; the `noexcept_cpp` executable and embedded no-exception firmware explicitly use `-fno-exceptions -fno-rtti`.
 - Doxygen configuration and source contracts are supplied; generated HTML documentation is not an artifact of this qualification.
-- The complete proposed publication log covers main; the original recovery bundle also preserves historical refs. No remote publication or history rewrite was performed.
+- This report records local pre-publication qualification. Private recovery evidence is retained separately; see the publication report for subsequent hosted execution.
 - Finite tests and historical endurance runs do not establish absence of all defects, arbitrary-pointer safety, ISR safety or hard real-time bounds. Existing detailed capability/contract limitations remain applicable.

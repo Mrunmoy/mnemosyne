@@ -7,6 +7,7 @@
   <a href="https://github.com/Mrunmoy/mnemosyne/releases"><img src="https://img.shields.io/github/v/release/Mrunmoy/mnemosyne?label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/C%2B%2B-20-blue" alt="C++20">
   <img src="https://img.shields.io/badge/platforms-Cortex--M0%2FM4%20QEMU%20%7C%20AArch64%20%7C%20Linux-informational" alt="Tested execution platforms">
+  <img src="https://img.shields.io/badge/core-no%20hidden%20allocation-blue" alt="Core uses caller-owned memory without hidden external allocation">
   <img src="https://img.shields.io/badge/validation-ASan%20%7C%20UBSan%20%7C%20TSan-blue" alt="Sanitizer validation">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
 </p>
@@ -86,4 +87,4 @@ Five completed eight-hour campaigns and their exact source revisions are preserv
 ./tools/release.sh help
 ```
 
-Package preparation is local. Publication remains disabled until explicitly authorized; manual and automatic release paths require successful CI for the exact current main commit. Automatic eligibility additionally requires that commit to be the merged pull request's actual merge commit. See [release preparation](docs/release-preparation.md) and the [v0.1.0 validation report](reports/release/validation.md).
+Package preparation is local. Authorized publication requires successful main-push CI for the exact selected main-history commit, with eligibility rechecked before publication. Automatic eligibility additionally requires that commit to be the merged pull request's actual merge commit. See [release preparation](docs/release-preparation.md) and the [v0.1.0 validation report](reports/release/validation.md).

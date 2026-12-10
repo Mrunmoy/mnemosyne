@@ -2,7 +2,7 @@
 
 Read `docs/CODING_STANDARD.md` and the applicable public contracts before editing.
 
-- Feature freeze: `1160a57ebc2ce8bcec35d523e82881fe863afa27`. Preserve allocator behavior, public names, ownership contracts and layouts. Release preparation is limited to convention alignment, comments, documentation, examples, build/CI and packaging.
+- Accepted release candidate: `7a1f5faf1bdbd0ccc18c250600dd703f7b60db2b`; production token baseline: `1160a57ebc2ce8bcec35d523e82881fe863afa27`. Preserve allocator behavior, public names, ownership contracts and layouts. Release preparation is limited to convention alignment, comments, documentation, examples, build/CI and packaging.
 - Work directly on local main for the current authorized task. Do not create worktrees or launch additional agents. Do not modify ecosystem repositories or use reserved hardware.
 - Use `tools/build.sh help`, then the relevant canonical command. `tools/build.sh examples` validates installed-package examples; `tools/build.sh validate` runs the applicable configured matrix. Use `tools/build.sh format` before committing.
 - Use `tools/release.sh package`, `check` and `next-version` for local preparation. Never execute `trigger`, push, tag or publish without explicit owner authorization. `trigger --dry-run` is read-only preparation.

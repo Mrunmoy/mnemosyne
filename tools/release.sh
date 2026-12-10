@@ -23,7 +23,7 @@ case "$command_name" in
    exit 0
   fi
   if [[ ${MNEMOSYNE_ALLOW_RELEASE_DISPATCH:-0} != 1 ]]; then echo 'Release dispatch is disabled. Explicit owner authorization is required.' >&2; exit 2; fi
-  revision=${1:?Supply exact main commit}; version=${2:-v0.1.0}
+  revision=${1:?Supply exact qualified main commit}; version=${2:-v0.1.0}
   [[ $revision =~ ^[0-9a-f]{40}$ && $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
   exec gh workflow run release.yml --repo Mrunmoy/mnemosyne --ref main -f "revision=$revision" -f "version=$version"
   ;;

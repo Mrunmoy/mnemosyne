@@ -1,0 +1,6 @@
+# Private operational artifacts must never enter source distributions.
+/dist export-ignore
+/reference-cache export-ignore
+/reports/release/recovery-verification.txt export-ignore
+/reports/release/recovery-restore.txt export-ignore
+/reports/qualification/active-campaigns.json export-ignore

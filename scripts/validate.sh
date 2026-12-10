@@ -6,7 +6,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 base=${MNEMOSYNE_VALIDATION_DIR:-"$root/build/validation"}
 python3 "$root/tools/qualify_host.py" --output "$base/results" --build-root "$base/builds"
 "$root/tools/build.sh" examples
-"$root/tools/check_core.sh"
+"$root/tools/build.sh" audit
 python3 "$root/tests/test_release_gate.py"
 if [[ ${MNEMOSYNE_RUN_TSAN:-0} == 1 ]]; then "$root/tools/build.sh" tsan; fi
 if [[ -n ${ARM_CXX:-} ]]; then

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       revision:
-        description: Exact current main SHA with successful push CI
+        description: Exact main-history SHA with successful push CI
         required: true
         type: string
       version:
@@ -55,7 +55,7 @@ jobs:
           ref: ${{ needs.eligibility.outputs.revision }}
           fetch-depth: 0
           persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - uses: ./.github/actions/toolchain
       - id: version
         env:
           REQUESTED_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
@@ -71,7 +71,7 @@ jobs:
       - env:
           REVISION: ${{ needs.eligibility.outputs.revision }}
           VERSION: ${{ steps.version.outputs.tag }}
-        run: tools/release.sh package "$VERSION" --revision "$REVISION" --output dist
+        run: nix develop .#ci --command tools/release.sh package "$VERSION" --arm --revision "$REVISION" --output dist
       - run: tools/release.sh check dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -84,13 +84,25 @@ jobs:
     environment: release
     permissions:
       contents: write
+      actions: read
+      pull-requests: read
       id-token: write
       attestations: write
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.eligibility.outputs.revision }}
+          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-package-${{ needs.eligibility.outputs.revision }}
           path: dist
+      - name: Revalidate exact-revision eligibility after approval
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVISION: ${{ needs.eligibility.outputs.revision }}
+          RELEASE_EVENT: ${{ github.event_name }}
+        run: python3 tools/release_gate.py
       - uses: actions/attest-build-provenance@96b4a1ef7235a096b17240c259729fdd70c83d45 # v2
         with:
           subject-path: |

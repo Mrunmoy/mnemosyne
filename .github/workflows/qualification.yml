@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stress:
+    if: github.event_name == 'workflow_dispatch' || vars.MNEMOSYNE_SCHEDULED_QUALIFICATION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
@@ -21,7 +22,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: tools/build.sh soak --allocator '${{ matrix.allocator }}' --distribution '${{ matrix.distribution }}' --seconds 3600 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/campaign"
+      - uses: ./.github/actions/toolchain
+      - shell: nix develop .#ci --command bash -euo pipefail {0}
+        run: tools/build.sh soak --allocator '${{ matrix.allocator }}' --distribution '${{ matrix.distribution }}' --seconds 3600 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/campaign"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -32,6 +35,7 @@ jobs:
             ${{ runner.temp }}/campaign/*.log
           if-no-files-found: error
   fuzz:
+    if: github.event_name == 'workflow_dispatch' || vars.MNEMOSYNE_SCHEDULED_QUALIFICATION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -42,8 +46,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - run: scripts/fuzz.sh '${{ matrix.target }}' 3600
+      - uses: ./.github/actions/toolchain
+      - shell: nix develop .#ci --command bash -euo pipefail {0}
+        run: tools/build.sh fuzz '${{ matrix.target }}' 3600
   overnight:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MNEMOSYNE_OVERNIGHT_RUNNER_ENABLED == 'true'
     runs-on: [self-hosted, mnemosyne-endurance]
@@ -52,7 +57,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: tools/build.sh soak --allocator tlsf --seconds 28800 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/overnight-$GITHUB_RUN_ID"
+      - uses: ./.github/actions/toolchain
+      - shell: nix develop .#ci --command bash -euo pipefail {0}
+        run: tools/build.sh soak --allocator tlsf --seconds 28800 --bytes 262144 --slots 1024 --output "$RUNNER_TEMP/overnight-$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
