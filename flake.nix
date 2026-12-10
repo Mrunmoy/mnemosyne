@@ -13,6 +13,7 @@
       QEMU_ARM = "${pkgs.qemu}/bin/qemu-system-arm";
       QEMU_AARCH64 = "${pkgs.qemu}/bin/qemu-aarch64";
       AARCH64_CXX = "${pkgs.pkgsCross.aarch64-multiplatform.stdenv.cc}/bin/aarch64-unknown-linux-gnu-g++";
+      MNEMOSYNE_SANITIZER_CXX = "${pkgs.llvmPackages_18.clang}/bin/clang++";
       CLANGXX = "${pkgs.llvmPackages_18.clang}/bin/clang++";
       CLANG_FORMAT = "${pkgs.llvmPackages_18.clang-tools}/bin/clang-format";
       CLANG_TIDY = "${pkgs.llvmPackages_18.clang-tools}/bin/clang-tidy";

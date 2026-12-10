@@ -32,7 +32,8 @@ Usage: tools/build.sh COMMAND [CMake options or command arguments]
   rtos NAME    Run pinned FreeRTOS, ThreadX or Zephyr integration
   help         Show this help
 Environment: CXX, CLANGXX, CLANG_FORMAT, ARM_CXX, QEMU_ARM, AARCH64_CXX,
-QEMU_AARCH64, MNEMOSYNE_BUILD_DIR, MNEMOSYNE_JOBS (default 2).
+QEMU_AARCH64, MNEMOSYNE_BUILD_DIR, MNEMOSYNE_JOBS (default 2),
+MNEMOSYNE_SANITIZER_CXX (optional dedicated ASan/UBSan compiler).
 Each configuration has an isolated build directory. Nix is optional.
 HELP
 }
@@ -44,7 +45,7 @@ case "$command_name" in
  all) "$0" debug; "$0" sanitizers; "$0" release; "$0" examples; "$0" arm ;;
  debug) run_host debug Debug -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON "$@" ;;
  release) run_host release MinSizeRel -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON "$@" ;;
- sanitizers) run_host sanitizers Debug -DMNEMOSYNE_SANITIZE=ON -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_C=OFF "$@" ;;
+ sanitizers) export CXX=${MNEMOSYNE_SANITIZER_CXX:-${CXX:-c++}}; run_host sanitizers Debug -DMNEMOSYNE_SANITIZE=ON -DMNEMOSYNE_GLOBAL_NEW=OFF -DMNEMOSYNE_GLOBAL_C=OFF "$@" ;;
  tsan) exec "$root/tools/check_tsan.sh" "$@" ;;
  clang) export CXX=${CLANGXX:-clang++}; run_host "clang-${MNEMOSYNE_MODE:-Debug}" "${MNEMOSYNE_MODE:-Debug}" -DMNEMOSYNE_GLOBAL_NEW=ON -DMNEMOSYNE_GLOBAL_C=ON "$@" ;;
  arm)
